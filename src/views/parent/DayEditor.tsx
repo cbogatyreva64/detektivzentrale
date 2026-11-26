@@ -28,8 +28,7 @@ export function DayEditor({ day }: { day: Day }) {
           </span>
         </span>
         <span class="de-flags">
-          <span class={`flag ${langs.includes('de') ? 'on' : ''}`} title="Aufnahme Deutsch">D</span>
-          <span class={`flag ${langs.includes('ru') ? 'on' : ''}`} title="Aufnahme Russisch">Д</span>
+          <span class={`flag ${langs.includes('de') ? 'on' : ''}`} title="Sprachnachricht">♪</span>
           <span class={`flag code ${custom ? 'custom' : ''}`} title={custom ? 'Eigener Code' : 'Standard-Code'}>
             {code}
           </span>
@@ -88,7 +87,6 @@ export function DayEditor({ day }: { day: Day }) {
           )}
           <div class="rec-grid">
             <RecorderCell tag={day.tag} lang="de" present={langs.includes('de')} />
-            <RecorderCell tag={day.tag} lang="ru" present={langs.includes('ru')} />
           </div>
         </div>
       )}

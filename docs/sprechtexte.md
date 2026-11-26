@@ -136,15 +136,3 @@ Die Titel und Funde stammen aus der Spec. Wie das Rätsel konkret in der Wohnung
 > [Großes Finale-Rätsel, ggf. mit Hinweisen aus früheren Fällen.]
 > Wenn du die Zahl findest und das Schloss öffnest, wartet eine Überraschung auf dich. Viel Erfolg, Meisterdetektiv!
 > Ende der Nachricht.
-
----
-
-## Russisch
-
-Für die russischen Aufnahmen (Д) dieselbe Struktur nutzen. Anfang und Schluss zum Beispiel so:
-
-> Внимание, внимание! Говорит Детективный центр. Новое дело для детектива [Имя]!
-
-> На месте находки наклеена бумажка с числом. Набери это число на кодовом замке. Удачи, детектив! Конец связи!
-
-Alle 24 Texte auf Russisch stehen in [`sprechtexte-ru.md`](sprechtexte-ru.md).

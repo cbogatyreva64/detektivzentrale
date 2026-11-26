@@ -231,7 +231,7 @@ export function ParentArea() {
 
       <section class="p-card">
         <h2>Tage: Aufnahmen und Codes</h2>
-        <p class="p-note">Tag antippen zum Bearbeiten. D/Д zeigt vorhandene Aufnahmen, die Zahl den aktuellen Code.</p>
+        <p class="p-note">Tag antippen zum Bearbeiten. ♪ zeigt eine vorhandene Aufnahme, die Zahl den aktuellen Code.</p>
         <div class="day-list">
           {DAYS.map((d) => (
             <DayEditor key={d.tag} day={d} />

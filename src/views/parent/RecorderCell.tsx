@@ -5,8 +5,6 @@ import { canRecord, startRecording, validateAudioFile, type ActiveRecording } fr
 import { getRecording } from '../../lib/storage';
 import { getState, removeRecording, storeRecording, useAppState } from '../../store';
 
-const LANG_LABEL: Record<Lang, string> = { de: 'Deutsch (D)', ru: 'Russisch (Д)' };
-
 /** Aufnehmen, anhören, neu aufnehmen, hochladen, löschen – für einen Tag und eine Sprache. */
 export function RecorderCell({ tag, lang, present }: { tag: number; lang: Lang; present: boolean }) {
   const { recordings } = useAppState();
@@ -119,13 +117,13 @@ export function RecorderCell({ tag, lang, present }: { tag: number; lang: Lang; 
   }
 
   async function remove() {
-    if (confirm(`Aufnahme ${LANG_LABEL[lang]} für Tag ${tag} löschen?`)) await removeRecording(tag, lang);
+    if (confirm(`Sprachnachricht für Tag ${tag} löschen?`)) await removeRecording(tag, lang);
   }
 
   return (
     <div class={`rec-cell ${present ? 'has-rec' : ''}`}>
       <div class="rec-head">
-        <strong>{LANG_LABEL[lang]}</strong>
+        <strong>Sprachnachricht</strong>
         <span class={`pill ${present ? 'pill-ok' : 'pill-missing'}`}>{present ? 'vorhanden' : 'fehlt'}</span>
       </div>
 

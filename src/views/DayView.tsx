@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks';
-import { getDay, type Lang } from '../lib/days';
+import { getDay } from '../lib/days';
 import { effectiveCode } from '../lib/codeCheck';
 import { isUnlocked } from '../lib/dateLock';
 import { sfx } from '../lib/sounds';
@@ -34,8 +34,7 @@ export function DayView({ tag }: { tag: number }) {
   if (!isUnlocked(day, today) && !progress[tag]) return <Calendar nudge={tag} />;
 
   const solved = !!progress[tag];
-  const langs = (['de', 'ru'] as Lang[]).filter((l) => recordings[tag]?.includes(l));
-  const lang: Lang | null = langs.includes(settings.lang) ? settings.lang : (langs[0] ?? null);
+  const hasMessage = !!recordings[tag]?.includes('de');
 
   async function onSolved() {
     setFlying(true);
@@ -67,26 +66,11 @@ export function DayView({ tag }: { tag: number }) {
       <div class="day-body">
         <section class="message">
           <div class="message-row">
-            <MessagePlayer tag={tag} lang={lang} />
+            <MessagePlayer tag={tag} lang={hasMessage ? 'de' : null} />
             <div class={`fund-icon fund-${day.typ}`} title={day.fund}>
               <FundIcon typ={day.typ} size={56} />
             </div>
           </div>
-          {langs.length > 0 && (
-            <div class="lang-switch" role="group" aria-label="Sprache">
-              {langs.map((l) => (
-                <button
-                  key={l}
-                  class={`lang-btn ${l === lang ? 'is-active' : ''}`}
-                  onClick={() => { sfx.tap(); void updateSetting('lang', l); }}
-                  aria-label={l === 'de' ? 'Deutsch' : 'Russisch'}
-                  aria-pressed={l === lang}
-                >
-                  {l === 'de' ? 'D' : 'Д'}
-                </button>
-              ))}
-            </div>
-          )}
           <p class="day-title">{day.titel}</p>
         </section>
 
