@@ -226,6 +226,9 @@ export function ParentArea() {
           <button class="p-btn p-primary" onClick={() => go('eltern-sticker')}>
             Code-Sticker drucken
           </button>
+          <button class="p-btn p-primary" onClick={() => go('eltern-bilder')}>
+            Bildkarten drucken
+          </button>
         </div>
       </section>
 

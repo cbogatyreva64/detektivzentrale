@@ -28,11 +28,13 @@ Die Titel und Funde stammen aus der Spec. Wie das Rätsel konkret in der Wohnung
 
 ## Die 24 Fälle
 
-### Tag 1 – Die verschwundene Lupe · 📖 Pixi: Minecraft + Detektivausweis
+### Tag 1 – Die verschwundene Lupe · 📖 Detektivbuch 1 + Detektivausweis
+Bilder-Schnitzeljagd: Zahnputzbecher → Bildchen Kühlschrank → am Kühlschrank Bildchen Klavier → am Klavier Lupe, Ausweis, Buch und Code-Sticker.
 > *Anfang.* Willkommen bei der Detektivzentrale! Ab heute bist du unser Detektiv. Jeden Tag bekommst du einen neuen Fall.
 > Aber oh nein: Die Detektiv-Lupe ist verschwunden! Ohne Lupe kann kein Detektiv arbeiten.
-> Hinweis: [Die Lupe liegt dort, wo du jeden Abend deine Zähne putzt.] Ich wiederhole: [… wo du deine Zähne putzt.]
-> Bei der Lupe findest du auch deinen Detektivausweis! *Schluss Pixi.*
+> Zum Glück hat der Dieb eine Spur hinterlassen: geheime Bilder! Jedes Bild zeigt dir, wo du als Nächstes suchen musst.
+> Das erste Bild hängt dort, wo du jeden Abend deine Zähne putzt. Ich wiederhole: beim Zahnputzbecher!
+> Folge den Bildern, Detektiv. Am Ende findest du die Lupe, deinen Detektivausweis und dein erstes Detektivbuch! *Schluss.*
 
 ### Tag 2 – Der Reim an der Garderobe · 🧱 Lego 1
 > *Anfang.* Heute hat uns jemand einen Reim geschickt. Hör genau zu:

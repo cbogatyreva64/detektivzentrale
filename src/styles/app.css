@@ -1693,3 +1693,59 @@ html:has(.kid) body {
 .loading {
   background: #0b0c10;
 }
+
+/* ============ Bildkarten (Schnitzeljagd) ============ */
+.place-chips {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.place-chip {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #fff;
+  border: 2px solid #d5dbe2;
+  font-size: 15px;
+  font-weight: 700;
+}
+.place-chip.is-on {
+  background: var(--c-navy);
+  border-color: var(--c-navy);
+  color: #fff;
+}
+.place-chip.is-clear {
+  border-style: dashed;
+  color: var(--c-muted);
+}
+.sheet-cards {
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: calc(275mm / 3);
+}
+.card-cell {
+  break-inside: avoid;
+  padding: 6mm;
+}
+.place-pic {
+  width: 66mm;
+  height: 66mm;
+}
+.card-badge {
+  position: absolute;
+  top: 4mm;
+  left: 4mm;
+  width: 11mm;
+  height: 11mm;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #d7262e;
+  color: #fff;
+}
+.card-name {
+  position: absolute;
+  bottom: 3mm;
+  right: 4mm;
+  font-size: 3mm;
+  color: #aaa;
+}

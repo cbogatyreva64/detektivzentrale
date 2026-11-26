@@ -70,5 +70,6 @@ describe('Druck-Routen', () => {
   it('erkennt die Druckseiten', () => {
     expect(parseHash('#eltern-qr')).toEqual({ name: 'print', kind: 'qr' });
     expect(parseHash('#eltern-sticker')).toEqual({ name: 'print', kind: 'sticker' });
+    expect(parseHash('#eltern-bilder')).toEqual({ name: 'print', kind: 'bilder' });
   });
 });

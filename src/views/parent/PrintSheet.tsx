@@ -6,13 +6,19 @@ import { go } from '../../router';
 import { useAppState } from '../../store';
 import { DiceDots } from '../../components/DiceDots';
 import { IconLupe } from '../../components/Icons';
+import { PictureSheet } from './PictureSheet';
 
 export function currentAppUrl(): string {
   return location.href.split('#')[0];
 }
 
 /** Druckbogen A4: 24 Felder (4 × 6) mit Schnittlinien. */
-export function PrintSheet({ kind }: { kind: 'qr' | 'sticker' }) {
+export function PrintSheet({ kind }: { kind: 'qr' | 'sticker' | 'bilder' }) {
+  if (kind === 'bilder') return <PictureSheet />;
+  return <CodeSheet kind={kind} />;
+}
+
+function CodeSheet({ kind }: { kind: 'qr' | 'sticker' }) {
   const { settings, overrides } = useAppState();
   const base = normalizeBase(settings.baseUrl, currentAppUrl());
   const problem = kind === 'qr' ? baseUrlProblem(base) : null;

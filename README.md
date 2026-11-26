@@ -70,6 +70,8 @@ Nach 15 Minuten ohne Aktivität oder mit „Zurück zur Kinderansicht“ ist der
 - **QR-Codes:** 24 Codes auf einer A4-Seite, jeder mit Lupe und Tagesnummer. Jeder Code öffnet direkt seinen Tag (`…/#tag-5`).
 - **Code-Sticker:** große Zahl mit Würfelbild (1–9) oder Zehnerfeldern (ab 10). Es gelten immer die aktuellen Codes.
   Das kleine graue „T5“ oben links ist nur für dich.
+- **Bildkarten:** große Bilder von Orten in der Wohnung (Kühlschrank, Klavier, Bett …) für Schnitzeljagden, 6 pro A4-Seite.
+  Vorher die gewünschten Orte antippen, sonst werden alle 18 gedruckt. Die rote Lupe in der Ecke heißt für das Kind: Hinweis!
 - Im Druckdialog **A4 und 100 %** wählen, nicht „An Seite anpassen“. Dann entlang der gestrichelten Linien schneiden.
 
 ## 4. Für das Kind
