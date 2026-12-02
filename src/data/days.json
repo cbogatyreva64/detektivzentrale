@@ -20,18 +20,18 @@
   {
     "tag": 3,
     "datum": "2026-12-03",
-    "typ": "experiment",
-    "titel": "Das geheimnisvolle Säckchen",
-    "fund": "Pfeffer flieht",
+    "typ": "pixi",
+    "titel": "Die Spur der geheimen Bilder",
+    "fund": "Pixi: Minecraft",
     "code": 7,
-    "tagebuch": true
+    "tagebuch": false
   },
   {
     "tag": 4,
     "datum": "2026-12-04",
-    "typ": "pixi",
-    "titel": "Der Schatten im Museum",
-    "fund": "Pixi: Dinosaurier",
+    "typ": "lego",
+    "titel": "Das geheimnisvolle Säckchen",
+    "fund": "Lego 2",
     "code": 6,
     "tagebuch": false
   },
@@ -49,7 +49,7 @@
     "datum": "2026-12-06",
     "typ": "lego",
     "titel": "Der Reim am Bücherregal",
-    "fund": "Lego 2",
+    "fund": "Lego 3",
     "code": 7,
     "tagebuch": false
   },
@@ -65,20 +65,20 @@
   {
     "tag": 8,
     "datum": "2026-12-08",
-    "typ": "lego",
-    "titel": "Das Foto aus dem Archiv",
-    "fund": "Lego 3",
+    "typ": "experiment",
+    "titel": "Der Zahlen-Code",
+    "fund": "Kresse",
     "code": 1,
-    "tagebuch": false
+    "tagebuch": true
   },
   {
     "tag": 9,
     "datum": "2026-12-09",
-    "typ": "experiment",
-    "titel": "Der Zahlen-Code",
-    "fund": "Kresse",
+    "typ": "lego",
+    "titel": "Das Foto aus dem Archiv",
+    "fund": "Lego 4",
     "code": 7,
-    "tagebuch": true
+    "tagebuch": false
   },
   {
     "tag": 10,
@@ -94,7 +94,7 @@
     "datum": "2026-12-11",
     "typ": "lego",
     "titel": "Der Reim im Schlafzimmer",
-    "fund": "Lego 4",
+    "fund": "Lego 5",
     "code": 8,
     "tagebuch": false
   },
@@ -119,11 +119,11 @@
   {
     "tag": 14,
     "datum": "2026-12-14",
-    "typ": "lego",
+    "typ": "experiment",
     "titel": "Der Schritte-Code",
-    "fund": "Lego 5",
+    "fund": "Pfeffer flieht",
     "code": 7,
-    "tagebuch": false
+    "tagebuch": true
   },
   {
     "tag": 15,
@@ -139,7 +139,7 @@
     "datum": "2026-12-16",
     "typ": "pixi",
     "titel": "Der Würfel-Code",
-    "fund": "Pixi: Minecraft",
+    "fund": "Pixi: Dinosaurier",
     "code": 8,
     "tagebuch": false
   },

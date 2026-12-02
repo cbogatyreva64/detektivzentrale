@@ -1,3 +1,4 @@
+import { DAYS } from './days';
 import type { Photo } from './storage';
 
 export interface DayGroup<P> {
@@ -29,4 +30,4 @@ export function groupByDay<P extends Pick<Photo, 'takenAt'>>(photos: P[]): DayGr
 }
 
 /** Tag mit Zeitreihen-Darstellung (Kresse wächst über mehrere Tage). */
-export const TIMELINE_DAYS = new Set([9]);
+export const TIMELINE_DAYS = new Set(DAYS.filter((d) => d.fund === 'Kresse').map((d) => d.tag));

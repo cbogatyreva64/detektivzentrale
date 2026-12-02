@@ -17,7 +17,7 @@ Die Titel und Funde stammen aus der Spec. Wie das Rätsel konkret in der Wohnung
 **Anfang (jeden Tag gleich):**
 > Achtung, Achtung! Hier ist die Detektivzentrale. Ein neuer Fall für Detektiv [Name]!
 
-**Schluss Lego- und Pixi-Tage:**
+**Schluss Lego-, Pixi- und Buch-Tage** („Schluss“):
 > Am Fundort klebt ein Zettel mit einer Zahl. Tippe die Zahl in das Zahlenschloss. Viel Erfolg, Detektiv! Ende der Nachricht.
 
 **Schluss Experiment-Tage:**
@@ -28,7 +28,7 @@ Die Titel und Funde stammen aus der Spec. Wie das Rätsel konkret in der Wohnung
 
 ## Die 24 Fälle
 
-### Tag 1 – Die verschwundene Lupe · 📖 Detektivbuch 1 + Detektivausweis
+### Tag 1 (Di) – Die verschwundene Lupe · 📖 Detektivbuch 1 + Detektivausweis
 Bilder-Schnitzeljagd: Zahnputzbecher → Bildchen Kühlschrank → am Kühlschrank Bildchen Klavier → am Klavier Lupe, Ausweis, Buch und Code-Sticker.
 > *Anfang.* Willkommen bei der Detektivzentrale! Ab heute bist du unser Detektiv. Jeden Tag bekommst du einen neuen Fall.
 > Aber oh nein: Die Detektiv-Lupe ist verschwunden! Ohne Lupe kann kein Detektiv arbeiten.
@@ -36,105 +36,112 @@ Bilder-Schnitzeljagd: Zahnputzbecher → Bildchen Kühlschrank → am Kühlschra
 > Das erste Bild hängt dort, wo du jeden Abend deine Zähne putzt. Ich wiederhole: beim Zahnputzbecher!
 > Folge den Bildern, Detektiv. Am Ende findest du die Lupe, deinen Detektivausweis und dein erstes Detektivbuch! *Schluss.*
 
-### Tag 2 – Der Reim an der Garderobe · 🧱 Lego 1
+### Tag 2 (Mi) – Der Reim an der Garderobe · 🧱 Lego 1
 > *Anfang.* Heute hat uns jemand einen Reim geschickt. Hör genau zu:
 > „Wo die Jacken schlafen gehn, kannst du bald was Buntes sehn. Schau mal unten, schau mal oben, an der großen [Garderobe]!“
 > *Schluss Lego.*
 
-### Tag 3 – Das geheimnisvolle Säckchen · 🧪 Pfeffer flieht
-> *Anfang.* In der Zentrale ist ein geheimnisvolles Säckchen aufgetaucht. Was ist da wohl drin? Nicht reinschauen, nur fühlen!
-> [Das Säckchen liegt …] Darin findest du alles für ein Experiment: Der Pfeffer wird gleich vor deinem Finger fliehen!
-> *Schluss Experiment.*
+### Tag 3 (Do) – Die Spur der geheimen Bilder · 📖 Pixi: Minecraft
+Bilder-Schnitzeljagd: Start [an der Haustür] → Bildkarte [Ort A] → dort Bildkarte [Ort B] → dort Pixi und Code-Sticker.
+> *Anfang.* Heute Nacht ist etwas Seltsames passiert: Ein Creeper ist durch die Wohnung geschlichen!
+> Er hat ein Buch geklaut und versteckt. Aber zum Glück war er nicht besonders schlau: Er hat eine Spur aus geheimen Bildern hinterlassen.
+> Jedes Bild zeigt dir, wo du als Nächstes suchen musst. Das erste Bild hängt [an der Haustür]. Ich wiederhole: [an der Haustür]!
+> Folge den Bildern, Detektiv. Am Ende findest du das Buch, das der Creeper versteckt hat! *Schluss Pixi.*
 
-### Tag 4 – Der Schatten im Museum · 📖 Pixi: Dinosaurier
-> *Anfang.* Im Museum wurde ein Schatten gesehen! Er war groß, hatte einen langen Schwanz und spitze Zähne. Wer kann das sein?
-> Suche den Schatten [an der Wand / mit der Taschenlampe …]. Dort wartet ein Buch auf dich. *Schluss Pixi.*
+### Tag 4 (Fr) – Das geheimnisvolle Säckchen · 🧱 Lego 2
+> *Anfang.* In der Detektivzentrale ist ein geheimnisvolles Säckchen aufgetaucht. Was ist da wohl drin?
+> Aber Achtung: Nicht reinschauen! Ein echter Detektiv kann auch mit den Fingern ermitteln.
+> Das Säckchen liegt [auf deinem Platz am Frühstückstisch]. Steck die Hand hinein und fühl ganz genau:
+> Ist es weich oder hart? Rund oder eckig? Hat es kleine Noppen? Wenn du es errätst, darfst du reinschauen! *Schluss Lego.*
 
-### Tag 5 – Die Geräusche in der alten Villa · 🧪 Dino-Eis
+### Tag 5 (Sa) – Die Geräusche in der alten Villa · 🧪 Dino-Eis
 > *Anfang.* In der alten Villa knackt und tropft es. Was ist das für ein Geräusch? Mach die Augen zu und hör genau hin …
 > [Geräusch-Hinweis, z. B. Tropfen → Gefrierfach.] Dort ist etwas eingefroren. Ein Dinosaurier im Eis! Kannst du ihn befreien?
 > *Schluss Experiment.*
 
-### Tag 6 – Post vom Nikolaus · 🧱 Lego 2
-> *Anfang.* Heute ist Nikolaustag! Und der Nikolaus hat der Detektivzentrale einen Brief geschrieben.
-> Er sagt: [„Ich habe etwas versteckt, dort, wo deine Stiefel stehen.“] Schau nach, Detektiv! *Schluss Lego.*
+### Tag 6 (So) – Der Reim am Bücherregal · 🧱 Lego 3
+> *Anfang.* Heute ist Nikolaustag! Und der Nikolaus hat der Detektivzentrale einen Reim geschickt. Hör gut zu:
+> „Wo die Bücher Schlange stehn, dicht an dicht und wunderschön, schau mal zwischen, schau mal hinter – dort versteckt sich was im Winter!“
+> *Schluss Lego.*
 
-### Tag 7 – Die geheimnisvollen Fußspuren · 📖 Pixi
+### Tag 7 (Mo) – Die geheimnisvollen Fußspuren · 📖 Detektivbuch 2
 > *Anfang.* Jemand ist durch die Wohnung geschlichen und hat Fußspuren hinterlassen! Folge den Spuren, Schritt für Schritt.
-> [Wo beginnen die Spuren?] Am Ende der Spur findest du die Lösung. *Schluss Pixi.*
+> [Wo beginnen die Spuren?] Am Ende der Spur findest du die Lösung. *Schluss.*
 
-### Tag 8 – Das Foto aus dem Archiv · 🧱 Lego 3
+### Tag 8 (Di) – Der Zahlen-Code · 🧪 Kresse
 > *Anfang.* Im Archiv der Detektivzentrale haben wir ein altes Foto gefunden. Darauf ist ein Ort bei dir zu Hause.
-> Schau dir das Foto auf deiner Fallkarte genau an. Wo ist das? Geh dorthin! *Schluss Lego.*
+> Schau dir das Foto auf deiner Fallkarte genau an. Wo ist das? Geh dorthin! *Schluss Experiment.*
 
-### Tag 9 – Der Zahlen-Code · 🧪 Kresse
-> *Anfang.* Heute bekommst du einen Zahlen-Code. [Code-Erklärung, z. B. „3 Schritte zum Fenster, dann 2 nach links.“]
-> Dort findest du Samen. Die pflanzt du ein und gießt sie jeden Tag. Mach jeden Tag ein Foto. Dann siehst du, wie sie wachsen!
-> *Schluss Experiment.*
+### Tag 9 (Mi) – Das Foto aus dem Archiv · 🧱 Lego 4
+> *Anfang.* Im Archiv der Detektivzentrale haben wir ein altes Bild gefunden. Darauf ist ein Ort bei dir zu Hause.
+> Das Bild liegt [neben dem iPad]. Schau es dir genau an. Wo ist das? Geh dorthin! *Schluss Lego.*
 
-### Tag 10 – Das zerrissene Bild · 📖 Pixi: Vulkane
+### Tag 10 (Do) – Das zerrissene Bild · 📖 Pixi: Vulkane
 > *Anfang.* Oh je, ein Bild ist in viele Stücke zerrissen! [Die Teile sind …] Puzzle sie zusammen.
 > Was siehst du auf dem Bild? Dort wartet das nächste Buch. *Schluss Pixi.*
 
-### Tag 11 – Der Reim im Schlafzimmer · 🧱 Lego 4
+### Tag 11 (Fr) – Der Reim im Schlafzimmer · 🧱 Lego 5
 > *Anfang.* Wieder ein Reim! Hör gut zu:
 > „Wo du träumst die ganze Nacht, hat jemand dir was mitgebracht. Unterm Kissen, unterm Bett, such genau, das wär doch nett!“
 > *Schluss Lego.*
 
-### Tag 12 – Die große Schatzsuche · 🧪 Natron-Vulkan
+### Tag 12 (Sa) – Die große Schatzsuche · 🧪 Natron-Vulkan
 > *Anfang.* Heute ist der große Tag der Schatzsuche! Auf deiner Fallkarte ist eine Schatzkarte.
 > [Start: … , dann …] Am Ziel ist alles für einen echten Vulkan. Aber Achtung: Er wird sprudeln!
 > *Schluss Experiment.*
 
-### Tag 13 – Wer war im Zimmer? · 📖 Pixi
+### Tag 13 (So) – Wer war im Zimmer? · 📖 Detektivbuch 3
 > *Anfang.* Jemand war in deinem Zimmer und hat etwas verändert! Schau dich genau um: Was ist anders als sonst?
-> [Was wurde verändert?] Dort findest du dein Buch. *Schluss Pixi.*
+> [Was wurde verändert?] Dort findest du dein Buch. *Schluss.*
 
-### Tag 14 – Der Schritte-Code · 🧱 Lego 5
+### Tag 14 (Mo) – Der Schritte-Code · 🧪 Pfeffer flieht
 > *Anfang.* Heute brauchst du deine Füße! Stell dich [an die Haustür]. Jetzt geh [fünf] große Schritte geradeaus.
-> Dann [drei] kleine Schritte nach [links]. Ich wiederhole: [fünf große, drei kleine nach links.] *Schluss Lego.*
+> Dann [drei] kleine Schritte nach [links]. Ich wiederhole: [fünf große, drei kleine nach links.]
+> Dort findest du alles für ein Experiment: Der Pfeffer wird gleich vor deinem Finger fliehen! *Schluss Experiment.*
 
-### Tag 15 – Der Reim im Badezimmer · 🧪 Schwimmt oder sinkt?
+### Tag 15 (Di) – Der Reim im Badezimmer · 🧪 Schwimmt oder sinkt?
 > *Anfang.* Ein Reim aus dem Badezimmer:
 > „Wo das Wasser plätschert fein, liegen Dinge, groß und klein. Schwimmen sie oder gehen sie unter? Probier's aus, das macht dich munter!“
 > *Schluss Experiment.*
 
-### Tag 16 – Der Würfel-Code · 📖 Pixi
+### Tag 16 (Mi) – Der Würfel-Code · 📖 Pixi: Dinosaurier
 > *Anfang.* Heute brauchst du einen Würfel! [Würfle einmal. So viele Schritte gehst du …] oder [Die Punkte zeigen dir …]
-> *Schluss Pixi.*
+> Dort wartet ein Buch über riesige Tiere, die vor langer, langer Zeit gelebt haben. *Schluss Pixi.*
 
-### Tag 17 – Der Reim in der Küche · 🧱 Lego 6
+### Tag 17 (Do) – Der Reim in der Küche · 🧱 Lego 6
 > *Anfang.* Diesmal kommt der Reim aus der Küche:
 > „Wo es brutzelt, wo es kocht, wo man Kekse gerne mocht', da versteckt sich heut was Feines, such mal, ist es groß oder kleines?“
 > *Schluss Lego.*
 
-### Tag 18 – Ein Anruf vom Kommissar · 📖 Pixi
+### Tag 18 (Fr) – Ein Anruf vom Kommissar · 📖 Detektivbuch 4
 > *Anfang.* Kkkhh … Hier spricht der Kommissar persönlich! Detektiv, ich brauche deine Hilfe.
-> [Auftrag/Hinweis des Kommissars.] Ich verlasse mich auf dich! *Schluss Pixi.*
+> [Auftrag/Hinweis des Kommissars.] Ich verlasse mich auf dich! *Schluss.*
 
-### Tag 19 – Wer war in der Küche? · 🧪 Rotkohl-Farbzauber
+### Tag 19 (Sa) – Wer war in der Küche? · 🧪 Rotkohl-Farbzauber
 > *Anfang.* In der Küche hat jemand ein Glas mit lila Saft stehen lassen! Wer war das? [Hinweis zum Fundort.]
 > Mit dem lila Saft kannst du zaubern: Er wechselt die Farbe! *Schluss Experiment.*
 
-### Tag 20 – Der Reim im Bad · 🧱 Lego 7
+### Tag 20 (So) – Der Reim im Bad · 🧱 Lego 7
 > *Anfang.* Noch ein Reim, diesmal aus dem Bad:
 > „Seife, Zahnbürst, Handtuch weich, hier versteckt sich etwas gleich. Schau genau, mein Detektiv, ob's im Schrank ist oder tief!“
 > *Schluss Lego.*
 
-### Tag 21 – Die Spürnase · 📖 Pixi
-> *Anfang.* Heute brauchst du keine Lupe, sondern deine Nase! Riech mal … [Was riecht er? Zimt, Orange, Seife?]
-> Folge dem Geruch, wie ein Spürhund! *Schluss Pixi.*
+### Tag 21 (Mo) – Die Spürnase · 🧪 Fingerabdrücke
+> *Anfang.* Heute lernst du, wie echte Detektive Täter überführen: mit Fingerabdrücken! Jeder Mensch hat ganz eigene, keiner ist wie der andere.
+> Aber zuerst musst du dein Spuren-Set finden. Dafür brauchst du keine Lupe, sondern deine Nase! Riech mal … [Wonach riecht es? Zimt, Orange?]
+> Folge dem Geruch wie ein Spürhund! *Schluss Experiment.*
 
-### Tag 22 – Das fehlende Beweisstück · 🧪 Magnete
+### Tag 22 (Di) – Das fehlende Beweisstück · 🧪 Magnete
 > *Anfang.* Ein Beweisstück ist verschwunden. Es ist aus Metall! Mit diesem Werkzeug findest du es: einem Magneten.
 > [Wo ist der Magnet, wo das Beweisstück?] Probier aus, was der Magnet alles festhalten kann! *Schluss Experiment.*
 
-### Tag 23 – Die unsichtbare Botschaft · 📖 Pixi
+### Tag 23 (Mi) – Die unsichtbare Botschaft · 📖 Detektivbuch 5
 > *Anfang.* Auf deiner Fallkarte steht eine geheime Botschaft. Aber sie ist unsichtbar!
-> [So machst du sie sichtbar: … ] Die Botschaft zeigt dir, wo du suchen musst. *Schluss Pixi.*
+> [So machst du sie sichtbar: … ] Die Botschaft zeigt dir, wo du suchen musst. *Schluss.*
 
-### Tag 24 – Der letzte Fall · 🧱 Lego 8 – Finale
+### Tag 24 (Do) – Der letzte Fall · 🧱 Lego 8 – Finale
 > *Anfang.* Detektiv [Name], das ist dein letzter und größter Fall! Du hast 23 Fälle gelöst. Die ganze Detektivzentrale ist stolz auf dich!
 > [Großes Finale-Rätsel, ggf. mit Hinweisen aus früheren Fällen.]
 > Wenn du die Zahl findest und das Schloss öffnest, wartet eine Überraschung auf dich. Viel Erfolg, Meisterdetektiv!
 > Ende der Nachricht.
+

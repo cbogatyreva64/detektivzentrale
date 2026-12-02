@@ -38,6 +38,20 @@ describe('Tagebuch', () => {
   });
 
   it('enthält genau die Experiment-Tage', () => {
-    expect(DAYS.filter((d) => d.tagebuch).map((d) => d.tag)).toEqual([3, 5, 9, 12, 15, 19, 21, 22]);
+    expect(DAYS.filter((d) => d.tagebuch).map((d) => d.tag)).toEqual([5, 8, 12, 14, 15, 19, 21, 22]);
+  });
+});
+
+describe('Wochenplan', () => {
+  it('Experimente nur montags, dienstags oder am Wochenende', () => {
+    for (const d of DAYS.filter((x) => x.typ === 'experiment')) {
+      const wd = new Date(`${d.datum}T12:00:00`).getDay();
+      expect([0, 1, 2, 6], `Tag ${d.tag}`).toContain(wd);
+    }
+  });
+
+  it('Kresse ist die Zeitreihe', async () => {
+    const { TIMELINE_DAYS } = await import('../src/lib/journal');
+    expect([...TIMELINE_DAYS]).toEqual([8]);
   });
 });
