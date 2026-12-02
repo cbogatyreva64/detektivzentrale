@@ -54,9 +54,10 @@ Bilder-Schnitzeljagd: Start [an der Haustür] → Bildkarte [Ort A] → dort Bil
 > Das Säckchen liegt [auf deinem Platz am Frühstückstisch]. Steck die Hand hinein und fühl ganz genau:
 > Ist es weich oder hart? Rund oder eckig? Hat es kleine Noppen? Wenn du es errätst, darfst du reinschauen! *Schluss Lego.*
 
-### Tag 5 (Sa) – Die Geräusche in der alten Villa · 🧪 Dino-Eis
+### Tag 5 (Sa) – Die Geräusche in der alten Villa · 🧪 Eis-Rettung: Buggy und Chopper
 > *Anfang.* In der alten Villa knackt und tropft es. Was ist das für ein Geräusch? Mach die Augen zu und hör genau hin …
-> [Geräusch-Hinweis, z. B. Tropfen → Gefrierfach.] Dort ist etwas eingefroren. Ein Dinosaurier im Eis! Kannst du ihn befreien?
+> [Geräusch-Hinweis, z. B. Tropfen → Gefrierfach.] Oh nein! Buggy der Clown hat Chopper gefangen, und dann sind beide eingefroren!
+> Jetzt stecken sie zusammen in einem großen Eisblock fest. Kannst du sie befreien? Probier aus, was das Eis am schnellsten schmelzen lässt!
 > *Schluss Experiment.*
 
 ### Tag 6 (So) – Der Reim am Bücherregal · 🧱 Lego 3
