@@ -17,7 +17,7 @@ Die Titel und Funde stammen aus der Spec. Wie das Rätsel konkret in der Wohnung
 **Anfang (jeden Tag gleich):**
 > Achtung, Achtung! Hier ist die Detektivzentrale. Ein neuer Fall für Detektiv [Name]!
 
-**Schluss Lego-, Pixi- und Buch-Tage** („Schluss“):
+**Schluss Lego-, Pixi-, Buch- und Geschenk-Tage** („Schluss“):
 > Am Fundort klebt ein Zettel mit einer Zahl. Tippe die Zahl in das Zahlenschloss. Viel Erfolg, Detektiv! Ende der Nachricht.
 
 **Schluss Experiment-Tage:**
@@ -60,10 +60,11 @@ Bilder-Schnitzeljagd: Start [an der Haustür] → Bildkarte [Ort A] → dort Bil
 > Jetzt stecken sie zusammen in einem großen Eisblock fest. Kannst du sie befreien? Probier aus, was das Eis am schnellsten schmelzen lässt!
 > *Schluss Experiment.*
 
-### Tag 6 (So) – Der Reim am Bücherregal · 🧱 Lego 3
-> *Anfang.* Heute ist Nikolaustag! Und der Nikolaus hat der Detektivzentrale einen Reim geschickt. Hör gut zu:
+### Tag 6 (So) – Der Reim am Bücherregal · 🎁 Pokémon-Figur: Garados
+> *Anfang.* Heute ist Nikolaustag! Heute Nacht war der Nikolaus bei dir und hat ein Geschenk versteckt.
+> Er hat der Detektivzentrale einen Reim geschickt. Hör gut zu:
 > „Wo die Bücher Schlange stehn, dicht an dicht und wunderschön, schau mal zwischen, schau mal hinter – dort versteckt sich was im Winter!“
-> *Schluss Lego.*
+> Kleiner Tipp: Es ist groß und blau, lebt im Wasser und kann ganz schön wütend werden! *Schluss.*
 
 ### Tag 7 (Mo) – Die geheimnisvollen Fußspuren · 📖 Detektivbuch 2
 > *Anfang.* Jemand ist durch die Wohnung geschlichen und hat Fußspuren hinterlassen! Folge den Spuren, Schritt für Schritt.
@@ -73,7 +74,7 @@ Bilder-Schnitzeljagd: Start [an der Haustür] → Bildkarte [Ort A] → dort Bil
 > *Anfang.* Im Archiv der Detektivzentrale haben wir ein altes Foto gefunden. Darauf ist ein Ort bei dir zu Hause.
 > Schau dir das Foto auf deiner Fallkarte genau an. Wo ist das? Geh dorthin! *Schluss Experiment.*
 
-### Tag 9 (Mi) – Das Foto aus dem Archiv · 🧱 Lego 4
+### Tag 9 (Mi) – Das Foto aus dem Archiv · 🧱 Lego 3
 > *Anfang.* Im Archiv der Detektivzentrale haben wir ein altes Bild gefunden. Darauf ist ein Ort bei dir zu Hause.
 > Das Bild liegt [neben dem iPad]. Schau es dir genau an. Wo ist das? Geh dorthin! *Schluss Lego.*
 
@@ -81,7 +82,7 @@ Bilder-Schnitzeljagd: Start [an der Haustür] → Bildkarte [Ort A] → dort Bil
 > *Anfang.* Oh je, ein Bild ist in viele Stücke zerrissen! [Die Teile sind …] Puzzle sie zusammen.
 > Was siehst du auf dem Bild? Dort wartet das nächste Buch. *Schluss Pixi.*
 
-### Tag 11 (Fr) – Der Reim im Schlafzimmer · 🧱 Lego 5
+### Tag 11 (Fr) – Der Reim im Schlafzimmer · 🧱 Lego 4
 > *Anfang.* Wieder ein Reim! Hör gut zu:
 > „Wo du träumst die ganze Nacht, hat jemand dir was mitgebracht. Unterm Kissen, unterm Bett, such genau, das wär doch nett!“
 > *Schluss Lego.*
@@ -109,7 +110,7 @@ Bilder-Schnitzeljagd: Start [an der Haustür] → Bildkarte [Ort A] → dort Bil
 > *Anfang.* Heute brauchst du einen Würfel! [Würfle einmal. So viele Schritte gehst du …] oder [Die Punkte zeigen dir …]
 > Dort wartet ein Buch über riesige Tiere, die vor langer, langer Zeit gelebt haben. *Schluss Pixi.*
 
-### Tag 17 (Do) – Der Reim in der Küche · 🧱 Lego 6
+### Tag 17 (Do) – Der Reim in der Küche · 🧱 Lego 5
 > *Anfang.* Diesmal kommt der Reim aus der Küche:
 > „Wo es brutzelt, wo es kocht, wo man Kekse gerne mocht', da versteckt sich heut was Feines, such mal, ist es groß oder kleines?“
 > *Schluss Lego.*
@@ -122,7 +123,7 @@ Bilder-Schnitzeljagd: Start [an der Haustür] → Bildkarte [Ort A] → dort Bil
 > *Anfang.* In der Küche hat jemand ein Glas mit lila Saft stehen lassen! Wer war das? [Hinweis zum Fundort.]
 > Mit dem lila Saft kannst du zaubern: Er wechselt die Farbe! *Schluss Experiment.*
 
-### Tag 20 (So) – Der Reim im Bad · 🧱 Lego 7
+### Tag 20 (So) – Der Reim im Bad · 🧱 Lego 6
 > *Anfang.* Noch ein Reim, diesmal aus dem Bad:
 > „Seife, Zahnbürst, Handtuch weich, hier versteckt sich etwas gleich. Schau genau, mein Detektiv, ob's im Schrank ist oder tief!“
 > *Schluss Lego.*
@@ -140,7 +141,7 @@ Bilder-Schnitzeljagd: Start [an der Haustür] → Bildkarte [Ort A] → dort Bil
 > *Anfang.* Auf deiner Fallkarte steht eine geheime Botschaft. Aber sie ist unsichtbar!
 > [So machst du sie sichtbar: … ] Die Botschaft zeigt dir, wo du suchen musst. *Schluss.*
 
-### Tag 24 (Do) – Der letzte Fall · 🧱 Lego 8 – Finale
+### Tag 24 (Do) – Der letzte Fall · 🧱 Lego 7 – Finale
 > *Anfang.* Detektiv [Name], das ist dein letzter und größter Fall! Du hast 23 Fälle gelöst. Die ganze Detektivzentrale ist stolz auf dich!
 > [Großes Finale-Rätsel, ggf. mit Hinweisen aus früheren Fällen.]
 > Wenn du die Zahl findest und das Schloss öffnest, wartet eine Überraschung auf dich. Viel Erfolg, Meisterdetektiv!

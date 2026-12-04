@@ -6,6 +6,7 @@ const INK: Record<FundTyp, string> = {
   experiment: 'var(--c-green)',
   pixi: 'var(--c-blue)',
   buch: 'var(--c-navy)',
+  figur: '#c48a12',
 };
 
 /** Leichte, aber feste Schräglage pro Tag – wirkt wie echt gestempelt. */

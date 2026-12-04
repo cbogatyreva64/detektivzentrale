@@ -150,8 +150,19 @@ export const IconBook = (p: P) => (
   </Svg>
 );
 
+/** Geschenk: Spielfigur, z. B. zum Nikolaus */
+export const IconGift = (p: P) => (
+  <Svg {...p}>
+    <rect x="3.5" y="9" width="17" height="4" rx="1" />
+    <path d="M5 13v7.5h14V13" />
+    <path d="M12 9v11.5" />
+    <path d="M12 9c-1.5-3.5-6-4-6-1.5S10 9 12 9c2 0 6 .5 6-1.5S13.5 5.5 12 9z" />
+  </Svg>
+);
+
 export function FundIcon({ typ, ...p }: P & { typ: FundTyp }) {
   if (typ === 'lego') return <IconLego {...p} />;
+  if (typ === 'figur') return <IconGift {...p} />;
   if (typ === 'experiment') return <IconTube {...p} />;
   return <IconBook {...p} />;
 }

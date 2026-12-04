@@ -356,6 +356,7 @@ button:focus-visible {
 .fund-experiment { color: var(--c-green); }
 .fund-pixi { color: var(--c-blue); }
 .fund-buch { color: var(--c-navy); }
+.fund-figur { color: #c48a12; }
 
 .lang-switch {
   display: flex;
