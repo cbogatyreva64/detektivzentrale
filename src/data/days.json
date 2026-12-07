@@ -65,18 +65,18 @@
   {
     "tag": 8,
     "datum": "2026-12-08",
-    "typ": "experiment",
-    "titel": "Der Zahlen-Code",
-    "fund": "Kresse",
+    "typ": "lego",
+    "titel": "Der Fingerabdruck-Dieb",
+    "fund": "Lego 3",
     "code": 1,
-    "tagebuch": true
+    "tagebuch": false
   },
   {
     "tag": 9,
     "datum": "2026-12-09",
-    "typ": "lego",
-    "titel": "Das Foto aus dem Archiv",
-    "fund": "Lego 3",
+    "typ": "buch",
+    "titel": "Wer war im Zimmer?",
+    "fund": "Detektivbuch 3",
     "code": 7,
     "tagebuch": false
   },
@@ -110,11 +110,11 @@
   {
     "tag": 13,
     "datum": "2026-12-13",
-    "typ": "buch",
-    "titel": "Wer war im Zimmer?",
-    "fund": "Detektivbuch 3",
+    "typ": "experiment",
+    "titel": "Der Zahlen-Code",
+    "fund": "Kresse",
     "code": 10,
-    "tagebuch": false
+    "tagebuch": true
   },
   {
     "tag": 14,

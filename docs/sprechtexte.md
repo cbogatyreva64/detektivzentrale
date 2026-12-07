@@ -70,13 +70,18 @@ Bilder-Schnitzeljagd: Start [an der Haustür] → Bildkarte [Ort A] → dort Bil
 > *Anfang.* Jemand ist durch die Wohnung geschlichen und hat Fußspuren hinterlassen! Folge den Spuren, Schritt für Schritt.
 > [Wo beginnen die Spuren?] Am Ende der Spur findest du die Lösung. *Schluss.*
 
-### Tag 8 (Di) – Der Zahlen-Code · 🧪 Kresse
-> *Anfang.* Im Archiv der Detektivzentrale haben wir ein altes Foto gefunden. Darauf ist ein Ort bei dir zu Hause.
-> Schau dir das Foto auf deiner Fallkarte genau an. Wo ist das? Geh dorthin! *Schluss Experiment.*
+### Tag 8 (Di) – Der Fingerabdruck-Dieb · 🧱 Lego 3
+Vorbereiten: Verdächtigen-Kartei (Fingerabdrücke von [Mama, Papa, …] mit Foto daneben) neben das iPad legen,
+den Täter-Fingerabdruck als „Beweisstück“ an den Tatort hängen, Lego und Code-Sticker beim Platz des Täters verstecken.
+> *Anfang.* Alarm in der Detektivzentrale! Heute Nacht hat jemand ein Lego-Teil gestohlen.
+> Aber der Dieb hat einen Fehler gemacht: Er hat einen Fingerabdruck hinterlassen! Das Beweisstück hängt [am Kühlschrank].
+> Neben dem iPad liegt deine Verdächtigen-Kartei mit den Fingerabdrücken von [Mama, Papa und …].
+> Nimm deine Lupe und vergleiche ganz genau: Welcher Fingerabdruck passt?
+> Wenn du den Dieb gefunden hast, such bei [seinen Hausschuhen]. Dort hat er die Beute versteckt! *Schluss.*
 
-### Tag 9 (Mi) – Das Foto aus dem Archiv · 🧱 Lego 3
-> *Anfang.* Im Archiv der Detektivzentrale haben wir ein altes Bild gefunden. Darauf ist ein Ort bei dir zu Hause.
-> Das Bild liegt [neben dem iPad]. Schau es dir genau an. Wo ist das? Geh dorthin! *Schluss Lego.*
+### Tag 9 (Mi) – Wer war im Zimmer? · 📖 Detektivbuch 3
+> *Anfang.* Jemand war in deinem Zimmer und hat etwas verändert! Schau dich genau um: Was ist anders als sonst?
+> [Was wurde verändert?] Dort findest du dein Buch. *Schluss.*
 
 ### Tag 10 (Do) – Das zerrissene Bild · 📖 Pixi: Vulkane
 > *Anfang.* Oh je, ein Bild ist in viele Stücke zerrissen! [Die Teile sind …] Puzzle sie zusammen.
@@ -92,9 +97,10 @@ Bilder-Schnitzeljagd: Start [an der Haustür] → Bildkarte [Ort A] → dort Bil
 > [Start: … , dann …] Am Ziel ist alles für einen echten Vulkan. Aber Achtung: Er wird sprudeln!
 > *Schluss Experiment.*
 
-### Tag 13 (So) – Wer war im Zimmer? · 📖 Detektivbuch 3
-> *Anfang.* Jemand war in deinem Zimmer und hat etwas verändert! Schau dich genau um: Was ist anders als sonst?
-> [Was wurde verändert?] Dort findest du dein Buch. *Schluss.*
+### Tag 13 (So) – Der Zahlen-Code · 🧪 Kresse
+> *Anfang.* Heute bekommst du einen Zahlen-Code. [Code-Erklärung, z. B. „3 Schritte zum Fenster, dann 2 nach links.“]
+> Dort findest du Samen. Die pflanzt du ein und gießt sie jeden Tag. Mach jeden Tag ein Foto. Dann siehst du, wie sie wachsen!
+> *Schluss Experiment.*
 
 ### Tag 14 (Mo) – Der Schritte-Code · 🧪 Pfeffer flieht
 > *Anfang.* Heute brauchst du deine Füße! Stell dich [an die Haustür]. Jetzt geh [fünf] große Schritte geradeaus.

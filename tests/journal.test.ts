@@ -38,7 +38,7 @@ describe('Tagebuch', () => {
   });
 
   it('enthält genau die Experiment-Tage', () => {
-    expect(DAYS.filter((d) => d.tagebuch).map((d) => d.tag)).toEqual([5, 8, 12, 14, 15, 19, 21, 22]);
+    expect(DAYS.filter((d) => d.tagebuch).map((d) => d.tag)).toEqual([5, 12, 13, 14, 15, 19, 21, 22]);
   });
 });
 
@@ -52,6 +52,6 @@ describe('Wochenplan', () => {
 
   it('Kresse ist die Zeitreihe', async () => {
     const { TIMELINE_DAYS } = await import('../src/lib/journal');
-    expect([...TIMELINE_DAYS]).toEqual([8]);
+    expect([...TIMELINE_DAYS]).toEqual([13]);
   });
 });
