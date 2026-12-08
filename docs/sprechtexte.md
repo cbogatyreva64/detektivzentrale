@@ -79,9 +79,13 @@ den Täter-Fingerabdruck als „Beweisstück“ an den Tatort hängen, Lego und 
 > Nimm deine Lupe und vergleiche ganz genau: Welcher Fingerabdruck passt?
 > Wenn du den Dieb gefunden hast, such bei [seinen Hausschuhen]. Dort hat er die Beute versteckt! *Schluss.*
 
-### Tag 9 (Mi) – Wer war im Zimmer? · 📖 Detektivbuch 3
-> *Anfang.* Jemand war in deinem Zimmer und hat etwas verändert! Schau dich genau um: Was ist anders als sonst?
-> [Was wurde verändert?] Dort findest du dein Buch. *Schluss.*
+### Tag 9 (Mi) – Die unsichtbare Botschaft · 🧪 Geheimschrift-Set
+Vorbereiten: Mit dem Geheimstift aus dem Set ein einfaches Wort auf einen Zettel schreiben (z. B. BETT), Zettel neben das iPad legen,
+das Set an einem anderen Ort verstecken, Code-Sticker an den Ort, den das Wort nennt.
+> *Anfang.* Die Detektivzentrale hat dir eine geheime Botschaft geschickt. Der Zettel liegt [neben dem iPad]. Aber schau mal: Da steht … nichts!
+> Die Botschaft ist unsichtbar! Um sie sichtbar zu machen, brauchst du eine geheime Detektiv-Ausrüstung. Die ist [in deinem Hausschuh] versteckt.
+> Wenn du die Botschaft lesen kannst, weißt du, wo die Zahl versteckt ist!
+> Und ab heute kannst du selbst geheime Nachrichten schreiben, die nur echte Detektive lesen können! *Schluss Experiment.*
 
 ### Tag 10 (Do) – Das zerrissene Bild · 📖 Pixi: Vulkane
 > *Anfang.* Oh je, ein Bild ist in viele Stücke zerrissen! [Die Teile sind …] Puzzle sie zusammen.
@@ -97,20 +101,20 @@ den Täter-Fingerabdruck als „Beweisstück“ an den Tatort hängen, Lego und 
 > [Start: … , dann …] Am Ziel ist alles für einen echten Vulkan. Aber Achtung: Er wird sprudeln!
 > *Schluss Experiment.*
 
-### Tag 13 (So) – Der Zahlen-Code · 🧪 Kresse
-> *Anfang.* Heute bekommst du einen Zahlen-Code. [Code-Erklärung, z. B. „3 Schritte zum Fenster, dann 2 nach links.“]
-> Dort findest du Samen. Die pflanzt du ein und gießt sie jeden Tag. Mach jeden Tag ein Foto. Dann siehst du, wie sie wachsen!
-> *Schluss Experiment.*
+### Tag 13 (So) – Das Geheimnis der dunklen Kammer · 🧪 Camera obscura
+> *Anfang.* Weißt du, wie Detektive früher heimlich beobachtet haben? Mit einer geheimen Kamera, ganz ohne Strom!
+> Heute baust du deine eigene. Aber Achtung: In dieser Kamera steht die Welt auf dem Kopf!
+> Die Bauteile hat jemand [im dunkelsten Schrank der Wohnung] versteckt. Ich wiederhole: [im dunkelsten Schrank]! *Schluss Experiment.*
 
-### Tag 14 (Mo) – Der Schritte-Code · 🧪 Pfeffer flieht
+### Tag 14 (Mo) – Der Schritte-Code · 🧪 Hologramm-Illusion
 > *Anfang.* Heute brauchst du deine Füße! Stell dich [an die Haustür]. Jetzt geh [fünf] große Schritte geradeaus.
 > Dann [drei] kleine Schritte nach [links]. Ich wiederhole: [fünf große, drei kleine nach links.]
-> Dort findest du alles für ein Experiment: Der Pfeffer wird gleich vor deinem Finger fliehen! *Schluss Experiment.*
+> Dort findest du ein Experiment, mit dem du Bilder in der Luft schweben lässt. Wie Zauberei! *Schluss Experiment.*
 
-### Tag 15 (Di) – Der Reim im Badezimmer · 🧪 Schwimmt oder sinkt?
-> *Anfang.* Ein Reim aus dem Badezimmer:
-> „Wo das Wasser plätschert fein, liegen Dinge, groß und klein. Schwimmen sie oder gehen sie unter? Probier's aus, das macht dich munter!“
-> *Schluss Experiment.*
+### Tag 15 (Di) – Der Reim im Badezimmer · 🧪 Spiegeltricks
+> *Anfang.* Ein Reim aus dem Badezimmer. Hör gut zu:
+> „Wer schaut dich an und sieht aus wie du? Er macht alles nach, schau ihm mal zu! Such dort, wo er wohnt, ganz blank und klar – da liegt ein Geheimnis, das ist wunderbar!“
+> Mit Spiegeln können Detektive sogar um die Ecke schauen! *Schluss Experiment.*
 
 ### Tag 16 (Mi) – Der Würfel-Code · 📖 Pixi: Dinosaurier
 > *Anfang.* Heute brauchst du einen Würfel! [Würfle einmal. So viele Schritte gehst du …] oder [Die Punkte zeigen dir …]
@@ -121,31 +125,32 @@ den Täter-Fingerabdruck als „Beweisstück“ an den Tatort hängen, Lego und 
 > „Wo es brutzelt, wo es kocht, wo man Kekse gerne mocht', da versteckt sich heut was Feines, such mal, ist es groß oder kleines?“
 > *Schluss Lego.*
 
-### Tag 18 (Fr) – Ein Anruf vom Kommissar · 📖 Detektivbuch 4
+### Tag 18 (Fr) – Ein Anruf vom Kommissar · 📖 Detektivbuch 3
 > *Anfang.* Kkkhh … Hier spricht der Kommissar persönlich! Detektiv, ich brauche deine Hilfe.
 > [Auftrag/Hinweis des Kommissars.] Ich verlasse mich auf dich! *Schluss.*
 
-### Tag 19 (Sa) – Wer war in der Küche? · 🧪 Rotkohl-Farbzauber
-> *Anfang.* In der Küche hat jemand ein Glas mit lila Saft stehen lassen! Wer war das? [Hinweis zum Fundort.]
-> Mit dem lila Saft kannst du zaubern: Er wechselt die Farbe! *Schluss Experiment.*
+### Tag 19 (Sa) – Wer war in der Küche? · 🧪 Farblabor
+> *Anfang.* In der Küche hat jemand bunte Farbkleckse hinterlassen! Rot, blau, gelb … Wer war das?
+> [Hinweis zum Fundort.] Dort findest du ein echtes Farblabor.
+> Finde heraus, welche Farben sich in einer Farbe verstecken! *Schluss Experiment.*
 
 ### Tag 20 (So) – Der Reim im Bad · 🧱 Lego 6
 > *Anfang.* Noch ein Reim, diesmal aus dem Bad:
 > „Seife, Zahnbürst, Handtuch weich, hier versteckt sich etwas gleich. Schau genau, mein Detektiv, ob's im Schrank ist oder tief!“
 > *Schluss Lego.*
 
-### Tag 21 (Mo) – Die Spürnase · 🧪 Fingerabdrücke
-> *Anfang.* Heute lernst du, wie echte Detektive Täter überführen: mit Fingerabdrücken! Jeder Mensch hat ganz eigene, keiner ist wie der andere.
-> Aber zuerst musst du dein Spuren-Set finden. Dafür brauchst du keine Lupe, sondern deine Nase! Riech mal … [Wonach riecht es? Zimt, Orange?]
+### Tag 21 (Mo) – Die Spürnase · 🧪 Fingerabdruck-Set
+> *Anfang.* Erinnerst du dich an den Fingerabdruck-Dieb? Heute bekommst du deine eigene Ausrüstung, um Fingerabdrücke sichtbar zu machen, wie ein echter Detektiv!
+> Aber zuerst musst du sie finden. Dafür brauchst du keine Lupe, sondern deine Nase! Riech mal … [Wonach riecht es? Zimt, Orange?]
 > Folge dem Geruch wie ein Spürhund! *Schluss Experiment.*
 
-### Tag 22 (Di) – Das fehlende Beweisstück · 🧪 Magnete
-> *Anfang.* Ein Beweisstück ist verschwunden. Es ist aus Metall! Mit diesem Werkzeug findest du es: einem Magneten.
-> [Wo ist der Magnet, wo das Beweisstück?] Probier aus, was der Magnet alles festhalten kann! *Schluss Experiment.*
+### Tag 22 (Di) – Wer war im Zimmer? · 📖 Detektivbuch 4
+> *Anfang.* Jemand war in deinem Zimmer und hat etwas verändert! Schau dich genau um: Was ist anders als sonst?
+> [Was wurde verändert?] Dort findest du dein Buch. *Schluss.*
 
-### Tag 23 (Mi) – Die unsichtbare Botschaft · 📖 Detektivbuch 5
-> *Anfang.* Auf deiner Fallkarte steht eine geheime Botschaft. Aber sie ist unsichtbar!
-> [So machst du sie sichtbar: … ] Die Botschaft zeigt dir, wo du suchen musst. *Schluss.*
+### Tag 23 (Mi) – Das fehlende Beweisstück · 📖 Detektivbuch 5
+> *Anfang.* Ein Beweisstück ist verschwunden! Ohne Beweisstück können wir den Fall nicht lösen.
+> [Hinweis zum Versteck.] Dort findest du dein letztes Detektivbuch! *Schluss.*
 
 ### Tag 24 (Do) – Der letzte Fall · 🧱 Lego 7 – Finale
 > *Anfang.* Detektiv [Name], das ist dein letzter und größter Fall! Du hast 23 Fälle gelöst. Die ganze Detektivzentrale ist stolz auf dich!

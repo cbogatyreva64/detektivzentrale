@@ -38,20 +38,24 @@ describe('Tagebuch', () => {
   });
 
   it('enthält genau die Experiment-Tage', () => {
-    expect(DAYS.filter((d) => d.tagebuch).map((d) => d.tag)).toEqual([5, 12, 13, 14, 15, 19, 21, 22]);
+    expect(DAYS.filter((d) => d.tagebuch).map((d) => d.tag)).toEqual([5, 9, 12, 13, 14, 15, 19, 21]);
   });
 });
 
 describe('Wochenplan', () => {
-  it('Experimente nur montags, dienstags oder am Wochenende', () => {
-    for (const d of DAYS.filter((x) => x.typ === 'experiment')) {
+  // Fertige Sets gehen an jedem Tag; selbst vorbereitete Experimente nur Mo/Di/Wochenende
+  const SETS = ['Camera obscura', 'Hologramm-Illusion', 'Spiegeltricks', 'Farblabor', 'Fingerabdruck-Set', 'Geheimschrift-Set'];
+
+  it('Selbst vorbereitete Experimente nur montags, dienstags oder am Wochenende', () => {
+    for (const d of DAYS.filter((x) => x.typ === 'experiment' && !SETS.includes(x.fund))) {
       const wd = new Date(`${d.datum}T12:00:00`).getDay();
       expect([0, 1, 2, 6], `Tag ${d.tag}`).toContain(wd);
     }
   });
 
-  it('Kresse ist die Zeitreihe', async () => {
+  it('Zeitreihe nur, wenn es eine Kresse gibt', async () => {
     const { TIMELINE_DAYS } = await import('../src/lib/journal');
-    expect([...TIMELINE_DAYS]).toEqual([13]);
+    const kresse = DAYS.filter((d) => d.fund === 'Kresse').map((d) => d.tag);
+    expect([...TIMELINE_DAYS]).toEqual(kresse);
   });
 });

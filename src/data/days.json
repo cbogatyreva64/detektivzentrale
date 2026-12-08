@@ -74,11 +74,11 @@
   {
     "tag": 9,
     "datum": "2026-12-09",
-    "typ": "buch",
-    "titel": "Wer war im Zimmer?",
-    "fund": "Detektivbuch 3",
+    "typ": "experiment",
+    "titel": "Die unsichtbare Botschaft",
+    "fund": "Geheimschrift-Set",
     "code": 7,
-    "tagebuch": false
+    "tagebuch": true
   },
   {
     "tag": 10,
@@ -111,8 +111,8 @@
     "tag": 13,
     "datum": "2026-12-13",
     "typ": "experiment",
-    "titel": "Der Zahlen-Code",
-    "fund": "Kresse",
+    "titel": "Das Geheimnis der dunklen Kammer",
+    "fund": "Camera obscura",
     "code": 10,
     "tagebuch": true
   },
@@ -121,7 +121,7 @@
     "datum": "2026-12-14",
     "typ": "experiment",
     "titel": "Der Schritte-Code",
-    "fund": "Pfeffer flieht",
+    "fund": "Hologramm-Illusion",
     "code": 7,
     "tagebuch": true
   },
@@ -130,7 +130,7 @@
     "datum": "2026-12-15",
     "typ": "experiment",
     "titel": "Der Reim im Badezimmer",
-    "fund": "Schwimmt oder sinkt?",
+    "fund": "Spiegeltricks",
     "code": 14,
     "tagebuch": true
   },
@@ -157,7 +157,7 @@
     "datum": "2026-12-18",
     "typ": "buch",
     "titel": "Ein Anruf vom Kommissar",
-    "fund": "Detektivbuch 4",
+    "fund": "Detektivbuch 3",
     "code": 6,
     "tagebuch": false
   },
@@ -166,7 +166,7 @@
     "datum": "2026-12-19",
     "typ": "experiment",
     "titel": "Wer war in der Küche?",
-    "fund": "Rotkohl-Farbzauber",
+    "fund": "Farblabor",
     "code": 9,
     "tagebuch": true
   },
@@ -184,24 +184,24 @@
     "datum": "2026-12-21",
     "typ": "experiment",
     "titel": "Die Spürnase",
-    "fund": "Fingerabdrücke",
+    "fund": "Fingerabdruck-Set",
     "code": 7,
     "tagebuch": true
   },
   {
     "tag": 22,
     "datum": "2026-12-22",
-    "typ": "experiment",
-    "titel": "Das fehlende Beweisstück",
-    "fund": "Magnete",
+    "typ": "buch",
+    "titel": "Wer war im Zimmer?",
+    "fund": "Detektivbuch 4",
     "code": 1,
-    "tagebuch": true
+    "tagebuch": false
   },
   {
     "tag": 23,
     "datum": "2026-12-23",
     "typ": "buch",
-    "titel": "Die unsichtbare Botschaft",
+    "titel": "Das fehlende Beweisstück",
     "fund": "Detektivbuch 5",
     "code": 9,
     "tagebuch": false
