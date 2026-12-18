@@ -31,7 +31,7 @@ export function VoiceCard() {
           class="p-btn"
           onClick={() => {
             setName(currentVoiceName());
-            speak('Hallo Detektiv! Hier ist Kommissarin Eule von der Tier-Agentur.');
+            speak('Hallo Detektiv! Hier ist Kommissarin Eule von der Tier-Agentur.', { interrupt: true });
           }}
         >
           Probe hören

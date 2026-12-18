@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import type { FundTyp } from '../lib/days';
 import type { RaetselTyp } from '../lib/puzzles';
 import { sfx } from '../lib/sounds';
@@ -67,7 +67,7 @@ function Finale3({ say, onDone, typ }: PuzzleProps) {
   const [step, setStep] = useState(0);
   const s = FINALE_STEPS[step];
   useEffect(() => {
-    say(s.text, step === 0);
+    say(s.text, { important: true, append: step === 0 });
   }, [step]);
   return (
     <div class="finale3">
@@ -112,23 +112,32 @@ export function PuzzleHost({ raetsel, typ, onSolved }: { raetsel: RaetselTyp; ty
   const [phase, setPhase] = useState<'intro' | 'play' | 'won'>('intro');
   const [hint, setHint] = useState(INTRO[raetsel]);
 
-  useEffect(() => () => stopSpeaking(), []);
+  const won = useRef(false);
+  // Beim Verlassen verstummen – aber nach dem Lösen den Jubel und den Fundort noch fertig sprechen lassen
+  useEffect(
+    () => () => {
+      if (!won.current) stopSpeaking();
+    },
+    [],
+  );
 
-  function say(text: string, queue = false) {
-    setHint(queue ? (h) => `${h} ${text}` : text);
-    speak(text, queue);
+  function say(text: string, opts: { important?: boolean; append?: boolean } = {}) {
+    setHint(opts.append ? (h) => `${h} ${text}` : text);
+    speak(text, { droppable: !opts.important });
   }
 
   function start() {
     sfx.tap();
     setPhase('play');
-    say(INTRO[raetsel]);
+    setHint(INTRO[raetsel]);
+    speak(INTRO[raetsel], { interrupt: true });
   }
 
   function done() {
+    won.current = true;
     setPhase('won');
     sfx.success();
-    say('Super gemacht, Detektiv! Fall gelöst!');
+    say('Super gemacht, Detektiv! Jetzt verrate ich dir den Geheimcode.', { important: true });
     window.setTimeout(onSolved, 1400);
   }
 
@@ -147,8 +156,38 @@ export function PuzzleHost({ raetsel, typ, onSolved }: { raetsel: RaetselTyp; ty
   const p: PuzzleProps = { say, onDone: done, typ };
   return (
     <div class={`puzzle-host ${phase}`}>
-      <Eule text={hint} onRepeat={() => speak(hint)} />
+      <Eule text={hint} onRepeat={() => speak(hint, { interrupt: true })} />
       <div class="puzzle-body">{raetsel === 'finale' ? <Finale3 {...p} /> : single(raetsel, p)}</div>
+    </div>
+  );
+}
+
+/** So liest die Eule den Code vor – zweistellig auch Ziffer für Ziffer. */
+export function codeSpeech(code: number): string {
+  const d = String(code);
+  return d.length === 2
+    ? `Der Geheimcode ist ${code}: erst die ${d[0]}, dann die ${d[1]}! Tippe ihn ins Schloss!`
+    : `Der Geheimcode ist die ${code}! Tippe sie ins Schloss!`;
+}
+
+/** Nach dem Rätsel: Die Eule verrät den Geheimcode, der dann ins Schloss getippt wird. */
+export function CodeReveal({ code }: { code: number }) {
+  const text = codeSpeech(code);
+  useEffect(() => {
+    speak(text);
+  }, []);
+  return (
+    <div class="code-reveal">
+      <Animal id="eule" outfit={{ hat: true }} size={84} />
+      <div class="code-card" aria-label={`Geheimcode ${code}`}>
+        <span class="code-card-label">Geheimcode</span>
+        <span class="code-card-digits">{code}</span>
+      </div>
+      {canSpeak() && (
+        <button class="round-btn" onClick={() => speak(text, { interrupt: true })} aria-label="Code nochmal vorlesen">
+          <IconSpeaker size={36} />
+        </button>
+      )}
     </div>
   );
 }
@@ -173,7 +212,7 @@ export function FundReveal({
     : 'Super! Frag Mama oder Papa, wo dein Fund versteckt ist!';
 
   useEffect(() => {
-    if (announce) window.setTimeout(() => speak(text, true), 300);
+    if (announce) window.setTimeout(() => speak(text), 300);
   }, []);
 
   return (
@@ -190,7 +229,11 @@ export function FundReveal({
           </div>
         )}
         {canSpeak() && (
-          <button class="round-btn" onClick={() => speak(text)} aria-label="Vorlesen, wo der Fund ist">
+          <button
+            class="round-btn"
+            onClick={() => speak(text, { interrupt: true })}
+            aria-label="Vorlesen, wo der Fund ist"
+          >
             <IconSpeaker size={36} />
           </button>
         )}

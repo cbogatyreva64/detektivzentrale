@@ -10,7 +10,7 @@ import { CameraButton, PhotoStrip } from '../components/Photos';
 import { CodeLock } from '../components/CodeLock';
 import { FundIcon, IconFolder, IconHome } from '../components/Icons';
 import { MessagePlayer } from '../components/MessagePlayer';
-import { FundReveal, PuzzleHost } from '../components/PuzzleHost';
+import { CodeReveal, FundReveal, PuzzleHost } from '../components/PuzzleHost';
 import { Stamp } from '../components/Stamp';
 import { Calendar } from './Calendar';
 import { Finale } from './Finale';
@@ -25,6 +25,9 @@ function ResearchSection({ tag }: { tag: number }) {
   );
 }
 
+/** Rätsel geschafft, Code noch nicht eingegeben – hält, solange die App offen ist. */
+const puzzleDone = new Set<number>();
+
 export function DayView({ tag }: { tag: number }) {
   const { today, progress, overrides, recordings, settings } = useAppState();
   const day = getDay(tag)!;
@@ -32,6 +35,7 @@ export function DayView({ tag }: { tag: number }) {
   const [showFinale, setShowFinale] = useState(false);
   const [justSolved, setJustSolved] = useState(false);
   const [replay, setReplay] = useState(false);
+  const [codeTime, setCodeTime] = useState(() => puzzleDone.has(tag));
 
   // Tür noch zu (z. B. QR-Code zu früh gescannt) → Kalender, Tür wackelt
   if (!isUnlocked(day, today) && !progress[tag]) return <Calendar nudge={tag} />;
@@ -96,7 +100,29 @@ export function DayView({ tag }: { tag: number }) {
 
         <section class="lock-area">
           {!day.raetsel && <CodeLock code={effectiveCode(day, overrides)} solved={solved} onSolved={onSolved} />}
-          {day.raetsel && !solved && !flying && <PuzzleHost raetsel={day.raetsel} typ={day.typ} onSolved={onSolved} />}
+          {day.raetsel && !solved && !flying && !codeTime && (
+            <PuzzleHost
+              raetsel={day.raetsel}
+              typ={day.typ}
+              onSolved={() => {
+                puzzleDone.add(tag);
+                setCodeTime(true);
+              }}
+            />
+          )}
+          {day.raetsel && !solved && !flying && codeTime && (
+            <div class="code-after">
+              <CodeReveal code={effectiveCode(day, overrides)} />
+              <CodeLock
+                code={effectiveCode(day, overrides)}
+                solved={false}
+                onSolved={() => {
+                  puzzleDone.delete(tag);
+                  void onSolved();
+                }}
+              />
+            </div>
+          )}
           {day.raetsel && replay && (
             <PuzzleHost key="replay" raetsel={day.raetsel} typ={day.typ} onSolved={() => setReplay(false)} />
           )}

@@ -20,8 +20,8 @@ import { FundIcon, IconLupe } from './Icons';
 
 export interface PuzzleProps {
   onDone: () => void;
-  /** queue: nicht unterbrechen, sondern hinten anhängen */
-  say: (text: string, queue?: boolean) => void;
+  /** important: wird sicher gesagt; sonst kurze Rückmeldung, die veralten darf. append: an die Sprechblase anhängen */
+  say: (text: string, opts?: { important?: boolean; append?: boolean }) => void;
   rounds?: number;
   typ?: FundTyp;
 }
@@ -70,12 +70,12 @@ export function Schatten({ onDone, say, rounds = 3 }: PuzzleProps) {
     }
     sfx.right();
     setReveal(true);
-    say(`Richtig! Das war ${ANIMALS[a].der}!`);
+    say(`Richtig! Das war ${ANIMALS[a].der}!`, { important: true });
     window.setTimeout(() => {
       setReveal(false);
       if (i + 1 < list.length) {
         setI(i + 1);
-        say('Und wer versteckt sich hier?');
+        say('Und wer versteckt sich hier?', { important: true });
       } else onDone();
     }, 1700);
   }
@@ -130,12 +130,12 @@ export function Spuren({ onDone, say, rounds = 2, typ = 'lego' }: PuzzleProps) {
     }
     sfx.right();
     setSolvedLine(k);
-    say(`Super! ${cap(ANIMALS[animals[k]].der)} hat den Weg gefunden!`);
+    say(`Super! ${cap(ANIMALS[animals[k]].der)} hat den Weg gefunden!`, { important: true });
     window.setTimeout(() => {
       setSolvedLine(null);
       if (i + 1 < list.length) {
         setI(i + 1);
-        say('Noch einmal! Welches Tier kommt beim Fund an?');
+        say('Noch einmal! Welches Tier kommt beim Fund an?', { important: true });
       } else onDone();
     }, 1900);
   }
@@ -234,7 +234,7 @@ export function Verdaechtige({ onDone, say, rounds = 2 }: PuzzleProps) {
   useEffect(() => {
     const text = l.clues.map(clueText).join(' ');
     // erste Runde: Hinweise nach der Einleitung anhängen
-    say(i === 0 ? `Hör gut zu! ${text}` : `Ein neuer Fall! ${text}`, i === 0);
+    say(i === 0 ? `Hör gut zu! ${text}` : `Ein neuer Fall! ${text}`, { important: true, append: i === 0 });
   }, [i]);
 
   function choose(k: number) {
@@ -247,7 +247,7 @@ export function Verdaechtige({ onDone, say, rounds = 2 }: PuzzleProps) {
     }
     sfx.right();
     setCaught(true);
-    say(`Erwischt! ${cap(ANIMALS[l.suspects[k].animal].der)} war es!`);
+    say(`Erwischt! ${cap(ANIMALS[l.suspects[k].animal].der)} war es!`, { important: true });
     window.setTimeout(() => {
       setCaught(false);
       if (i + 1 < list.length) setI(i + 1);
@@ -412,7 +412,7 @@ export function Unterschiede({ onDone, say }: PuzzleProps) {
     const left = SPOTS.length - next.size;
     if (left === 0) {
       done.current = true;
-      say('Du hast alle Unterschiede gefunden!');
+      say('Du hast alle Unterschiede gefunden!', { important: true });
       window.setTimeout(onDone, 1500);
     } else say(left === 1 ? 'Super! Nur noch einer!' : `Super! Noch ${left}.`);
   }

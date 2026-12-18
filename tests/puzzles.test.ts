@@ -54,8 +54,7 @@ describe('Tier-Rätsel', () => {
     expect(hitSpot(SPOTS, new Set(), 2, 118)).toBeNull();
     // Kreise überlappen sich nicht
     for (const a of SPOTS)
-      for (const b of SPOTS)
-        if (a !== b) expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThan(a.r + b.r - 1);
+      for (const b of SPOTS) if (a !== b) expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThan(a.r + b.r - 1);
   });
 
   it('Memory: 6 Paare, jedes Tier genau zweimal', () => {
@@ -87,5 +86,69 @@ describe('Vorlesestimme', () => {
     ];
     const sorted = list.filter((x) => voiceScore(x) >= 0).sort((a, b) => voiceScore(b) - voiceScore(a));
     expect(sorted.map((x) => x.name)).toEqual(['Anna (Premium)', 'Anna (Erweitert)', 'Anna']);
+  });
+});
+
+import { SpeechQueue, sentences } from '../src/lib/speech';
+
+describe('Vorlese-Warteschlange', () => {
+  function fake() {
+    const said: string[] = [];
+    let finish: (() => void) | null = null;
+    const q = new SpeechQueue({
+      say: (t, done) => {
+        said.push(t);
+        finish = done;
+      },
+      cancel: () => {
+        finish = null;
+      },
+    });
+    return { q, said, end: () => finish?.() };
+  }
+
+  it('teilt lange Texte in Sätze', () => {
+    expect(sentences('Hallo Detektiv! Hier ist Eule. Los?')).toEqual(['Hallo Detektiv!', 'Hier ist Eule.', 'Los?']);
+  });
+
+  it('spricht angefangene Sätze zu Ende, neue warten', () => {
+    const { q, said, end } = fake();
+    q.speak('Erster Satz. Zweiter Satz.');
+    q.speak('Richtig!', {});
+    expect(said).toEqual(['Erster Satz.']);
+    end();
+    end();
+    end();
+    expect(said).toEqual(['Erster Satz.', 'Zweiter Satz.', 'Richtig!']);
+  });
+
+  it('veraltete Rückmeldungen werden ersetzt, wichtige nie', () => {
+    const { q, said, end } = fake();
+    q.speak('Aufgabe.');
+    q.speak('Nein, falsch.', { droppable: true });
+    q.speak('Nein, schau genau.', { droppable: true });
+    q.speak('Hinweis bleibt.');
+    end();
+    end();
+    expect(said).toEqual(['Aufgabe.', 'Hinweis bleibt.']);
+    expect(q.pending()).toEqual([]);
+  });
+
+  it('Unterbrechen leert alles und beginnt sofort', () => {
+    const { q, said, end } = fake();
+    q.speak('Lang. Länger. Am längsten.');
+    q.speak('Nochmal!', { interrupt: true });
+    expect(said).toEqual(['Lang.', 'Nochmal!']);
+    end();
+    expect(q.pending()).toEqual([]);
+  });
+});
+
+import { codeSpeech } from '../src/components/PuzzleHost';
+
+describe('Geheimcode nach dem Rätsel', () => {
+  it('liest ein- und zweistellige Codes kindgerecht vor', () => {
+    expect(codeSpeech(9)).toBe('Der Geheimcode ist die 9! Tippe sie ins Schloss!');
+    expect(codeSpeech(16)).toBe('Der Geheimcode ist 16: erst die 1, dann die 6! Tippe ihn ins Schloss!');
   });
 });

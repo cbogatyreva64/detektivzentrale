@@ -56,20 +56,106 @@ export function canSpeak(): boolean {
   return typeof window !== 'undefined' && 'speechSynthesis' in window;
 }
 
-export function speak(text: string, queue = false) {
+export interface SpeakOptions {
+  /** Alles Laufende sofort abbrechen (z. B. Wiederholen-Knopf, Rätselstart) */
+  interrupt?: boolean;
+  /** Kurze Rückmeldung: darf durch eine neuere Rückmeldung ersetzt werden, solange sie noch nicht dran war */
+  droppable?: boolean;
+}
+
+interface Item {
+  text: string;
+  droppable: boolean;
+}
+
+/** Lange Texte satzweise sprechen – manche Stimmen brechen lange Texte sonst ab. */
+export function sentences(text: string): string[] {
+  return (text.match(/[^.!?]+[.!?]*/g) ?? [text]).map((s) => s.trim()).filter(Boolean);
+}
+
+/**
+ * Warteschlange: Ein angefangener Satz wird immer zu Ende gesprochen
+ * (außer bei `interrupt`). Ausgetauscht werden nur noch wartende Rückmeldungen.
+ */
+export class SpeechQueue {
+  private queue: Item[] = [];
+  private busy = false;
+  private gen = 0;
+
+  constructor(private engine: { say: (text: string, done: () => void) => void; cancel: () => void }) {}
+
+  speak(text: string, opts: SpeakOptions = {}) {
+    if (opts.interrupt) this.stop();
+    const droppable = !!opts.droppable;
+    // noch wartende Rückmeldungen sind jetzt veraltet
+    this.queue = this.queue.filter((i) => !i.droppable);
+    for (const s of sentences(text)) this.queue.push({ text: s, droppable });
+    this.next();
+  }
+
+  stop() {
+    this.gen++;
+    this.queue = [];
+    this.busy = false;
+    this.engine.cancel();
+  }
+
+  pending(): string[] {
+    return this.queue.map((i) => i.text);
+  }
+
+  private next() {
+    if (this.busy) return;
+    const item = this.queue.shift();
+    if (!item) return;
+    this.busy = true;
+    const gen = this.gen;
+    let finished = false;
+    const done = () => {
+      if (finished || gen !== this.gen) return;
+      finished = true;
+      this.busy = false;
+      this.next();
+    };
+    this.engine.say(item.text, done);
+  }
+}
+
+/** Utterances festhalten: Safari vergisst sie sonst mitten im Satz. */
+const alive = new Set<SpeechSynthesisUtterance>();
+
+const queue = new SpeechQueue({
+  say(text, done) {
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'de-DE';
+    const v = germanVoice();
+    if (v) u.voice = v;
+    u.rate = 0.95;
+    u.pitch = 1;
+    u.volume = volume;
+    alive.add(u);
+    // Sicherheitsnetz, falls das Ende-Ereignis ausbleibt (kommt bei iOS vor)
+    const guard = window.setTimeout(finish, 2500 + text.length * 120);
+    function finish() {
+      window.clearTimeout(guard);
+      alive.delete(u);
+      done();
+    }
+    u.onend = finish;
+    u.onerror = finish;
+    window.speechSynthesis.speak(u);
+  },
+  cancel() {
+    alive.clear();
+    window.speechSynthesis.cancel();
+  },
+});
+
+export function speak(text: string, opts: SpeakOptions = {}) {
   if (!canSpeak() || volume === 0) return;
-  const s = window.speechSynthesis;
-  if (!queue) s.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'de-DE';
-  const v = germanVoice();
-  if (v) u.voice = v;
-  u.rate = 0.95;
-  u.pitch = 1;
-  u.volume = volume;
-  s.speak(u);
+  queue.speak(text, opts);
 }
 
 export function stopSpeaking() {
-  if (canSpeak()) window.speechSynthesis.cancel();
+  if (canSpeak()) queue.stop();
 }

@@ -49,15 +49,14 @@ export function DayEditor({ day }: { day: Day }) {
           <span class={`flag ${langs.includes('de') ? 'on' : ''}`} title="Sprachnachricht">
             ♪
           </span>
-          {day.raetsel ? (
+          {day.raetsel && (
             <span class={`flag ${fundort ? 'on' : ''}`} title={fundort ? 'Fundort gewählt' : 'Kein Fundort gewählt'}>
               ⌂
             </span>
-          ) : (
-            <span class={`flag code ${custom ? 'custom' : ''}`} title={custom ? 'Eigener Code' : 'Standard-Code'}>
-              {code}
-            </span>
           )}
+          <span class={`flag code ${custom ? 'custom' : ''}`} title={custom ? 'Eigener Code' : 'Standard-Code'}>
+            {code}
+          </span>
           {progress[day.tag] && (
             <span class="flag on" title="gelöst">
               ✓
@@ -93,12 +92,12 @@ export function DayEditor({ day }: { day: Day }) {
                 </label>
               </div>
               <p class="p-note">
-                Rätsel in der App ({RAETSEL_LABEL[day.raetsel]}) – kein Code nötig. Nach dem Lösen zeigt und sagt die
-                App, wo der Fund versteckt ist.
+                Rätsel in der App ({RAETSEL_LABEL[day.raetsel]}). Danach verrät die Eule den Code, er tippt ihn ins
+                Schloss – und erst dann zeigt und sagt die App, wo der Fund versteckt ist. Kein Sticker nötig.
               </p>
             </>
           )}
-          {!day.raetsel && (
+          {
             <>
               <div class="de-code">
                 <label>
@@ -132,9 +131,9 @@ export function DayEditor({ day }: { day: Day }) {
                 )}
                 {!draftValid && <span class="p-error">1–99</span>}
               </div>
-              <p class="p-note">Nach einer Code-Änderung den Sticker für diesen Tag neu drucken.</p>
+              {!day.raetsel && <p class="p-note">Nach einer Code-Änderung den Sticker für diesen Tag neu drucken.</p>}
             </>
-          )}
+          }
           {progress[day.tag] && (
             <div class="p-row">
               <span>Gelöst am {shortDate(progress[day.tag].solvedAt)}</span>
