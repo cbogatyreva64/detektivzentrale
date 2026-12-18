@@ -10,7 +10,7 @@ import { CameraButton, PhotoStrip } from '../components/Photos';
 import { CodeLock } from '../components/CodeLock';
 import { FundIcon, IconFolder, IconHome } from '../components/Icons';
 import { MessagePlayer } from '../components/MessagePlayer';
-import { CodeReveal, FundReveal, PuzzleHost } from '../components/PuzzleHost';
+import { FundReveal, PuzzleHost } from '../components/PuzzleHost';
 import { Stamp } from '../components/Stamp';
 import { Calendar } from './Calendar';
 import { Finale } from './Finale';
@@ -25,7 +25,7 @@ function ResearchSection({ tag }: { tag: number }) {
   );
 }
 
-/** Rätsel geschafft, Code noch nicht eingegeben – hält, solange die App offen ist. */
+/** Rätsel geschafft, Code vom Fundort noch nicht eingegeben – hält, solange die App offen ist. */
 const puzzleDone = new Set<number>();
 
 export function DayView({ tag }: { tag: number }) {
@@ -112,7 +112,7 @@ export function DayView({ tag }: { tag: number }) {
           )}
           {day.raetsel && !solved && !flying && codeTime && (
             <div class="code-after">
-              <CodeReveal code={effectiveCode(day, overrides)} />
+              <FundReveal placeId={settings.fundorte[tag]} typ={day.typ} fund={day.fund} announce withCode />
               <CodeLock
                 code={effectiveCode(day, overrides)}
                 solved={false}

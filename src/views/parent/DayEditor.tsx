@@ -92,8 +92,8 @@ export function DayEditor({ day }: { day: Day }) {
                 </label>
               </div>
               <p class="p-note">
-                Rätsel in der App ({RAETSEL_LABEL[day.raetsel]}). Danach verrät die Eule den Code, er tippt ihn ins
-                Schloss – und erst dann zeigt und sagt die App, wo der Fund versteckt ist. Kein Sticker nötig.
+                Rätsel in der App ({RAETSEL_LABEL[day.raetsel]}). Danach zeigt und sagt die App den Fundort. Dort legst
+                du den Fund und den Code-Sticker hin; mit dem Code schließt er den Tag ab.
               </p>
             </>
           )}

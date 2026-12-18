@@ -144,11 +144,13 @@ describe('Vorlese-Warteschlange', () => {
   });
 });
 
-import { codeSpeech } from '../src/components/PuzzleHost';
+import { fundText } from '../src/components/PuzzleHost';
 
-describe('Geheimcode nach dem Rätsel', () => {
-  it('liest ein- und zweistellige Codes kindgerecht vor', () => {
-    expect(codeSpeech(9)).toBe('Der Geheimcode ist die 9! Tippe sie ins Schloss!');
-    expect(codeSpeech(16)).toBe('Der Geheimcode ist 16: erst die 1, dann die 6! Tippe ihn ins Schloss!');
+describe('Nach dem Rätsel', () => {
+  it('schickt zum Fundort und dort zum Geheimcode', () => {
+    expect(fundText('auf dem Sofa', true)).toBe(
+      'Dein Fund ist versteckt auf dem Sofa. Lauf schnell hin! Dort findest du auch den Geheimcode. Tipp ihn hier ins Schloss!',
+    );
+    expect(fundText(null, false)).toBe('Frag Mama oder Papa, wo dein Fund versteckt ist!');
   });
 });

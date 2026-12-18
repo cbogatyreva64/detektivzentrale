@@ -2223,7 +2223,7 @@ html:has(.kid) body {
   background: #fff8ec;
 }
 
-/* Nach dem Rätsel: Geheimcode + Schloss */
+/* Nach dem Rätsel: Fundort + Schloss */
 .code-after {
   display: flex;
   flex-wrap: wrap;
@@ -2231,34 +2231,4 @@ html:has(.kid) body {
   justify-content: center;
   gap: 24px 40px;
   width: 100%;
-}
-.code-reveal {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.code-card {
-  background: linear-gradient(160deg, #2a1f63, #8a3f8f);
-  border: 3px solid #ffd23f;
-  border-radius: 20px;
-  padding: 10px 26px 14px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  color: #fff;
-  box-shadow: 0 0 28px rgba(255, 210, 63, 0.35);
-  animation: pop-in 0.45s ease-out;
-}
-.code-card-label {
-  font-size: 15px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #ffd23f;
-  font-weight: 800;
-}
-.code-card-digits {
-  font-size: 84px;
-  font-weight: 900;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
 }

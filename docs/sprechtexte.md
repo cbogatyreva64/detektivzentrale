@@ -131,7 +131,7 @@ das Set an einem anderen Ort verstecken, Code-Sticker an den Ort, den das Wort n
 
 ### Ab Tag 19: Rätsel in der App
 Ab hier stellt **Kommissarin Eule** das Rätsel direkt in der App und liest es selbst vor. Eine Sprachnachricht ist **freiwillig**: Wenn du eine aufnimmst, erscheint oben wieder der Abspielknopf.
-Nach dem Rätsel verrät die Eule den Geheimcode, und er tippt ihn ins Schloss. Im Elternbereich beim Tag den **Fundort** wählen. Danach zeigt die App das Bild vom Ort und sagt, wo der Fund liegt.
+Im Elternbereich beim Tag den **Fundort** wählen. Nach dem Rätsel zeigt die App das Bild vom Ort und sagt, wo der Fund liegt. Dort den Code-Sticker dazulegen – mit dem Code schließt er den Tag im Schloss ab.
 
 ### Tag 19 (Sa) – Die verflixte Dschungel-Insel · 🧪 Farblabor · 🧩 Unterschiede finden
 > *(optional)* *Anfang.* Kommissarin Eule braucht deine Hilfe! Auf der Dschungel-Insel der Tier-Agentur hat jemand heimlich Sachen verändert. Finde alle fünf Unterschiede! *Schluss Experiment.*

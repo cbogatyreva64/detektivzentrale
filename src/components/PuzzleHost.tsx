@@ -137,7 +137,7 @@ export function PuzzleHost({ raetsel, typ, onSolved }: { raetsel: RaetselTyp; ty
     won.current = true;
     setPhase('won');
     sfx.success();
-    say('Super gemacht, Detektiv! Jetzt verrate ich dir den Geheimcode.', { important: true });
+    say('Super gemacht, Detektiv! Rätsel gelöst!', { important: true });
     window.setTimeout(onSolved, 1400);
   }
 
@@ -162,54 +162,33 @@ export function PuzzleHost({ raetsel, typ, onSolved }: { raetsel: RaetselTyp; ty
   );
 }
 
-/** So liest die Eule den Code vor – zweistellig auch Ziffer für Ziffer. */
-export function codeSpeech(code: number): string {
-  const d = String(code);
-  return d.length === 2
-    ? `Der Geheimcode ist ${code}: erst die ${d[0]}, dann die ${d[1]}! Tippe ihn ins Schloss!`
-    : `Der Geheimcode ist die ${code}! Tippe sie ins Schloss!`;
+/** Nach dem Rätsel: Wo ist der Fund (und der Geheimcode) versteckt? */
+/** Was die Eule nach dem Rätsel sagt. */
+export function fundText(wo: string | null, withCode: boolean): string {
+  const where = wo
+    ? `Dein Fund ist versteckt ${wo}. Lauf schnell hin!`
+    : 'Frag Mama oder Papa, wo dein Fund versteckt ist!';
+  return withCode ? `${where} Dort findest du auch den Geheimcode. Tipp ihn hier ins Schloss!` : where;
 }
 
-/** Nach dem Rätsel: Die Eule verrät den Geheimcode, der dann ins Schloss getippt wird. */
-export function CodeReveal({ code }: { code: number }) {
-  const text = codeSpeech(code);
-  useEffect(() => {
-    speak(text);
-  }, []);
-  return (
-    <div class="code-reveal">
-      <Animal id="eule" outfit={{ hat: true }} size={84} />
-      <div class="code-card" aria-label={`Geheimcode ${code}`}>
-        <span class="code-card-label">Geheimcode</span>
-        <span class="code-card-digits">{code}</span>
-      </div>
-      {canSpeak() && (
-        <button class="round-btn" onClick={() => speak(text, { interrupt: true })} aria-label="Code nochmal vorlesen">
-          <IconSpeaker size={36} />
-        </button>
-      )}
-    </div>
-  );
-}
-
-/** Nach dem Rätsel: Wo ist der Fund versteckt? */
 export function FundReveal({
   placeId,
   typ,
   fund,
   announce,
+  withCode = false,
   onReplay,
 }: {
   placeId: string | undefined;
   typ: FundTyp;
   fund: string;
   announce: boolean;
-  onReplay: () => void;
+  /** Code liegt beim Fund und muss danach noch eingetippt werden */
+  withCode?: boolean;
+  onReplay?: () => void;
 }) {
   const place = PLACES.find((pl) => pl.id === placeId);
-  const text = place
-    ? `Dein Fund ist versteckt ${PLACE_WO[place.id] ?? `beim ${place.name}`}. Lauf schnell hin!`
-    : 'Super! Frag Mama oder Papa, wo dein Fund versteckt ist!';
+  const text = fundText(place ? (PLACE_WO[place.id] ?? `beim ${place.name}`) : null, withCode);
 
   useEffect(() => {
     if (announce) window.setTimeout(() => speak(text), 300);
@@ -238,9 +217,11 @@ export function FundReveal({
           </button>
         )}
       </div>
-      <button class="text-btn replay-btn" onClick={onReplay}>
-        Nochmal spielen
-      </button>
+      {onReplay && (
+        <button class="text-btn replay-btn" onClick={onReplay}>
+          Nochmal spielen
+        </button>
+      )}
     </div>
   );
 }
