@@ -4,6 +4,7 @@ import { DAYS } from '../../lib/days';
 import { buildPhotoZip, downloadBlob } from '../../lib/exportZip';
 import { lockParent } from '../../lib/gate';
 import { sfx } from '../../lib/sounds';
+import { VoiceCard } from './VoiceCard';
 import { getPhotos } from '../../lib/storage';
 import { go } from '../../router';
 import { getState, removeAllPhotos, removePhoto, resetAllProgress, updateSetting, useAppState, usePhotos } from '../../store';
@@ -165,8 +166,10 @@ export function ParentArea() {
             Probe
           </button>
         </div>
-        <p class="p-note">Betrifft nur Klicks und Jubel. Am iPad schaltet der Lautlos-Modus diese Töne stumm.</p>
+        <p class="p-note">Betrifft Klicks, Jubel und die Vorlesestimme. Am iPad schaltet der Lautlos-Modus die Töne stumm.</p>
       </section>
+
+      <VoiceCard />
 
       <section class="p-card">
         <h2>Fotos</h2>

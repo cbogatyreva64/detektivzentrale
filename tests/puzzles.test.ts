@@ -72,3 +72,20 @@ describe('Tier-Rätsel', () => {
     expect(DAYS.find((d) => d.tag === 24)?.raetsel).toBe('finale');
   });
 });
+
+import { voiceScore } from '../src/lib/speech';
+
+describe('Vorlesestimme', () => {
+  const v = (name: string, voiceURI: string, lang = 'de-DE') => ({ name, voiceURI, lang });
+  it('nimmt Premium vor Erweitert vor Standard, Spaßstimmen nie zuerst', () => {
+    const list = [
+      v('Grandma (Deutsch (Deutschland))', 'com.apple.eloquence.de-DE.Grandma'),
+      v('Anna', 'com.apple.voice.compact.de-DE.Anna'),
+      v('Anna (Erweitert)', 'com.apple.voice.enhanced.de-DE.Anna'),
+      v('Anna (Premium)', 'com.apple.voice.premium.de-DE.Anna'),
+      v('Samantha', 'com.apple.voice.compact.en-US.Samantha', 'en-US'),
+    ];
+    const sorted = list.filter((x) => voiceScore(x) >= 0).sort((a, b) => voiceScore(b) - voiceScore(a));
+    expect(sorted.map((x) => x.name)).toEqual(['Anna (Premium)', 'Anna (Erweitert)', 'Anna']);
+  });
+});
