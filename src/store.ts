@@ -8,6 +8,7 @@ import {
   DEFAULT_SETTINGS,
   addPhoto,
   deleteAllPhotos,
+  deleteTestData,
   deletePhoto,
   unsolve,
   getPhotos,
@@ -104,7 +105,7 @@ export function tick() {
 
 export async function solve(tag: number) {
   if (!state.db) return;
-  const s = await markSolved(state.db, tag, state.today);
+  const s = await markSolved(state.db, tag, state.today, !!state.settings.simulatedDate);
   set({ progress: { ...state.progress, [tag]: s } });
 }
 
@@ -140,7 +141,7 @@ export async function removeRecording(tag: number, lang: Lang) {
 
 export async function savePhoto(tag: number, file: Blob) {
   const blob = await shrinkPhoto(file);
-  await addPhoto(db(), tag, blob, photoTimestamp(state.today));
+  await addPhoto(db(), tag, blob, photoTimestamp(state.today), !!state.settings.simulatedDate);
   set({ photoVersion: state.photoVersion + 1 });
 }
 
@@ -173,6 +174,21 @@ export function usePhotos(tag?: number): PhotoView[] {
     };
   }, [tag, photoVersion, database]);
   return list;
+}
+
+/** Elternbereich: Stempel für einen Tag nachtragen (zählt als echt gelöst, Datum = Tag des Falls). */
+export async function markDaySolved(tag: number, datum: string) {
+  await markSolved(db(), tag, datum, false);
+  await reload();
+}
+
+/** Nur Testmodus-Daten löschen und den Testmodus beenden. */
+export async function removeTestData() {
+  const n = await deleteTestData(db());
+  await setSetting(db(), 'simulatedDate', null);
+  await reload();
+  set({ photoVersion: state.photoVersion + 1 });
+  return n;
 }
 
 export async function unsolveDay(tag: number) {

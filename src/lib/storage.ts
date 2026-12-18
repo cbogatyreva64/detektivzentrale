@@ -4,6 +4,8 @@ import type { Lang } from './days';
 export interface Solved {
   tag: number;
   solvedAt: string; // YYYY-MM-DD (im Testmodus das simulierte Datum)
+  /** im Testmodus gelöst – wird von „Testdaten löschen“ entfernt */
+  test?: boolean;
 }
 
 export interface Recording {
@@ -23,6 +25,8 @@ export interface Photo {
   tag: number;
   blob: Blob;
   takenAt: string;
+  /** im Testmodus aufgenommen */
+  test?: boolean;
 }
 
 export interface Settings {
@@ -75,10 +79,11 @@ export async function getProgress(db: DB): Promise<Record<number, Solved>> {
 }
 
 /** Markiert einen Tag als gelöst. Ein schon gelöster Tag behält sein erstes Datum. */
-export async function markSolved(db: DB, tag: number, at: string): Promise<Solved> {
+export async function markSolved(db: DB, tag: number, at: string, test = false): Promise<Solved> {
   const existing = await db.get('progress', tag);
-  if (existing) return existing;
-  const s: Solved = { tag, solvedAt: at };
+  // Ein echtes Lösen macht aus einem Test-Stempel einen echten
+  if (existing && (test || !existing.test)) return existing;
+  const s: Solved = test ? { tag, solvedAt: at, test: true } : { tag, solvedAt: at };
   await db.put('progress', s);
   return s;
 }
@@ -87,6 +92,23 @@ export async function markSolved(db: DB, tag: number, at: string): Promise<Solve
 export async function unsolve(db: DB, tag: number): Promise<void> {
   await db.delete('progress', tag);
   if (tag === 24) await setSetting(db, 'finaleSeen', false);
+}
+
+/** Nur das löschen, was im Testmodus entstanden ist. Echte Fälle und Fotos bleiben. */
+export async function deleteTestData(db: DB): Promise<{ cases: number; photos: number }> {
+  let cases = 0;
+  let photos = 0;
+  for (const s of await db.getAll('progress')) {
+    if (!s.test) continue;
+    await unsolve(db, s.tag);
+    cases++;
+  }
+  for (const p of await db.getAll('photos')) {
+    if (!p.test || p.id === undefined) continue;
+    await db.delete('photos', p.id);
+    photos++;
+  }
+  return { cases, photos };
 }
 
 export async function deleteAllPhotos(db: DB): Promise<void> {
@@ -153,13 +175,12 @@ export async function deleteRecording(db: DB, tag: number, lang: Lang): Promise<
 
 /* ---------- Fotos ---------- */
 
-export async function addPhoto(db: DB, tag: number, blob: Blob, takenAt: string): Promise<number> {
-  return db.add('photos', { tag, blob, takenAt });
+export async function addPhoto(db: DB, tag: number, blob: Blob, takenAt: string, test = false): Promise<number> {
+  return db.add('photos', test ? { tag, blob, takenAt, test: true } : { tag, blob, takenAt });
 }
 
 export async function getPhotos(db: DB, tag?: number): Promise<Photo[]> {
-  const list =
-    tag === undefined ? await db.getAll('photos') : await db.getAllFromIndex('photos', 'byTag', tag);
+  const list = tag === undefined ? await db.getAll('photos') : await db.getAllFromIndex('photos', 'byTag', tag);
   return list.sort((a, b) => a.takenAt.localeCompare(b.takenAt));
 }
 
@@ -178,10 +199,6 @@ export async function getSettings(db: DB): Promise<Settings> {
   return s as unknown as Settings;
 }
 
-export async function setSetting<K extends keyof Settings>(
-  db: DB,
-  key: K,
-  value: Settings[K],
-): Promise<void> {
+export async function setSetting<K extends keyof Settings>(db: DB, key: K, value: Settings[K]): Promise<void> {
   await db.put('settings', value, key);
 }

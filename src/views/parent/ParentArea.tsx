@@ -7,7 +7,15 @@ import { sfx } from '../../lib/sounds';
 import { VoiceCard } from './VoiceCard';
 import { getPhotos } from '../../lib/storage';
 import { go } from '../../router';
-import { getState, removeAllPhotos, removePhoto, resetAllProgress, updateSetting, useAppState, usePhotos } from '../../store';
+import {
+  getState,
+  removePhoto,
+  removeTestData,
+  resetAllProgress,
+  updateSetting,
+  useAppState,
+  usePhotos,
+} from '../../store';
 import { shortDate } from '../../lib/clock';
 import { baseUrlProblem, dayUrl, normalizeBase } from '../../lib/qr';
 import { DayEditor } from './DayEditor';
@@ -42,6 +50,8 @@ export function ParentArea() {
   }, [photoCount]);
 
   const solvedCount = Object.keys(progress).length;
+  const testCases = Object.values(progress).filter((s) => s.test).length;
+  const testPhotos = allPhotos.filter((p) => p.test).length;
   const recCount = Object.values(recordings).reduce((a, l) => a + l.length, 0);
 
   function leave() {
@@ -64,16 +74,18 @@ export function ParentArea() {
 
   async function cleanupTestData() {
     const msg =
-      `Testdaten löschen?\n\n• ${solvedCount} gelöste Fälle → ungelöst\n• ${photoCount} Fotos → gelöscht\n• Testmodus → aus\n\n` +
-      'Aufnahmen und Codes bleiben. Das lässt sich nicht rückgängig machen.';
+      `Testdaten löschen?\n\n• ${testCases} im Testmodus gelöste Fälle → ungelöst\n• ${testPhotos} im Testmodus gemachte Fotos → gelöscht\n• Testmodus → aus\n\n` +
+      'Echte Fälle, echte Fotos, Aufnahmen und Codes bleiben.';
     if (!confirm(msg)) return;
-    await updateSetting('simulatedDate', null);
-    await resetAllProgress();
-    await removeAllPhotos();
+    await removeTestData();
   }
 
   async function reset() {
-    if (confirm('Wirklich alle gelösten Fälle zurücksetzen? Aufnahmen, Codes und Fotos bleiben erhalten.')) {
+    if (
+      confirm(
+        `Wirklich ALLE ${solvedCount} gelösten Fälle zurücksetzen – auch die echten? Alle Stempel verschwinden aus der Fallakte. Aufnahmen, Codes und Fotos bleiben erhalten.`,
+      )
+    ) {
       await resetAllProgress();
     }
   }
@@ -124,19 +136,20 @@ export function ParentArea() {
         <div class="p-reset">
           <strong>Nach dem Testen aufräumen</strong>
           <p class="p-note">
-            Beendet den Testmodus, setzt alle Fälle auf „ungelöst“ und löscht alle Fotos.
-            <b> Aufnahmen und Codes bleiben erhalten.</b> Einzelne Fälle setzt du unten in der Tagesliste zurück.
+            „Testdaten löschen“ beendet den Testmodus und entfernt <b>nur</b>, was im Testmodus gelöst oder fotografiert
+            wurde ({testCases} Fälle, {testPhotos} Fotos). Echte Fälle, Fotos, Aufnahmen und Codes bleiben. Fehlende
+            Stempel trägst du unten in der Tagesliste mit „Als gelöst markieren“ nach.
           </p>
           <div class="p-row">
             <button
               class="p-btn p-danger"
               onClick={cleanupTestData}
-              disabled={solvedCount === 0 && photoCount === 0 && !settings.simulatedDate}
+              disabled={testCases === 0 && testPhotos === 0 && !settings.simulatedDate}
             >
               Testdaten löschen
             </button>
             <button class="p-btn" onClick={reset} disabled={solvedCount === 0}>
-              Nur Fälle zurücksetzen
+              Alle Fälle zurücksetzen (auch echte)
             </button>
           </div>
         </div>
@@ -166,7 +179,9 @@ export function ParentArea() {
             Probe
           </button>
         </div>
-        <p class="p-note">Betrifft Klicks, Jubel und die Vorlesestimme. Am iPad schaltet der Lautlos-Modus die Töne stumm.</p>
+        <p class="p-note">
+          Betrifft Klicks, Jubel und die Vorlesestimme. Am iPad schaltet der Lautlos-Modus die Töne stumm.
+        </p>
       </section>
 
       <VoiceCard />
@@ -223,7 +238,10 @@ export function ParentArea() {
         </p>
         {baseProblem && <p class="p-error">{baseProblem}</p>}
         <div class="p-row">
-          <button class="p-btn p-primary" onClick={() => void updateSetting('baseUrl', baseDraft.trim()).then(() => go('eltern-qr'))}>
+          <button
+            class="p-btn p-primary"
+            onClick={() => void updateSetting('baseUrl', baseDraft.trim()).then(() => go('eltern-qr'))}
+          >
             QR-Codes drucken
           </button>
           <button class="p-btn p-primary" onClick={() => go('eltern-sticker')}>
@@ -237,7 +255,9 @@ export function ParentArea() {
 
       <section class="p-card">
         <h2>Tage: Aufnahmen und Codes</h2>
-        <p class="p-note">Tag antippen zum Bearbeiten. ♪ zeigt eine vorhandene Aufnahme, die Zahl den aktuellen Code.</p>
+        <p class="p-note">
+          Tag antippen zum Bearbeiten. ♪ zeigt eine vorhandene Aufnahme, die Zahl den aktuellen Code.
+        </p>
         <div class="day-list">
           {DAYS.map((d) => (
             <DayEditor key={d.tag} day={d} />

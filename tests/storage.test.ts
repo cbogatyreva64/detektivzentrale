@@ -114,3 +114,27 @@ describe('Einstellungen', () => {
     expect(s.volume).toBe(0.3);
   });
 });
+
+import { deleteTestData as _deleteTestData } from '../src/lib/storage';
+
+describe('Testdaten löschen', () => {
+  it('entfernt nur, was im Testmodus entstanden ist', async () => {
+    const db = await openStore(`test-only-${Math.random()}`);
+    await markSolved(db, 1, '2026-12-01'); // echt
+    await markSolved(db, 20, '2026-12-20', true); // Test
+    await addPhoto(db, 5, new Blob(['a']), '2026-12-05T10:00'); // echt
+    await addPhoto(db, 12, new Blob(['b']), '2026-12-12T10:00', true); // Test
+    expect(await _deleteTestData(db)).toEqual({ cases: 1, photos: 1 });
+    expect(Object.keys(await getProgress(db))).toEqual(['1']);
+    expect((await getPhotos(db)).map((p) => p.tag)).toEqual([5]);
+  });
+
+  it('echtes Lösen macht aus einem Test-Stempel einen echten, nicht umgekehrt', async () => {
+    const db = await openStore(`test-upgrade-${Math.random()}`);
+    await markSolved(db, 3, '2026-12-03', true);
+    await markSolved(db, 3, '2026-12-18');
+    expect((await getProgress(db))[3].test).toBeUndefined();
+    await markSolved(db, 3, '2026-12-24', true);
+    expect((await getProgress(db))[3]).toEqual({ tag: 3, solvedAt: '2026-12-18' });
+  });
+});

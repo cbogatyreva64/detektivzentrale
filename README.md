@@ -31,7 +31,7 @@ Lokal ansehen geht auch (`npm run build` und dann `npm run preview`). Auf dem iP
    Die App fragt den Browser, ob er die Daten dauerhaft behalten darf. Im Elternbereich unter „Fotos“ steht, ob das geklappt hat.
 3. Im **Elternbereich** (siehe unten) pro Tag die Sprachnachricht aufnehmen und die Adresse der App für die QR-Codes eintragen.
 4. **QR-Codes und Code-Sticker drucken**, aufkleben und verstecken.
-5. Im Testmodus alles einmal durchklicken. Danach **Testmodus beenden** und **Fortschritt zurücksetzen**.
+5. Im Testmodus alles einmal durchklicken. Danach **Testdaten löschen** – das entfernt nur, was im Testmodus gelöst oder fotografiert wurde.
 6. Tipp: Mit **Geführter Zugriff** (Einstellungen → Bedienungshilfen) bleibt das iPad in Safari, und das Kind kann die App nicht verlassen.
 7. Steht der Lautlos-Modus an, sind die Effekt-Töne stumm. Die Sprachnachrichten laufen trotzdem.
 
@@ -54,8 +54,9 @@ Nach 15 Minuten ohne Aktivität oder mit „Zurück zur Kinderansicht“ ist der
   Das Original bleibt gespeichert, der Haken lässt sich jederzeit wieder entfernen.
 
 **Testmodus:** Ein Datum wählen oder mit „+1 Tag“ weiterschalten. Unten erscheint ein gestreiftes Band, solange er aktiv ist.
-- **Testdaten löschen:** Beendet den Testmodus, setzt alle Fälle auf „ungelöst“ und löscht alle Fotos. Aufnahmen und Codes bleiben erhalten.
-- **Nur Fälle zurücksetzen:** wie oben, aber Fotos bleiben.
+- **Testdaten löschen:** Beendet den Testmodus und entfernt nur Fälle und Fotos, die im Testmodus entstanden sind. Echte Fälle, Fotos, Aufnahmen und Codes bleiben.
+- **Alle Fälle zurücksetzen (auch echte):** alle Stempel weg, Fotos/Aufnahmen/Codes bleiben.
+- **Stempel nachtragen:** in der Tagesliste die Zeile öffnen und „Als gelöst markieren“ wählen.
 - **Einzelnen Fall zurücksetzen:** in der Tagesliste die Zeile öffnen und „Fall zurücksetzen“ wählen.
 
 **Sprachnachrichten:** Textentwürfe für alle 24 Tage stehen in [`docs/sprechtexte.md`](docs/sprechtexte.md).

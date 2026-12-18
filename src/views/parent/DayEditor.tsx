@@ -2,7 +2,7 @@ import { useState } from 'preact/hooks';
 import { shortDate } from '../../lib/clock';
 import { effectiveCode, isValidCode } from '../../lib/codeCheck';
 import type { Day } from '../../lib/days';
-import { changeCode, unsolveDay, updateSetting, useAppState } from '../../store';
+import { changeCode, markDaySolved, unsolveDay, updateSetting, useAppState } from '../../store';
 import { PLACES } from '../../components/Places';
 import { RecorderCell } from './RecorderCell';
 
@@ -134,9 +134,26 @@ export function DayEditor({ day }: { day: Day }) {
               {!day.raetsel && <p class="p-note">Nach einer Code-Änderung den Sticker für diesen Tag neu drucken.</p>}
             </>
           }
+          {!progress[day.tag] && (
+            <div class="p-row">
+              <span>Noch nicht gelöst</span>
+              <button
+                class="p-btn"
+                onClick={() =>
+                  confirm(`Tag ${day.tag} als gelöst markieren? Der Stempel erscheint in der Fallakte.`) &&
+                  void markDaySolved(day.tag, day.datum)
+                }
+              >
+                Als gelöst markieren
+              </button>
+            </div>
+          )}
           {progress[day.tag] && (
             <div class="p-row">
-              <span>Gelöst am {shortDate(progress[day.tag].solvedAt)}</span>
+              <span>
+                Gelöst am {shortDate(progress[day.tag].solvedAt)}
+                {progress[day.tag].test && ' (Testmodus)'}
+              </span>
               <button
                 class="p-btn p-danger"
                 onClick={() =>
