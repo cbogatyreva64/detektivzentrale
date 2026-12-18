@@ -57,6 +57,11 @@ export const sfx = {
     [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.15 + i * 0.11, 0.35, 'triangle', 0.22));
     tone(1047, 0.6, 0.6, 'sine', 0.15);
   },
+  /** Richtige Antwort in einem Rätsel: kurzes Hoch-Ping */
+  right() {
+    tone(784, 0, 0.12, 'triangle', 0.2);
+    tone(1175, 0.1, 0.22, 'triangle', 0.2);
+  },
   /** Stempel landet */
   stamp() {
     tone(120, 0, 0.12, 'sine', 0.35);

@@ -103,6 +103,13 @@ export const IconArrow = ({ dir = 'right', ...p }: P & { dir?: 'left' | 'right' 
   </Svg>
 );
 
+export const IconSpeaker = (p: P) => (
+  <Svg {...p}>
+    <path d="M4 9h4l5-4v14l-5-4H4z" />
+    <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" />
+  </Svg>
+);
+
 export const IconLupe = (p: P) => (
   <Svg {...p}>
     <circle cx="10" cy="10" r="6" />

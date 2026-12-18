@@ -31,6 +31,8 @@ export interface Settings {
   lang: Lang;
   baseUrl: string;
   finaleSeen: boolean;
+  /** Rätsel-Tage: wo der Fund versteckt ist (Ort-id aus PLACES) */
+  fundorte: Record<number, string>;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -39,6 +41,7 @@ export const DEFAULT_SETTINGS: Settings = {
   lang: 'de',
   baseUrl: '',
   finaleSeen: false,
+  fundorte: {},
 };
 
 interface Schema extends DBSchema {

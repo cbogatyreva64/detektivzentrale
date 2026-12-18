@@ -1,4 +1,5 @@
 import raw from '../data/days.json';
+import type { RaetselTyp } from './puzzles';
 
 export type FundTyp = 'lego' | 'experiment' | 'pixi' | 'buch' | 'figur';
 export type Lang = 'de' | 'ru';
@@ -11,6 +12,8 @@ export interface Day {
   fund: string;
   code: number;
   tagebuch: boolean;
+  /** Rätsel direkt in der App statt Zahlenschloss */
+  raetsel?: RaetselTyp;
 }
 
 export const DAYS: readonly Day[] = raw as Day[];

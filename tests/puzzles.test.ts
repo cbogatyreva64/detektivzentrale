@@ -1,0 +1,74 @@
+import { describe, expect, it } from 'vitest';
+import { ANIMAL_IDS } from '../src/components/Animals';
+import { DAYS } from '../src/lib/days';
+import {
+  hitSpot,
+  isPair,
+  makeLineup,
+  makeMemory,
+  makeShadowRounds,
+  makeTangle,
+  matchesAll,
+  seeded,
+  tangleAnswer,
+} from '../src/lib/puzzles';
+import { SPOTS } from '../src/components/Puzzles';
+
+describe('Tier-Rätsel', () => {
+  it('Schatten: Ziel ist immer unter den Antworten, keine doppelten', () => {
+    for (let seed = 1; seed < 50; seed++) {
+      const rounds = makeShadowRounds(ANIMAL_IDS, 3, 3, seeded(seed));
+      expect(new Set(rounds.map((r) => r.target)).size).toBe(3);
+      for (const r of rounds) {
+        expect(r.options).toContain(r.target);
+        expect(new Set(r.options).size).toBe(3);
+      }
+    }
+  });
+
+  it('Spuren: jede Spur endet woanders, genau ein Tier kommt beim Fund an', () => {
+    for (let seed = 1; seed < 50; seed++) {
+      const t = makeTangle(4, seeded(seed));
+      expect([...t.ends].sort()).toEqual([0, 1, 2, 3]);
+      t.ends.forEach((e, i) => expect(e).not.toBe(i));
+      expect(t.ends[tangleAnswer(t)]).toBe(t.goal);
+    }
+  });
+
+  it('Verdächtige: genau ein Tier passt zu allen Hinweisen', () => {
+    for (let seed = 1; seed < 100; seed++) {
+      for (const n of [2, 3]) {
+        const l = makeLineup(ANIMAL_IDS, 4, n, seeded(seed));
+        expect(l.clues).toHaveLength(n);
+        const hits = l.suspects.map((s, i) => (matchesAll(s, l.clues) ? i : -1)).filter((i) => i >= 0);
+        expect(hits).toEqual([l.thief]);
+        expect(new Set(l.suspects.map((s) => s.animal)).size).toBe(4);
+      }
+    }
+  });
+
+  it('Unterschiede: Treffer nur in der Nähe, gefundene zählen nicht doppelt', () => {
+    const s = SPOTS[0];
+    expect(hitSpot(SPOTS, new Set(), s.x + 3, s.y - 3)?.id).toBe(s.id);
+    expect(hitSpot(SPOTS, new Set([s.id]), s.x, s.y)).toBeNull();
+    expect(hitSpot(SPOTS, new Set(), 2, 118)).toBeNull();
+    // Kreise überlappen sich nicht
+    for (const a of SPOTS)
+      for (const b of SPOTS)
+        if (a !== b) expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThan(a.r + b.r - 1);
+  });
+
+  it('Memory: 6 Paare, jedes Tier genau zweimal', () => {
+    const cards = makeMemory(ANIMAL_IDS.slice(0, 6), seeded(7));
+    expect(cards).toHaveLength(12);
+    for (const a of ANIMAL_IDS.slice(0, 6)) expect(cards.filter((c) => c.animal === a)).toHaveLength(2);
+    const i = cards.findIndex((c) => c.animal === cards[0].animal && c.key !== 0);
+    expect(isPair(cards, 0, i)).toBe(true);
+    expect(isPair(cards, 0, 0)).toBe(false);
+  });
+
+  it('Tage 19–24 sind Rätsel-Tage, Tag 24 ist das Finale', () => {
+    expect(DAYS.filter((d) => d.raetsel).map((d) => d.tag)).toEqual([19, 20, 21, 22, 23, 24]);
+    expect(DAYS.find((d) => d.tag === 24)?.raetsel).toBe('finale');
+  });
+});

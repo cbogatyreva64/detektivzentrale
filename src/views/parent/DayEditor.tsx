@@ -2,13 +2,30 @@ import { useState } from 'preact/hooks';
 import { shortDate } from '../../lib/clock';
 import { effectiveCode, isValidCode } from '../../lib/codeCheck';
 import type { Day } from '../../lib/days';
-import { changeCode, unsolveDay, useAppState } from '../../store';
+import { changeCode, unsolveDay, updateSetting, useAppState } from '../../store';
+import { PLACES } from '../../components/Places';
 import { RecorderCell } from './RecorderCell';
 
-const TYP_LABEL = { lego: 'Lego', experiment: 'Experiment', pixi: 'Pixi', buch: 'Buch', figur: 'Figur' } as const;
+const RAETSEL_LABEL = {
+  schatten: 'Schatten-Rätsel',
+  weg: 'Spuren-Rätsel',
+  verdaechtige: 'Verdächtige',
+  unterschiede: 'Unterschiede finden',
+  memory: 'Memory',
+  finale: 'Finale (3 Rätsel)',
+} as const;
+
+const TYP_LABEL = {
+  lego: 'Lego',
+  experiment: 'Experiment',
+  pixi: 'Pixi',
+  buch: 'Buch',
+  figur: 'Figur',
+} as const;
 
 export function DayEditor({ day }: { day: Day }) {
-  const { overrides, recordings, progress } = useAppState();
+  const { overrides, recordings, progress, settings } = useAppState();
+  const fundort = settings.fundorte[day.tag] ?? '';
   const [open, setOpen] = useState(false);
   const code = effectiveCode(day, overrides);
   const custom = overrides[day.tag] !== undefined;
@@ -25,52 +42,99 @@ export function DayEditor({ day }: { day: Day }) {
           <span class="de-title">{day.titel}</span>
           <span class="de-sub">
             {shortDate(day.datum)} · {TYP_LABEL[day.typ]} · {day.fund}
+            {day.raetsel && ` · 🧩 ${RAETSEL_LABEL[day.raetsel]}`}
           </span>
         </span>
         <span class="de-flags">
-          <span class={`flag ${langs.includes('de') ? 'on' : ''}`} title="Sprachnachricht">♪</span>
-          <span class={`flag code ${custom ? 'custom' : ''}`} title={custom ? 'Eigener Code' : 'Standard-Code'}>
-            {code}
+          <span class={`flag ${langs.includes('de') ? 'on' : ''}`} title="Sprachnachricht">
+            ♪
           </span>
-          {progress[day.tag] && <span class="flag on" title="gelöst">✓</span>}
+          {day.raetsel ? (
+            <span class={`flag ${fundort ? 'on' : ''}`} title={fundort ? 'Fundort gewählt' : 'Kein Fundort gewählt'}>
+              ⌂
+            </span>
+          ) : (
+            <span class={`flag code ${custom ? 'custom' : ''}`} title={custom ? 'Eigener Code' : 'Standard-Code'}>
+              {code}
+            </span>
+          )}
+          {progress[day.tag] && (
+            <span class="flag on" title="gelöst">
+              ✓
+            </span>
+          )}
         </span>
       </summary>
 
       {open && (
         <div class="de-body">
-          <div class="de-code">
-            <label>
-              Code
-              <input
-                class="p-input code-input"
-                inputMode="numeric"
-                pattern="[0-9]*"
-                maxLength={2}
-                value={draft}
-                onInput={(e) => setDraft(e.currentTarget.value.replace(/\D/g, ''))}
-              />
-            </label>
-            <button
-              class="p-btn p-primary"
-              disabled={!draftValid || n === code}
-              onClick={() => void changeCode(day.tag, n === day.code ? null : n)}
-            >
-              Speichern
-            </button>
-            {custom && (
-              <button
-                class="p-btn"
-                onClick={() => {
-                  setDraft(String(day.code));
-                  void changeCode(day.tag, null);
-                }}
-              >
-                Standard ({day.code})
-              </button>
-            )}
-            {!draftValid && <span class="p-error">1–99</span>}
-          </div>
-          <p class="p-note">Nach einer Code-Änderung den Sticker für diesen Tag neu drucken.</p>
+          {day.raetsel && (
+            <>
+              <div class="de-code">
+                <label>
+                  Fundort
+                  <select
+                    class="p-input"
+                    value={fundort}
+                    onChange={(e) =>
+                      void updateSetting('fundorte', {
+                        ...settings.fundorte,
+                        [day.tag]: e.currentTarget.value,
+                      })
+                    }
+                  >
+                    <option value="">– kein Bild –</option>
+                    {PLACES.map((pl) => (
+                      <option key={pl.id} value={pl.id}>
+                        {pl.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+              <p class="p-note">
+                Rätsel in der App ({RAETSEL_LABEL[day.raetsel]}) – kein Code nötig. Nach dem Lösen zeigt und sagt die
+                App, wo der Fund versteckt ist.
+              </p>
+            </>
+          )}
+          {!day.raetsel && (
+            <>
+              <div class="de-code">
+                <label>
+                  Code
+                  <input
+                    class="p-input code-input"
+                    inputMode="numeric"
+                    pattern="[0-9]*"
+                    maxLength={2}
+                    value={draft}
+                    onInput={(e) => setDraft(e.currentTarget.value.replace(/\D/g, ''))}
+                  />
+                </label>
+                <button
+                  class="p-btn p-primary"
+                  disabled={!draftValid || n === code}
+                  onClick={() => void changeCode(day.tag, n === day.code ? null : n)}
+                >
+                  Speichern
+                </button>
+                {custom && (
+                  <button
+                    class="p-btn"
+                    onClick={() => {
+                      setDraft(String(day.code));
+                      void changeCode(day.tag, null);
+                    }}
+                  >
+                    Standard ({day.code})
+                  </button>
+                )}
+                {!draftValid && <span class="p-error">1–99</span>}
+              </div>
+              <p class="p-note">Nach einer Code-Änderung den Sticker für diesen Tag neu drucken.</p>
+            </>
+          )}
           {progress[day.tag] && (
             <div class="p-row">
               <span>Gelöst am {shortDate(progress[day.tag].solvedAt)}</span>

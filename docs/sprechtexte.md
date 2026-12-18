@@ -129,32 +129,25 @@ das Set an einem anderen Ort verstecken, Code-Sticker an den Ort, den das Wort n
 > *Anfang.* Kkkhh … Hier spricht der Kommissar persönlich! Detektiv, ich brauche deine Hilfe.
 > [Auftrag/Hinweis des Kommissars.] Ich verlasse mich auf dich! *Schluss.*
 
-### Tag 19 (Sa) – Wer war in der Küche? · 🧪 Farblabor
-> *Anfang.* In der Küche hat jemand bunte Farbkleckse hinterlassen! Rot, blau, gelb … Wer war das?
-> [Hinweis zum Fundort.] Dort findest du ein echtes Farblabor.
-> Finde heraus, welche Farben sich in einer Farbe verstecken! *Schluss Experiment.*
+### Ab Tag 19: Rätsel in der App
+Ab hier stellt **Kommissarin Eule** das Rätsel direkt in der App und liest es selbst vor. Eine Sprachnachricht ist **freiwillig**: Wenn du eine aufnimmst, erscheint oben wieder der Abspielknopf.
+Im Elternbereich beim Tag den **Fundort** wählen. Nach dem Lösen zeigt die App das Bild vom Ort und sagt, wo der Fund liegt.
 
-### Tag 20 (So) – Der Reim im Bad · 🧱 Lego 6
-> *Anfang.* Noch ein Reim, diesmal aus dem Bad:
-> „Seife, Zahnbürst, Handtuch weich, hier versteckt sich etwas gleich. Schau genau, mein Detektiv, ob's im Schrank ist oder tief!“
-> *Schluss Lego.*
+### Tag 19 (Sa) – Die verflixte Dschungel-Insel · 🧪 Farblabor · 🧩 Unterschiede finden
+> *(optional)* *Anfang.* Kommissarin Eule braucht deine Hilfe! Auf der Dschungel-Insel der Tier-Agentur hat jemand heimlich Sachen verändert. Finde alle fünf Unterschiede! *Schluss Experiment.*
 
-### Tag 21 (Mo) – Die Spürnase · 🧪 Fingerabdruck-Set
-> *Anfang.* Erinnerst du dich an den Fingerabdruck-Dieb? Heute bekommst du deine eigene Ausrüstung, um Fingerabdrücke sichtbar zu machen, wie ein echter Detektiv!
-> Aber zuerst musst du sie finden. Dafür brauchst du keine Lupe, sondern deine Nase! Riech mal … [Wonach riecht es? Zimt, Orange?]
-> Folge dem Geruch wie ein Spürhund! *Schluss Experiment.*
+### Tag 20 (So) – Die verknoteten Spuren · 🧱 Lego 6 · 🧩 Spuren-Rätsel
+> *(optional)* *Anfang.* Agentin Flink und Agent Brummel haben ihre Spuren ganz verknotet! Fahr sie mit dem Finger nach und finde heraus, wer beim Lego ankommt. *Schluss Lego.*
 
-### Tag 22 (Di) – Wer war im Zimmer? · 📖 Detektivbuch 4
-> *Anfang.* Jemand war in deinem Zimmer und hat etwas verändert! Schau dich genau um: Was ist anders als sonst?
-> [Was wurde verändert?] Dort findest du dein Buch. *Schluss.*
+### Tag 21 (Mo) – Die Spürnase · 🧪 Fingerabdruck-Set · 🧩 Verdächtige
+> *(optional)* *Anfang.* Ein Dieb ist unterwegs! Schau dir die Hinweise genau an: Hut, Brille, Fliege. Wer ist der Dieb? Danach bekommst du deine eigene Fingerabdruck-Ausrüstung! *Schluss Experiment.*
 
-### Tag 23 (Mi) – Das fehlende Beweisstück · 📖 Detektivbuch 5
-> *Anfang.* Ein Beweisstück ist verschwunden! Ohne Beweisstück können wir den Fall nicht lösen.
-> [Hinweis zum Versteck.] Dort findest du dein letztes Detektivbuch! *Schluss.*
+### Tag 22 (Di) – Die geheimnisvollen Schatten · 📖 Detektivbuch 4 · 🧩 Schatten-Rätsel
+> *(optional)* *Anfang.* Im Dunkeln verstecken sich Tiere. Erkennst du sie an ihren Schatten? *Schluss.*
 
-### Tag 24 (Do) – Der letzte Fall · 🧱 Lego 7 – Finale
-> *Anfang.* Detektiv [Name], das ist dein letzter und größter Fall! Du hast 23 Fälle gelöst. Die ganze Detektivzentrale ist stolz auf dich!
-> [Großes Finale-Rätsel, ggf. mit Hinweisen aus früheren Fällen.]
-> Wenn du die Zahl findest und das Schloss öffnest, wartet eine Überraschung auf dich. Viel Erfolg, Meisterdetektiv!
+### Tag 23 (Mi) – Das Detektiv-Memory · 📖 Detektivbuch 5 · 🧩 Memory
+> *(optional)* *Anfang.* Das Tier-Team hat sich unter Karten versteckt. Finde alle Paare, dann findest du dein letztes Detektivbuch! *Schluss.*
+
+### Tag 24 (Do) – Der letzte Fall · 🧱 Lego 7 – Finale · 🧩 drei Rätsel hintereinander
+> *(optional)* *Anfang.* Detektiv [Name], das ist dein letzter und größter Fall! Du hast 23 Fälle gelöst. Die ganze Detektivzentrale ist stolz auf dich! Löse die drei Aufgaben vom Tier-Team, dann wartet eine Überraschung auf dich. Viel Erfolg, Meisterdetektiv!
 > Ende der Nachricht.
-

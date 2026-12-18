@@ -82,6 +82,7 @@ Nach 15 Minuten ohne Aktivität oder mit „Zurück zur Kinderansicht“ ist der
   Die eingetippte Zahl erscheint auch als Punkte, damit das Kind sie mit dem Sticker vergleichen kann.
   Bei einer falschen Zahl wackelt das Schloss freundlich. Bei der richtigen springt es auf, und der Stempel fliegt in die Fallakte.
 - **Fallakte** (Ordner-Symbol): alle Stempel. Nach dem 24. gibt es die Medaille „Meisterdetektiv“.
+- **Tier-Detektiv-Rätsel** (Tage 19–24): Statt Zahlenschloss stellt Kommissarin Eule ein Rätsel direkt in der App und liest es mit der eingebauten Stimme des iPads vor (offline). Rätselarten: Unterschiede finden, verknotete Spuren, Verdächtige (Hut/Brille/Fliege), Schatten, Memory; am 24. drei Rätsel hintereinander, danach die Meisterdetektiv-Medaille. Im Elternbereich pro Tag den **Fundort** wählen – nach dem Lösen zeigt die App das Bild vom Ort und sagt, wo der Fund liegt. „Nochmal spielen“ geht jederzeit. Die Tierfiguren (Tier-Agentur mit Kommissarin Eule, Agentin Flink und Agent Brummel) sind eigene Zeichnungen.
 - **Forschertagebuch** (grünes Heft): An Experiment-Tagen (5, 9, 12, 13, 14, 15, 19, 21) gibt es nach dem Lösen einen Kamera-Button.
   Gibt es einen Tag mit dem Fund „Kresse“, erscheint er als Zeitreihe mit einem Punkt pro Tag. Fotos werden auf höchstens 1600 px verkleinert.
 

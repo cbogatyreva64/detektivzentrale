@@ -3,6 +3,7 @@ import type { Lang } from './lib/days';
 import { photoTimestamp, today as computeToday } from './lib/clock';
 import { shrinkPhoto } from './lib/image';
 import { setVolume } from './lib/sounds';
+import { setSpeechVolume } from './lib/speech';
 import {
   DEFAULT_SETTINGS,
   addPhoto,
@@ -55,6 +56,7 @@ function set(patch: Partial<AppState>) {
   state = { ...state, ...patch };
   state.today = computeToday(state.settings.simulatedDate);
   setVolume(state.settings.volume);
+  setSpeechVolume(state.settings.volume);
   listeners.forEach((l) => l(state));
 }
 

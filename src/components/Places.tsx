@@ -311,3 +311,25 @@ export const PLACES: Place[] = [
     ),
   },
 ];
+
+/** Wo der Fund liegt – zum Vorlesen nach einem Rätsel. */
+export const PLACE_WO: Record<string, string> = {
+  kuehlschrank: 'beim Kühlschrank',
+  klavier: 'beim Klavier',
+  bett: 'im Bett',
+  sofa: 'auf dem Sofa',
+  badewanne: 'in der Badewanne',
+  waschmaschine: 'bei der Waschmaschine',
+  garderobe: 'an der Garderobe',
+  buecherregal: 'im Bücherregal',
+  tisch: 'unter dem Tisch',
+  fenster: 'am Fenster',
+  tuer: 'an der Tür',
+  spielzeugkiste: 'in der Spielzeugkiste',
+  zahnputzbecher: 'beim Zahnputzbecher',
+  herd: 'in der Küche beim Herd',
+  toilette: 'im Klo',
+  schrank: 'im Schrank',
+  weihnachtsbaum: 'unter dem Weihnachtsbaum',
+  stiefel: 'in den Stiefeln',
+};

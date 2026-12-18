@@ -165,19 +165,21 @@
     "tag": 19,
     "datum": "2026-12-19",
     "typ": "experiment",
-    "titel": "Wer war in der Küche?",
+    "titel": "Die verflixte Dschungel-Insel",
     "fund": "Farblabor",
     "code": 9,
-    "tagebuch": true
+    "tagebuch": true,
+    "raetsel": "unterschiede"
   },
   {
     "tag": 20,
     "datum": "2026-12-20",
     "typ": "lego",
-    "titel": "Der Reim im Bad",
+    "titel": "Die verknoteten Spuren",
     "fund": "Lego 6",
     "code": 16,
-    "tagebuch": false
+    "tagebuch": false,
+    "raetsel": "weg"
   },
   {
     "tag": 21,
@@ -186,25 +188,28 @@
     "titel": "Die Spürnase",
     "fund": "Fingerabdruck-Set",
     "code": 7,
-    "tagebuch": true
+    "tagebuch": true,
+    "raetsel": "verdaechtige"
   },
   {
     "tag": 22,
     "datum": "2026-12-22",
     "typ": "buch",
-    "titel": "Wer war im Zimmer?",
+    "titel": "Die geheimnisvollen Schatten",
     "fund": "Detektivbuch 4",
     "code": 1,
-    "tagebuch": false
+    "tagebuch": false,
+    "raetsel": "schatten"
   },
   {
     "tag": 23,
     "datum": "2026-12-23",
     "typ": "buch",
-    "titel": "Das fehlende Beweisstück",
+    "titel": "Das Detektiv-Memory",
     "fund": "Detektivbuch 5",
     "code": 9,
-    "tagebuch": false
+    "tagebuch": false,
+    "raetsel": "memory"
   },
   {
     "tag": 24,
@@ -213,6 +218,7 @@
     "titel": "Der letzte Fall",
     "fund": "Lego 7 – Finale",
     "code": 12,
-    "tagebuch": false
+    "tagebuch": false,
+    "raetsel": "finale"
   }
 ]

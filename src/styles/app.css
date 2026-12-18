@@ -1750,3 +1750,475 @@ html:has(.kid) body {
   font-size: 3mm;
   color: #aaa;
 }
+
+/* ============ Tier-Detektiv-Rätsel ============ */
+.puzzle-host {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.puzzle-host.intro {
+  padding: 8px 12px 20px;
+  text-align: center;
+}
+.eule-big {
+  filter: drop-shadow(0 6px 18px rgba(47, 127, 240, 0.35));
+}
+.eule-bubble {
+  background: var(--k-paper, #f3f0e8);
+  color: #1b1b1b;
+  border-radius: 18px;
+  padding: 10px 14px;
+  font-size: 17px;
+  line-height: 1.35;
+  margin: 0;
+  position: relative;
+}
+.eule-bubble.big {
+  font-size: 20px;
+  max-width: 560px;
+}
+.go-btn {
+  background: var(--k-red, #e23a3a) !important;
+  color: #fff !important;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  animation: pulse-go 1.6s ease-in-out infinite;
+}
+@keyframes pulse-go {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+.eule-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+.eule-bar .eule-bubble {
+  flex: 1;
+  max-height: 7.2em;
+  overflow: auto;
+}
+.eule-pic {
+  flex: none;
+}
+.eule-say {
+  flex: none;
+}
+.puzzle-body {
+  width: 100%;
+}
+
+.pz {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+.pz-dots,
+.pz-steps {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+.pz-dots span {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--k-surface-2, #ddd);
+}
+.pz-dots span.now {
+  background: var(--k-blue, #2f7ff0);
+}
+.pz-dots span.done {
+  background: #3fbf6f;
+}
+.pz-steps span {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 22px;
+  background: var(--k-surface-2, #ddd);
+  color: var(--k-muted, #666);
+}
+.pz-steps span.now {
+  background: var(--k-blue, #2f7ff0);
+  color: #fff;
+}
+.pz-steps span.done {
+  background: #3fbf6f;
+  color: #fff;
+}
+.finale3 {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pz-choices {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  width: 100%;
+}
+.pz-choice {
+  border: 3px solid var(--k-line, #ccc);
+  background: var(--k-paper, #f3f0e8);
+  border-radius: 22px;
+  padding: 6px;
+  width: min(26vw, 19vh, 160px);
+  aspect-ratio: 1;
+  box-sizing: border-box;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.15s, opacity 0.3s;
+}
+.pz-choice:active {
+  transform: scale(0.95);
+}
+.pz-choice svg,
+.shadow-stage svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Schatten */
+.shadow-stage {
+  box-sizing: border-box;
+  width: min(52vw, 32vh, 260px);
+  height: min(52vw, 32vh, 260px);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fdf6d8 0%, #f2d98a 60%, #b98f2e 100%);
+  padding: 22px;
+  box-shadow: 0 0 40px rgba(242, 217, 138, 0.35);
+}
+.shadow-stage.lit .shadow-pic {
+  animation: pop-in 0.4s ease-out;
+}
+@keyframes pop-in {
+  0% { transform: scale(0.8); }
+  70% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+/* Verknotete Spuren */
+.tangle {
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+}
+.tangle-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  justify-items: center;
+}
+.tangle .pz-choice.small {
+  width: min(19vw, 15vh, 120px);
+  border-width: 5px;
+}
+.tangle-lines {
+  width: 100%;
+  height: min(36vh, 340px);
+  display: block;
+  margin: -4px 0;
+}
+.tangle-goal {
+  width: min(14vw, 11vh, 90px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--k-surface-2, #eee);
+}
+.tangle-goal.has {
+  background: var(--k-paper, #f3f0e8);
+  color: var(--k-red, #e23a3a);
+  box-shadow: 0 0 0 4px #f2b33d;
+}
+.tangle-goal .empty {
+  width: 30%;
+  height: 30%;
+  border-radius: 50%;
+  background: var(--k-line, #ccc);
+}
+
+/* Verdächtige */
+.clue-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--k-paper, #f3f0e8);
+  color: #1b1b1b;
+  border-radius: 18px;
+  padding: 10px 16px;
+}
+.clue-title {
+  font-weight: 800;
+  font-size: 20px;
+}
+.clue {
+  position: relative;
+  width: 84px;
+  height: 60px;
+}
+.clue svg {
+  width: 100%;
+  height: 100%;
+}
+.clue-mark {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: 20px;
+  color: #fff;
+}
+.clue.yes .clue-mark {
+  background: #2fa35a;
+}
+.clue.no .clue-mark {
+  background: #e23a3a;
+}
+.clue.no svg {
+  opacity: 0.55;
+}
+.lineup {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  width: 100%;
+  max-width: 700px;
+}
+.lineup .pz-choice {
+  width: 100%;
+}
+.pz-choice.caught {
+  border-color: #3fbf6f;
+  box-shadow: 0 0 0 5px #3fbf6f;
+  transform: scale(1.06);
+}
+.pz-choice.faded {
+  opacity: 0.3;
+}
+
+/* Unterschiede */
+.diff-count {
+  display: flex;
+  gap: 6px;
+  color: var(--k-line, #ccc);
+}
+.diff-count .on {
+  color: var(--k-red, #e23a3a);
+}
+.diff-pics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  width: 100%;
+}
+.diff-pic {
+  width: min(92vw, 520px);
+  flex: 1 1 340px;
+  max-width: 520px;
+  border-radius: 14px;
+  border: 3px solid var(--k-paper, #f3f0e8);
+  touch-action: manipulation;
+  cursor: pointer;
+}
+.diff-ring {
+  animation: ring-in 0.35s ease-out;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes ring-in {
+  from { transform: scale(1.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.diff-miss {
+  animation: miss-out 0.6s ease-out forwards;
+}
+@keyframes miss-out {
+  to { opacity: 0; }
+}
+
+/* Memory */
+.mem-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  width: 100%;
+  max-width: 600px;
+}
+@media (orientation: portrait) and (max-width: 520px) {
+  .mem-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.mem-card {
+  aspect-ratio: 1;
+  border-radius: 16px;
+  border: 3px solid var(--k-blue, #2f7ff0);
+  background: var(--k-blue-deep, #1a56b8);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  padding: 6px;
+  touch-action: manipulation;
+  cursor: pointer;
+  transition: transform 0.25s;
+}
+.mem-card.up {
+  background: var(--k-paper, #f3f0e8);
+  transform: rotateY(0);
+  animation: flip-in 0.25s ease-out;
+}
+.mem-card.matched {
+  border-color: #3fbf6f;
+  box-shadow: 0 0 0 3px #3fbf6f;
+}
+@keyframes flip-in {
+  from { transform: scaleX(0.2); }
+  to { transform: scaleX(1); }
+}
+
+/* Nach dem Lösen: Fundort */
+.fund-reveal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+.fund-where {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.fund-place {
+  background: var(--k-paper, #f3f0e8);
+  color: #1b1b1b;
+  border-radius: 20px;
+  padding: 10px 16px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 0 0 4px var(--k-red, #e23a3a);
+}
+.fund-place .place-pic {
+  width: 150px;
+  height: 150px;
+}
+.fund-place-name {
+  font-size: 22px;
+  font-weight: 800;
+}
+.fund-icon.big {
+  width: 130px;
+  height: 130px;
+}
+.replay-btn {
+  background: none;
+  border: none;
+  color: var(--k-muted, #888);
+  font-size: 17px;
+  text-decoration: underline;
+  padding: 8px;
+}
+
+/* Rätsel-Tage: Rätsel über die ganze Breite */
+.day-body.has-puzzle {
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+.has-puzzle .message {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.has-puzzle .message .day-title {
+  margin: 0;
+  font-size: 20px;
+}
+.has-puzzle .lock-area {
+  width: 100%;
+}
+
+/* Tier-Agentur: bunte Dschungel-Dämmerung statt Schwarz */
+.puzzle-host.intro,
+.puzzle-body {
+  background: linear-gradient(180deg, #2a1f63 0%, #5b2f86 55%, #b2508f 100%);
+  border-radius: 24px;
+  box-sizing: border-box;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.08);
+}
+.puzzle-body {
+  padding: 16px 10px 20px;
+}
+.puzzle-host.intro {
+  padding: 18px 16px 24px;
+}
+.eule-big {
+  filter: drop-shadow(0 6px 22px rgba(255, 143, 177, 0.55));
+}
+.pz-choice {
+  border-color: rgba(255, 255, 255, 0.35);
+  background: #fff8ec;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.25);
+}
+.pz-dots span {
+  background: rgba(255, 255, 255, 0.25);
+}
+.pz-dots span.now {
+  background: #2ee6d6;
+}
+.pz-steps span {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+.pz-steps span.now {
+  background: #2ee6d6;
+  color: #1b1b1b;
+}
+.tangle-goal {
+  background: rgba(255, 255, 255, 0.15);
+}
+.tangle-goal .empty {
+  background: rgba(255, 255, 255, 0.3);
+}
+.tangle-goal.has {
+  box-shadow: 0 0 0 4px #ffd23f, 0 0 24px rgba(255, 210, 63, 0.6);
+}
+.diff-count {
+  color: rgba(255, 255, 255, 0.3);
+}
+.diff-count .on {
+  color: #ffd23f;
+}
+.diff-pic {
+  border-color: #fff8ec;
+}
+.mem-card {
+  border-color: #2ee6d6;
+  background: linear-gradient(135deg, #ff5fa2, #8a63d2);
+}
+.mem-card.up {
+  background: #fff8ec;
+}
