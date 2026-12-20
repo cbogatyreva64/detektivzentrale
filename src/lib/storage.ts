@@ -37,6 +37,8 @@ export interface Settings {
   finaleSeen: boolean;
   /** Rätsel-Tage: wo der Fund versteckt ist (Ort-id aus PLACES) */
   fundorte: Record<number, string>;
+  /** Stationen-Jagd: Orte der Agenten-Karten pro Tag */
+  stationen: Record<number, string[]>;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -46,6 +48,7 @@ export const DEFAULT_SETTINGS: Settings = {
   baseUrl: '',
   finaleSeen: false,
   fundorte: {},
+  stationen: {},
 };
 
 interface Schema extends DBSchema {

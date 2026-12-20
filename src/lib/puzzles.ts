@@ -184,3 +184,67 @@ export function makeMemory(animals: readonly AnimalId[], rng: Rng = Math.random)
 export function isPair(cards: readonly MemCard[], a: number, b: number): boolean {
   return a !== b && cards[a].animal === cards[b].animal;
 }
+
+/* ---------- Stationen-Jagd (App + Wohnung) ---------- */
+
+export const STATION_COUNT = 3;
+
+function sameSuspect(a: Suspect, b: Suspect): boolean {
+  return (
+    a.animal === b.animal &&
+    a.outfit.hat === b.outfit.hat &&
+    a.outfit.glasses === b.outfit.glasses &&
+    a.outfit.bow === b.outfit.bow
+  );
+}
+
+/** Die ausgedruckten Agenten-Karten eines Tages – immer gleich, damit Druck und App zusammenpassen. */
+export function stationCards(tag: number, pool: readonly AnimalId[]): Suspect[] {
+  const rng = seeded(tag * 7919);
+  const animals = pick(pool, STATION_COUNT, rng);
+  const outfits = pick(ALL_OUTFITS, STATION_COUNT, rng);
+  return animals.map((animal, i) => ({ animal, outfit: outfits[i] }));
+}
+
+/**
+ * Auswahl in der App: die richtige Karte plus Doppelgänger –
+ * dasselbe Tier mit anderem Hut/Brille/Fliege und andere Tiere im selben Outfit.
+ */
+export function stationOptions(card: Suspect, pool: readonly AnimalId[], n = 6, rng: Rng = Math.random): Suspect[] {
+  const out: Suspect[] = [card];
+  const add = (s: Suspect) => {
+    if (out.length < n && !out.some((o) => sameSuspect(o, s))) out.push(s);
+  };
+  const variants = shuffle(
+    ALL_OUTFITS.filter((o) => {
+      const diff = +(o.hat !== card.outfit.hat) + +(o.glasses !== card.outfit.glasses) + +(o.bow !== card.outfit.bow);
+      return diff === 1;
+    }),
+    rng,
+  );
+  variants.slice(0, 3).forEach((outfit) => add({ animal: card.animal, outfit }));
+  shuffle(
+    pool.filter((a) => a !== card.animal),
+    rng,
+  )
+    .slice(0, 2)
+    .forEach((animal) => add({ animal, outfit: card.outfit }));
+  while (out.length < n) add({ animal: pick(pool, 1, rng)[0], outfit: pick(ALL_OUTFITS, 1, rng)[0] });
+  return shuffle(out, rng);
+}
+
+export function isSameSuspect(a: Suspect, b: Suspect): boolean {
+  return sameSuspect(a, b);
+}
+
+/** Lupen-Ausschnitt eines Ortsbilds (Raster 0–100). Stufe 0 = ganz nah, 2 = ganzes Bild. */
+export function cropBox(tag: number, station: number, level: number): string {
+  if (level >= 2) return '0 0 100 100';
+  const rng = seeded(tag * 31 + station * 101);
+  const size = level === 0 ? 42 : 68;
+  const cx = 30 + rng() * 40;
+  const cy = 30 + rng() * 40;
+  const x = Math.max(0, Math.min(100 - size, cx - size / 2));
+  const y = Math.max(0, Math.min(100 - size, cy - size / 2));
+  return `${x.toFixed(1)} ${y.toFixed(1)} ${size} ${size}`;
+}

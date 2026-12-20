@@ -54,8 +54,8 @@ function Dots({ n, at }: { n: number; at: number }) {
 
 /* ================= Schatten ================= */
 
-export function Schatten({ onDone, say, rounds = 3 }: PuzzleProps) {
-  const [list] = useState(() => makeShadowRounds(ANIMAL_IDS, rounds));
+export function Schatten({ onDone, say, rounds = 4 }: PuzzleProps) {
+  const [list] = useState(() => makeShadowRounds(ANIMAL_IDS, rounds, 4));
   const [i, setI] = useState(0);
   const [reveal, setReveal] = useState(false);
   const [wrong, setWrong] = useWrong();
@@ -104,10 +104,10 @@ export function Schatten({ onDone, say, rounds = 3 }: PuzzleProps) {
 
 /* ================= Verknotete Spuren ================= */
 
-const LINE_COLORS = ['#ff3b5c', '#2ee6d6', '#ffd23f', '#7cff6b'];
+const LINE_COLORS = ['#ff3b5c', '#2ee6d6', '#ffd23f', '#7cff6b', '#ff9f1c'];
 
-export function Spuren({ onDone, say, rounds = 2, typ = 'lego' }: PuzzleProps) {
-  const n = 4;
+export function Spuren({ onDone, say, rounds = 3, typ = 'lego' }: PuzzleProps) {
+  const n = 5;
   const [list] = useState(() =>
     Array.from({ length: rounds }, () => ({
       tangle: makeTangle(n),
@@ -144,7 +144,7 @@ export function Spuren({ onDone, say, rounds = 2, typ = 'lego' }: PuzzleProps) {
     <div class="pz pz-spuren">
       <Dots n={list.length} at={i} />
       <div class="tangle">
-        <div class="tangle-row">
+        <div class="tangle-row" style={{ gridTemplateColumns: `repeat(${n}, 1fr)` }}>
           {animals.map((a, k) => (
             <button
               key={`${i}-${a}`}
@@ -178,7 +178,7 @@ export function Spuren({ onDone, say, rounds = 2, typ = 'lego' }: PuzzleProps) {
             );
           })}
         </svg>
-        <div class="tangle-row goals">
+        <div class="tangle-row goals" style={{ gridTemplateColumns: `repeat(${n}, 1fr)` }}>
           {Array.from({ length: n }, (_, k) => (
             <div key={k} class={`tangle-goal ${k === tangle.goal ? 'has' : ''}`}>
               {k === tangle.goal ? <FundIcon typ={typ} size="70%" /> : <span class="empty" />}
@@ -221,11 +221,9 @@ function ClueIcon({ c }: { c: Clue }) {
 /** Das Agenten-Team ist nie verdächtig. */
 const SUSPECT_POOL = ANIMAL_IDS.filter((a) => !TEAM.includes(a));
 
-export function Verdaechtige({ onDone, say, rounds = 2 }: PuzzleProps) {
+export function Verdaechtige({ onDone, say, rounds = 3 }: PuzzleProps) {
   // erste Runde zwei Hinweise, danach drei
-  const [list] = useState(() =>
-    Array.from({ length: rounds }, (_, r) => makeLineup(SUSPECT_POOL, 4, rounds === 1 || r > 0 ? 3 : 2)),
-  );
+  const [list] = useState(() => Array.from({ length: rounds }, () => makeLineup(SUSPECT_POOL, 6, 3)));
   const [i, setI] = useState(0);
   const [caught, setCaught] = useState(false);
   const [wrong, setWrong] = useWrong();
@@ -467,7 +465,7 @@ export function Unterschiede({ onDone, say }: PuzzleProps) {
 /* ================= Memory ================= */
 
 export function Memory({ onDone, say }: PuzzleProps) {
-  const [cards] = useState(() => makeMemory(pick(ANIMAL_IDS, 6)));
+  const [cards] = useState(() => makeMemory(pick(ANIMAL_IDS, 8)));
   const [open, setOpen] = useState<number[]>([]);
   const [matched, setMatched] = useState<Set<number>>(new Set());
   const busy = useRef(false);

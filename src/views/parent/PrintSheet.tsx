@@ -7,14 +7,16 @@ import { useAppState } from '../../store';
 import { DiceDots } from '../../components/DiceDots';
 import { IconLupe } from '../../components/Icons';
 import { PictureSheet } from './PictureSheet';
+import { AgentCardSheet } from './AgentCardSheet';
 
 export function currentAppUrl(): string {
   return location.href.split('#')[0];
 }
 
 /** Druckbogen A4: 24 Felder (4 × 6) mit Schnittlinien. */
-export function PrintSheet({ kind }: { kind: 'qr' | 'sticker' | 'bilder' }) {
+export function PrintSheet({ kind }: { kind: 'qr' | 'sticker' | 'bilder' | 'karten' }) {
   if (kind === 'bilder') return <PictureSheet />;
+  if (kind === 'karten') return <AgentCardSheet />;
   return <CodeSheet kind={kind} />;
 }
 

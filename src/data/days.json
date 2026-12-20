@@ -189,7 +189,8 @@
     "fund": "Fingerabdruck-Set",
     "code": 7,
     "tagebuch": true,
-    "raetsel": "verdaechtige"
+    "raetsel": "verdaechtige",
+    "stationen": true
   },
   {
     "tag": 22,
@@ -199,7 +200,8 @@
     "fund": "Detektivbuch 4",
     "code": 1,
     "tagebuch": false,
-    "raetsel": "schatten"
+    "raetsel": "schatten",
+    "stationen": true
   },
   {
     "tag": 23,
@@ -209,7 +211,8 @@
     "fund": "Detektivbuch 5",
     "code": 9,
     "tagebuch": false,
-    "raetsel": "memory"
+    "raetsel": "memory",
+    "stationen": true
   },
   {
     "tag": 24,
@@ -219,6 +222,7 @@
     "fund": "Lego 7 – Finale",
     "code": 12,
     "tagebuch": false,
-    "raetsel": "finale"
+    "raetsel": "finale",
+    "stationen": true
   }
 ]

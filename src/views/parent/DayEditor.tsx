@@ -4,6 +4,8 @@ import { effectiveCode, isValidCode } from '../../lib/codeCheck';
 import type { Day } from '../../lib/days';
 import { changeCode, markDaySolved, unsolveDay, updateSetting, useAppState } from '../../store';
 import { PLACES } from '../../components/Places';
+import { Animal } from '../../components/Animals';
+import { cardsFor, defaultStations } from '../../components/Stations';
 import { RecorderCell } from './RecorderCell';
 
 const RAETSEL_LABEL = {
@@ -26,6 +28,7 @@ const TYP_LABEL = {
 export function DayEditor({ day }: { day: Day }) {
   const { overrides, recordings, progress, settings } = useAppState();
   const fundort = settings.fundorte[day.tag] ?? '';
+  const stations = settings.stationen[day.tag] ?? defaultStations(day.tag);
   const [open, setOpen] = useState(false);
   const code = effectiveCode(day, overrides);
   const custom = overrides[day.tag] !== undefined;
@@ -91,6 +94,36 @@ export function DayEditor({ day }: { day: Day }) {
                   </select>
                 </label>
               </div>
+              {day.stationen && (
+                <div class="de-stations">
+                  <strong>Stationen-Jagd: Wo hängt welche Agenten-Karte?</strong>
+                  {cardsFor(day.tag).map((card, k) => (
+                    <label key={k} class="de-station">
+                      <Animal id={card.animal} outfit={card.outfit} size={44} />
+                      Karte {k + 1}
+                      <select
+                        class="p-input"
+                        value={stations[k]}
+                        onChange={(e) => {
+                          const next = [...stations];
+                          next[k] = e.currentTarget.value;
+                          void updateSetting('stationen', { ...settings.stationen, [day.tag]: next });
+                        }}
+                      >
+                        {PLACES.map((pl) => (
+                          <option key={pl.id} value={pl.id}>
+                            {pl.name}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  ))}
+                  <p class="p-note">
+                    Die Karten druckst du oben über „Agenten-Karten drucken“. Die App zeigt nur einen Lupen-Ausschnitt
+                    vom Ort – dort muss die passende Karte hängen.
+                  </p>
+                </div>
+              )}
               <p class="p-note">
                 Rätsel in der App ({RAETSEL_LABEL[day.raetsel]}). Danach zeigt und sagt die App den Fundort. Dort legst
                 du den Fund und den Code-Sticker hin; mit dem Code schließt er den Tag ab.

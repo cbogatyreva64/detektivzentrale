@@ -6,6 +6,7 @@ import { canSpeak, speak, stopSpeaking } from '../lib/speech';
 import { Animal } from './Animals';
 import { FundIcon, IconPlay, IconSpeaker } from './Icons';
 import { PLACES, PLACE_WO } from './Places';
+import { StationHunt } from './Stations';
 import { Memory, Schatten, Spuren, Unterschiede, Verdaechtige, type PuzzleProps } from './Puzzles';
 
 /** Was Kommissarin Eule zu Beginn sagt. */
@@ -108,8 +109,19 @@ function Eule({ text, onRepeat }: { text: string; onRepeat: () => void }) {
 }
 
 /** Rätsel statt Zahlenschloss. Ruft onSolved auf, sobald alles geschafft ist. */
-export function PuzzleHost({ raetsel, typ, onSolved }: { raetsel: RaetselTyp; typ: FundTyp; onSolved: () => void }) {
-  const [phase, setPhase] = useState<'intro' | 'play' | 'won'>('intro');
+export function PuzzleHost({
+  raetsel,
+  typ,
+  onSolved,
+  stations,
+}: {
+  raetsel: RaetselTyp;
+  typ: FundTyp;
+  onSolved: () => void;
+  /** Stationen-Jagd in der Wohnung nach dem Rätsel */
+  stations?: { tag: number; places: string[] };
+}) {
+  const [phase, setPhase] = useState<'intro' | 'play' | 'stations' | 'won'>('intro');
   const [hint, setHint] = useState(INTRO[raetsel]);
 
   const won = useRef(false);
@@ -133,6 +145,14 @@ export function PuzzleHost({ raetsel, typ, onSolved }: { raetsel: RaetselTyp; ty
     speak(INTRO[raetsel], { interrupt: true });
   }
 
+  function puzzleDone() {
+    if (stations) {
+      sfx.success();
+      setPhase('stations');
+      say('Super, Rätsel gelöst!', { important: true });
+    } else done();
+  }
+
   function done() {
     won.current = true;
     setPhase('won');
@@ -153,11 +173,19 @@ export function PuzzleHost({ raetsel, typ, onSolved }: { raetsel: RaetselTyp; ty
     );
   }
 
-  const p: PuzzleProps = { say, onDone: done, typ };
+  const p: PuzzleProps = { say, onDone: puzzleDone, typ };
   return (
     <div class={`puzzle-host ${phase}`}>
       <Eule text={hint} onRepeat={() => speak(hint, { interrupt: true })} />
-      <div class="puzzle-body">{raetsel === 'finale' ? <Finale3 {...p} /> : single(raetsel, p)}</div>
+      <div class="puzzle-body">
+        {(phase === 'stations' || phase === 'won') && stations ? (
+          <StationHunt tag={stations.tag} places={stations.places} say={say} onDone={done} />
+        ) : raetsel === 'finale' ? (
+          <Finale3 {...p} />
+        ) : (
+          single(raetsel, p)
+        )}
+      </div>
     </div>
   );
 }

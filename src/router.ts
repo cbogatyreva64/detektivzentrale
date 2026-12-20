@@ -6,7 +6,7 @@ export type Route =
   | { name: 'akte' }
   | { name: 'tagebuch' }
   | { name: 'eltern' }
-  | { name: 'print'; kind: 'qr' | 'sticker' | 'bilder' };
+  | { name: 'print'; kind: 'qr' | 'sticker' | 'bilder' | 'karten' };
 
 export function parseHash(hash: string): Route {
   const h = hash.replace(/^#\/?/, '');
@@ -21,6 +21,7 @@ export function parseHash(hash: string): Route {
   if (h === 'eltern-qr') return { name: 'print', kind: 'qr' };
   if (h === 'eltern-sticker') return { name: 'print', kind: 'sticker' };
   if (h === 'eltern-bilder') return { name: 'print', kind: 'bilder' };
+  if (h === 'eltern-karten') return { name: 'print', kind: 'karten' };
   return { name: 'calendar' };
 }
 

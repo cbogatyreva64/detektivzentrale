@@ -154,3 +154,38 @@ describe('Nach dem Rätsel', () => {
     expect(fundText(null, false)).toBe('Frag Mama oder Papa, wo dein Fund versteckt ist!');
   });
 });
+
+import { cropBox, isSameSuspect, stationCards, stationOptions } from '../src/lib/puzzles';
+import { STATION_POOL, defaultStations } from '../src/components/Stations';
+
+describe('Stationen-Jagd', () => {
+  it('Karten sind pro Tag fest (Druck und App passen zusammen) und verschieden', () => {
+    for (const tag of [21, 22, 23, 24]) {
+      const a = stationCards(tag, STATION_POOL);
+      expect(stationCards(tag, STATION_POOL)).toEqual(a);
+      expect(new Set(a.map((c) => c.animal)).size).toBe(3);
+      expect(a.every((c) => c.animal !== 'eule')).toBe(true);
+      expect(new Set(defaultStations(tag)).size).toBe(3);
+    }
+  });
+
+  it('Auswahl: genau eine richtige Karte unter 6, mit Doppelgängern', () => {
+    for (let seed = 1; seed < 60; seed++) {
+      const card = stationCards(21 + (seed % 4), STATION_POOL)[seed % 3];
+      const opts = stationOptions(card, STATION_POOL, 6, seeded(seed));
+      expect(opts).toHaveLength(6);
+      expect(opts.filter((o) => isSameSuspect(o, card))).toHaveLength(1);
+      expect(opts.filter((o) => o.animal === card.animal).length).toBeGreaterThanOrEqual(3);
+      for (const a of opts) expect(opts.filter((b) => isSameSuspect(a, b))).toHaveLength(1);
+    }
+  });
+
+  it('Lupe zeigt erst einen Ausschnitt, am Ende das ganze Bild', () => {
+    const [x, y, w] = cropBox(22, 1, 0).split(' ').map(Number);
+    expect(w).toBeLessThan(50);
+    expect(x).toBeGreaterThanOrEqual(0);
+    expect(x + w).toBeLessThanOrEqual(100);
+    expect(y + w).toBeLessThanOrEqual(100);
+    expect(cropBox(22, 1, 2)).toBe('0 0 100 100');
+  });
+});

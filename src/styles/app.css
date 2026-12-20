@@ -1925,7 +1925,7 @@ html:has(.kid) body {
   justify-items: center;
 }
 .tangle .pz-choice.small {
-  width: min(19vw, 15vh, 120px);
+  width: min(16vw, 13vh, 110px);
   border-width: 5px;
 }
 .tangle-lines {
@@ -2001,10 +2001,10 @@ html:has(.kid) body {
 }
 .lineup {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 12px;
   width: 100%;
-  max-width: 700px;
+  max-width: min(480px, 52vh);
 }
 .lineup .pz-choice {
   width: 100%;
@@ -2065,12 +2065,7 @@ html:has(.kid) body {
   grid-template-columns: repeat(4, 1fr);
   gap: 10px;
   width: 100%;
-  max-width: 600px;
-}
-@media (orientation: portrait) and (max-width: 520px) {
-  .mem-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
+  max-width: min(560px, 62vh);
 }
 .mem-card {
   aspect-ratio: 1;
@@ -2231,4 +2226,98 @@ html:has(.kid) body {
   justify-content: center;
   gap: 24px 40px;
   width: 100%;
+}
+
+/* ============ Stationen-Jagd ============ */
+.station-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.lupe-view {
+  position: relative;
+  width: min(42vw, 28vh, 230px);
+  height: min(42vw, 28vh, 230px);
+  border-radius: 50%;
+  background: #fff8ec;
+  border: 10px solid #ffd23f;
+  box-shadow: 0 0 0 3px #1b1b1b, 0 10px 30px rgba(0, 0, 0, 0.4);
+  overflow: visible;
+  animation: pop-in 0.4s ease-out;
+}
+.lupe-pic {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: block;
+}
+.lupe-empty {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-size: 80px;
+  font-weight: 900;
+  color: #8a63d2;
+}
+.lupe-handle {
+  position: absolute;
+  right: -34px;
+  bottom: -34px;
+  width: 22px;
+  height: 64px;
+  border-radius: 11px;
+  background: #ffd23f;
+  border: 3px solid #1b1b1b;
+  transform: rotate(-45deg);
+  transform-origin: top center;
+}
+.lupe-tipp {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 26px;
+  font-weight: 900;
+}
+.station-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  width: 100%;
+  max-width: min(440px, 42vh);
+  margin-top: 18px;
+  transition: opacity 0.3s;
+}
+.station-options .pz-choice {
+  width: 100%;
+}
+.station-options.is-paused {
+  opacity: 0.35;
+}
+
+/* Elternbereich: Stationen */
+.de-stations {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0;
+}
+.de-station {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+}
+
+/* Druck: Agenten-Karten */
+.agent-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.agent-card-title {
+  font-size: 5mm;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5b2f86;
 }

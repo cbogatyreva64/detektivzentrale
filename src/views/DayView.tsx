@@ -11,6 +11,7 @@ import { CodeLock } from '../components/CodeLock';
 import { FundIcon, IconFolder, IconHome } from '../components/Icons';
 import { MessagePlayer } from '../components/MessagePlayer';
 import { FundReveal, PuzzleHost } from '../components/PuzzleHost';
+import { defaultStations } from '../components/Stations';
 import { Stamp } from '../components/Stamp';
 import { Calendar } from './Calendar';
 import { Finale } from './Finale';
@@ -104,6 +105,7 @@ export function DayView({ tag }: { tag: number }) {
             <PuzzleHost
               raetsel={day.raetsel}
               typ={day.typ}
+              stations={day.stationen ? { tag, places: settings.stationen[tag] ?? defaultStations(tag) } : undefined}
               onSolved={() => {
                 puzzleDone.add(tag);
                 setCodeTime(true);

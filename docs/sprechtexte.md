@@ -139,6 +139,8 @@ Im Elternbereich beim Tag den **Fundort** wählen. Nach dem Rätsel zeigt die Ap
 ### Tag 20 (So) – Die verknoteten Spuren · 🧱 Lego 6 · 🧩 Spuren-Rätsel
 > *(optional)* *Anfang.* Agentin Flink und Agent Brummel haben ihre Spuren ganz verknotet! Fahr sie mit dem Finger nach und finde heraus, wer beim Lego ankommt. *Schluss Lego.*
 
+> **Ab Tag 21 zusätzlich Stationen-Jagd:** Agenten-Karten drucken (Elternbereich), farbig, und an die drei Orte hängen, die beim Tag eingestellt sind.
+
 ### Tag 21 (Mo) – Die Spürnase · 🧪 Fingerabdruck-Set · 🧩 Verdächtige
 > *(optional)* *Anfang.* Ein Dieb ist unterwegs! Schau dir die Hinweise genau an: Hut, Brille, Fliege. Wer ist der Dieb? Danach bekommst du deine eigene Fingerabdruck-Ausrüstung! *Schluss Experiment.*
 

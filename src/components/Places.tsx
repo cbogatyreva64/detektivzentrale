@@ -1,4 +1,5 @@
-import type { ComponentChildren } from 'preact';
+import { createContext, type ComponentChildren } from 'preact';
+import { useContext } from 'preact/hooks';
 
 /**
  * Bildkarten für Schnitzeljagden: einfache Bilder von Orten in der Wohnung.
@@ -20,9 +21,29 @@ const C = {
   grey: '#b9c0c8',
 };
 
+/** Ausschnitt (für die Lupe in der Stationen-Jagd); Standard: ganzes Bild */
+const View = createContext({ viewBox: '0 0 100 100', cls: 'place-pic' });
+
+/** Ein Ortsbild, nur ein Ausschnitt davon (viewBox im Raster 0–100). */
+export function PlaceView({ id, viewBox, class: cls = 'place-pic' }: { id: string; viewBox: string; class?: string }) {
+  const place = PLACES.find((p) => p.id === id);
+  if (!place) return null;
+  return <View.Provider value={{ viewBox, cls }}>{place.pic()}</View.Provider>;
+}
+
 function Pic({ children }: { children: ComponentChildren }) {
+  const v = useContext(View);
   return (
-    <svg viewBox="0 0 100 100" class="place-pic" fill="none" stroke={INK} stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <svg
+      viewBox={v.viewBox}
+      class={v.cls}
+      fill="none"
+      stroke={INK}
+      stroke-width="3"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
       {children}
     </svg>
   );

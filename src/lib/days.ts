@@ -14,6 +14,8 @@ export interface Day {
   tagebuch: boolean;
   /** Rätsel direkt in der App statt Zahlenschloss */
   raetsel?: RaetselTyp;
+  /** nach dem Rätsel: Stationen-Jagd mit ausgedruckten Agenten-Karten */
+  stationen?: boolean;
 }
 
 export const DAYS: readonly Day[] = raw as Day[];
