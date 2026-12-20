@@ -4,8 +4,8 @@ import { effectiveCode, isValidCode } from '../../lib/codeCheck';
 import type { Day } from '../../lib/days';
 import { changeCode, markDaySolved, unsolveDay, updateSetting, useAppState } from '../../store';
 import { PLACES } from '../../components/Places';
-import { Animal } from '../../components/Animals';
-import { cardsFor, defaultStations } from '../../components/Stations';
+import { defaultStations } from '../../components/Stations';
+import { stationDigits } from '../../lib/puzzles';
 import { RecorderCell } from './RecorderCell';
 
 const RAETSEL_LABEL = {
@@ -14,6 +14,7 @@ const RAETSEL_LABEL = {
   verdaechtige: 'Verdächtige',
   unterschiede: 'Unterschiede finden',
   memory: 'Memory',
+  fussspuren: 'Fußspuren',
   finale: 'Finale (3 Rätsel)',
 } as const;
 
@@ -96,32 +97,48 @@ export function DayEditor({ day }: { day: Day }) {
               </div>
               {day.stationen && (
                 <div class="de-stations">
-                  <strong>Stationen-Jagd: Wo hängt welche Agenten-Karte?</strong>
-                  {cardsFor(day.tag).map((card, k) => (
-                    <label key={k} class="de-station">
-                      <Animal id={card.animal} outfit={card.outfit} size={44} />
-                      Karte {k + 1}
-                      <select
-                        class="p-input"
-                        value={stations[k]}
-                        onChange={(e) => {
-                          const next = [...stations];
-                          next[k] = e.currentTarget.value;
-                          void updateSetting('stationen', { ...settings.stationen, [day.tag]: next });
-                        }}
-                      >
-                        {PLACES.map((pl) => (
-                          <option key={pl.id} value={pl.id}>
-                            {pl.name}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                  ))}
-                  <p class="p-note">
-                    Die Karten druckst du oben über „Agenten-Karten drucken“. Die App zeigt nur einen Lupen-Ausschnitt
-                    vom Ort – dort muss die passende Karte hängen.
-                  </p>
+                  <label class="p-check">
+                    <input
+                      type="checkbox"
+                      checked={!settings.stationenAus[day.tag]}
+                      onChange={(e) =>
+                        void updateSetting('stationenAus', {
+                          ...settings.stationenAus,
+                          [day.tag]: !e.currentTarget.checked,
+                        })
+                      }
+                    />
+                    <strong>Stationen-Jagd (nach dem Rätsel)</strong>
+                  </label>
+                  {!settings.stationenAus[day.tag] && (
+                    <>
+                      {stationDigits(day.tag).map((digit, k) => (
+                        <label key={k} class="de-station">
+                          <span class="de-digit">{digit}</span>
+                          Station {k + 1}
+                          <select
+                            class="p-input"
+                            value={stations[k]}
+                            onChange={(e) => {
+                              const next = [...stations];
+                              next[k] = e.currentTarget.value;
+                              void updateSetting('stationen', { ...settings.stationen, [day.tag]: next });
+                            }}
+                          >
+                            {PLACES.map((pl) => (
+                              <option key={pl.id} value={pl.id}>
+                                {pl.name}
+                              </option>
+                            ))}
+                          </select>
+                        </label>
+                      ))}
+                      <p class="p-note">
+                        Schreib die große Zahl auf einen Zettel und kleb ihn an den Ort daneben. Die App zeigt nur einen
+                        Lupen-Ausschnitt vom Ort; er läuft hin und tippt die Zahl ein.
+                      </p>
+                    </>
+                  )}
                 </div>
               )}
               <p class="p-note">

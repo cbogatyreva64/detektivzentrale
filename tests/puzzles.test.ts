@@ -155,28 +155,17 @@ describe('Nach dem Rätsel', () => {
   });
 });
 
-import { cropBox, isSameSuspect, stationCards, stationOptions } from '../src/lib/puzzles';
-import { STATION_POOL, defaultStations } from '../src/components/Stations';
+import { cropBox, makeTrackRounds, stationDigits } from '../src/lib/puzzles';
+import { defaultStations } from '../src/components/Stations';
 
 describe('Stationen-Jagd', () => {
-  it('Karten sind pro Tag fest (Druck und App passen zusammen) und verschieden', () => {
+  it('Zettel-Zahlen und Orte sind pro Tag fest und verschieden', () => {
     for (const tag of [21, 22, 23, 24]) {
-      const a = stationCards(tag, STATION_POOL);
-      expect(stationCards(tag, STATION_POOL)).toEqual(a);
-      expect(new Set(a.map((c) => c.animal)).size).toBe(3);
-      expect(a.every((c) => c.animal !== 'eule')).toBe(true);
+      const d = stationDigits(tag);
+      expect(stationDigits(tag)).toEqual(d);
+      expect(new Set(d).size).toBe(3);
+      expect(d.every((n) => n >= 1 && n <= 9)).toBe(true);
       expect(new Set(defaultStations(tag)).size).toBe(3);
-    }
-  });
-
-  it('Auswahl: genau eine richtige Karte unter 6, mit Doppelgängern', () => {
-    for (let seed = 1; seed < 60; seed++) {
-      const card = stationCards(21 + (seed % 4), STATION_POOL)[seed % 3];
-      const opts = stationOptions(card, STATION_POOL, 6, seeded(seed));
-      expect(opts).toHaveLength(6);
-      expect(opts.filter((o) => isSameSuspect(o, card))).toHaveLength(1);
-      expect(opts.filter((o) => o.animal === card.animal).length).toBeGreaterThanOrEqual(3);
-      for (const a of opts) expect(opts.filter((b) => isSameSuspect(a, b))).toHaveLength(1);
     }
   });
 
@@ -187,5 +176,24 @@ describe('Stationen-Jagd', () => {
     expect(x + w).toBeLessThanOrEqual(100);
     expect(y + w).toBeLessThanOrEqual(100);
     expect(cropBox(22, 1, 2)).toBe('0 0 100 100');
+  });
+});
+
+describe('Fußspuren', () => {
+  it('1, 2, dann 3 Spuren; alle Läufer stehen im Spurenbuch; zuletzt ist das Buch zu', () => {
+    for (let seed = 1; seed < 40; seed++) {
+      const r = makeTrackRounds(ANIMAL_IDS, seeded(seed));
+      expect(r.map((x) => x.walkers.length)).toEqual([1, 2, 3]);
+      expect(r.map((x) => x.hidden)).toEqual([false, false, true]);
+      for (const x of r) {
+        expect(x.book).toHaveLength(6);
+        expect(new Set(x.walkers).size).toBe(x.walkers.length);
+        expect(x.walkers.every((w) => x.book.includes(w))).toBe(true);
+      }
+    }
+  });
+
+  it('Tag 21 ist das Fußspuren-Rätsel', () => {
+    expect(DAYS.find((d) => d.tag === 21)?.raetsel).toBe('fussspuren');
   });
 });

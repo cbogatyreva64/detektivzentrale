@@ -1,22 +1,9 @@
-import { useEffect, useMemo, useState } from 'preact/hooks';
-import {
-  cropBox,
-  isSameSuspect,
-  pick,
-  seeded,
-  stationCards,
-  stationOptions,
-  STATION_COUNT,
-  type Suspect,
-} from '../lib/puzzles';
+import { useEffect, useState } from 'preact/hooks';
+import { cropBox, pick, seeded, stationDigits, STATION_COUNT } from '../lib/puzzles';
 import { sfx } from '../lib/sounds';
-import { ANIMAL_IDS, Animal } from './Animals';
 import { IconLupe } from './Icons';
 import { PLACES, PlaceView } from './Places';
 import type { PuzzleProps } from './Puzzles';
-
-/** Tiere, die auf Agenten-Karten vorkommen (Kommissarin Eule ist die Chefin, nie auf einer Karte). */
-export const STATION_POOL = ANIMAL_IDS.filter((a) => a !== 'eule');
 
 /** Vorschlag für die drei Stationen, falls im Elternbereich nichts gewählt wurde. */
 export function defaultStations(tag: number): string[] {
@@ -27,13 +14,9 @@ export function defaultStations(tag: number): string[] {
   );
 }
 
-export function cardsFor(tag: number): Suspect[] {
-  return stationCards(tag, STATION_POOL);
-}
-
 /**
- * App + Wohnung: Die Lupe zeigt nur einen Ausschnitt eines Ortes. Dort hängt eine Agenten-Karte.
- * Zurück am iPad tippt er das Tier an, das auf der Karte war – Doppelgänger inklusive.
+ * App + Wohnung: Die Lupe zeigt nur einen Ausschnitt eines Ortes. Dort klebt ein Zettel mit einer Zahl.
+ * Zurück am iPad tippt er die Zahl ein.
  */
 export function StationHunt({
   tag,
@@ -41,10 +24,9 @@ export function StationHunt({
   say,
   onDone,
 }: Pick<PuzzleProps, 'say' | 'onDone'> & { tag: number; places: string[] }) {
-  const cards = useMemo(() => cardsFor(tag), [tag]);
+  const digits = stationDigits(tag);
   const [i, setI] = useState(0);
   const [level, setLevel] = useState(0);
-  const [options, setOptions] = useState(() => stationOptions(cards[0], STATION_POOL));
   const [pause, setPause] = useState(false);
   const [right, setRight] = useState<number | null>(null);
   const [wrong, setWrong] = useState<number | null>(null);
@@ -52,28 +34,27 @@ export function StationHunt({
   useEffect(() => {
     say(
       i === 0
-        ? 'Jetzt geht es auf Spurensuche in der Wohnung! Schau durch die Lupe: Wo ist das? Lauf hin und such die Agenten-Karte. Merk dir genau, wer darauf ist: welches Tier, Hut, Brille und Fliege. Dann tippe hier das richtige Tier an.'
-        : `Station ${i + 1}! Wo ist das? Lauf hin, such die Karte und merk dir genau, wer darauf ist.`,
+        ? 'Jetzt geht es auf Spurensuche in der Wohnung! Schau durch die Lupe: Wo ist das? Lauf hin! Dort klebt ein Zettel mit einer Zahl. Merk sie dir und tippe sie hier ein.'
+        : `Station ${i + 1}! Wo ist das? Lauf hin und such den Zettel mit der Zahl.`,
       { important: true },
     );
   }, [i]);
 
-  function choose(k: number) {
+  function choose(n: number) {
     if (pause || right !== null) return;
-    if (!isSameSuspect(options[k], cards[i])) {
+    if (n !== digits[i]) {
       sfx.wrong();
-      setWrong(k);
+      setWrong(n);
       setPause(true);
-      say('Nein, das war nicht auf der Karte. Lauf nochmal hin und schau ganz genau!');
+      say('Nein, das ist nicht die Zahl vom Zettel. Lauf nochmal hin und schau nach!');
       window.setTimeout(() => {
         setWrong(null);
-        setOptions(stationOptions(cards[i], STATION_POOL));
         setPause(false);
       }, 3500);
       return;
     }
     sfx.right();
-    setRight(k);
+    setRight(n);
     say(i + 1 < STATION_COUNT ? `Richtig! Station ${i + 1} geschafft!` : 'Richtig! Alle Stationen geschafft!', {
       important: true,
     });
@@ -82,7 +63,6 @@ export function StationHunt({
       if (i + 1 < STATION_COUNT) {
         setI(i + 1);
         setLevel(0);
-        setOptions(stationOptions(cards[i + 1], STATION_POOL));
       } else onDone();
     }, 1900);
   }
@@ -120,15 +100,14 @@ export function StationHunt({
           </button>
         )}
       </div>
-      <div class={`station-options ${pause ? 'is-paused' : ''}`}>
-        {options.map((s, k) => (
+      <div class={`station-pad ${pause ? 'is-paused' : ''}`}>
+        {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => (
           <button
-            key={`${i}-${k}-${s.animal}`}
-            class={`pz-choice suspect ${wrong === k ? 'wiggle' : ''} ${right === k ? 'caught' : ''} ${right !== null && right !== k ? 'faded' : ''}`}
-            onClick={() => choose(k)}
-            aria-label={`Karte ${k + 1}`}
+            key={n}
+            class={`pad-key ${wrong === n ? 'wiggle' : ''} ${right === n ? 'caught' : ''}`}
+            onClick={() => choose(n)}
           >
-            <Animal id={s.animal} outfit={s.outfit} size="100%" />
+            {n}
           </button>
         ))}
       </div>

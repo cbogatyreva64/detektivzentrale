@@ -7,6 +7,7 @@ import { Animal } from './Animals';
 import { FundIcon, IconPlay, IconSpeaker } from './Icons';
 import { PLACES, PLACE_WO } from './Places';
 import { StationHunt } from './Stations';
+import { Fussspuren } from './Tracks';
 import { Memory, Schatten, Spuren, Unterschiede, Verdaechtige, type PuzzleProps } from './Puzzles';
 
 /** Was Kommissarin Eule zu Beginn sagt. */
@@ -20,6 +21,8 @@ export const INTRO: Record<RaetselTyp, string> = {
     'Hallo Detektiv! Hier ist Kommissarin Eule von der Tier-Agentur. Jemand hat auf unserer Dschungel-Insel heimlich Sachen verändert! Die zwei Bilder sehen fast gleich aus. Finde die fünf Unterschiede und tippe sie an!',
   memory:
     'Hallo Detektiv! Hier ist Kommissarin Eule von der Tier-Agentur. Die Tiere von der Dschungel-Insel haben sich unter den Karten versteckt. Deck immer zwei Karten auf und finde alle Paare!',
+  fussspuren:
+    'Hallo Detektiv! Hier ist Kommissarin Eule von der Tier-Agentur. Im Schlamm sind geheimnisvolle Fußspuren! Wer ist hier langgelaufen? Unter jedem Tier im Spurenbuch siehst du seine Fußspur. Vergleiche ganz genau und tippe das richtige Tier an!',
   finale:
     'Hallo Detektiv! Heute ist dein letzter Fall. Agentin Flink, Agent Brummel und ich brauchen deine Hilfe! Löse drei Aufgaben, dann bist du ein echter Meisterdetektiv!',
 };
@@ -59,6 +62,8 @@ function single(typ: RaetselTyp, p: PuzzleProps) {
       return <Unterschiede {...p} />;
     case 'memory':
       return <Memory {...p} />;
+    case 'fussspuren':
+      return <Fussspuren {...p} />;
     default:
       return null;
   }

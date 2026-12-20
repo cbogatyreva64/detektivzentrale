@@ -105,7 +105,11 @@ export function DayView({ tag }: { tag: number }) {
             <PuzzleHost
               raetsel={day.raetsel}
               typ={day.typ}
-              stations={day.stationen ? { tag, places: settings.stationen[tag] ?? defaultStations(tag) } : undefined}
+              stations={
+                day.stationen && !settings.stationenAus[tag]
+                  ? { tag, places: settings.stationen[tag] ?? defaultStations(tag) }
+                  : undefined
+              }
               onSolved={() => {
                 puzzleDone.add(tag);
                 setCodeTime(true);

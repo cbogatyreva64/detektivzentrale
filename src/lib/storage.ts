@@ -39,6 +39,8 @@ export interface Settings {
   fundorte: Record<number, string>;
   /** Stationen-Jagd: Orte der Agenten-Karten pro Tag */
   stationen: Record<number, string[]>;
+  /** Tage, an denen die Stationen-Jagd abgeschaltet ist */
+  stationenAus: Record<number, boolean>;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -49,6 +51,7 @@ export const DEFAULT_SETTINGS: Settings = {
   finaleSeen: false,
   fundorte: {},
   stationen: {},
+  stationenAus: {},
 };
 
 interface Schema extends DBSchema {

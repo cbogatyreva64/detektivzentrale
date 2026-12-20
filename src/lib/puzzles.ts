@@ -4,7 +4,7 @@
  */
 import type { AnimalId, Bow, Outfit } from '../components/Animals';
 
-export type RaetselTyp = 'schatten' | 'weg' | 'verdaechtige' | 'unterschiede' | 'memory' | 'finale';
+export type RaetselTyp = 'schatten' | 'weg' | 'verdaechtige' | 'unterschiede' | 'memory' | 'fussspuren' | 'finale';
 
 export type Rng = () => number;
 
@@ -189,52 +189,28 @@ export function isPair(cards: readonly MemCard[], a: number, b: number): boolean
 
 export const STATION_COUNT = 3;
 
-function sameSuspect(a: Suspect, b: Suspect): boolean {
-  return (
-    a.animal === b.animal &&
-    a.outfit.hat === b.outfit.hat &&
-    a.outfit.glasses === b.outfit.glasses &&
-    a.outfit.bow === b.outfit.bow
-  );
+/** Zahlen auf den Zetteln an den Stationen (1–9, verschieden) – pro Tag immer gleich. */
+export function stationDigits(tag: number): number[] {
+  return pick([1, 2, 3, 4, 5, 6, 7, 8, 9], STATION_COUNT, seeded(tag * 7919 + 5));
 }
 
-/** Die ausgedruckten Agenten-Karten eines Tages – immer gleich, damit Druck und App zusammenpassen. */
-export function stationCards(tag: number, pool: readonly AnimalId[]): Suspect[] {
-  const rng = seeded(tag * 7919);
-  const animals = pick(pool, STATION_COUNT, rng);
-  const outfits = pick(ALL_OUTFITS, STATION_COUNT, rng);
-  return animals.map((animal, i) => ({ animal, outfit: outfits[i] }));
+/* ---------- Fußspuren ---------- */
+
+export interface TrackRound {
+  /** Spurenbuch: diese Tiere stehen zur Auswahl */
+  book: AnimalId[];
+  /** wer wirklich durch den Schlamm gelaufen ist */
+  walkers: AnimalId[];
+  /** Spurenbuch zugeklappt – nur kurz reinschauen */
+  hidden: boolean;
 }
 
-/**
- * Auswahl in der App: die richtige Karte plus Doppelgänger –
- * dasselbe Tier mit anderem Hut/Brille/Fliege und andere Tiere im selben Outfit.
- */
-export function stationOptions(card: Suspect, pool: readonly AnimalId[], n = 6, rng: Rng = Math.random): Suspect[] {
-  const out: Suspect[] = [card];
-  const add = (s: Suspect) => {
-    if (out.length < n && !out.some((o) => sameSuspect(o, s))) out.push(s);
-  };
-  const variants = shuffle(
-    ALL_OUTFITS.filter((o) => {
-      const diff = +(o.hat !== card.outfit.hat) + +(o.glasses !== card.outfit.glasses) + +(o.bow !== card.outfit.bow);
-      return diff === 1;
-    }),
-    rng,
-  );
-  variants.slice(0, 3).forEach((outfit) => add({ animal: card.animal, outfit }));
-  shuffle(
-    pool.filter((a) => a !== card.animal),
-    rng,
-  )
-    .slice(0, 2)
-    .forEach((animal) => add({ animal, outfit: card.outfit }));
-  while (out.length < n) add({ animal: pick(pool, 1, rng)[0], outfit: pick(ALL_OUTFITS, 1, rng)[0] });
-  return shuffle(out, rng);
-}
-
-export function isSameSuspect(a: Suspect, b: Suspect): boolean {
-  return sameSuspect(a, b);
+/** Runde 1: eine Spur, Runde 2: zwei, Runde 3: drei Spuren und das Spurenbuch ist zu. */
+export function makeTrackRounds(pool: readonly AnimalId[], rng: Rng = Math.random): TrackRound[] {
+  return [1, 2, 3].map((n, i) => {
+    const book = pick(pool, 6, rng);
+    return { book, walkers: pick(book, n, rng), hidden: i === 2 };
+  });
 }
 
 /** Lupen-Ausschnitt eines Ortsbilds (Raster 0–100). Stufe 0 = ganz nah, 2 = ganzes Bild. */

@@ -250,9 +250,6 @@ export function ParentArea() {
           <button class="p-btn p-primary" onClick={() => go('eltern-bilder')}>
             Bildkarten drucken
           </button>
-          <button class="p-btn p-primary" onClick={() => go('eltern-karten')}>
-            Agenten-Karten drucken
-          </button>
         </div>
       </section>
 
