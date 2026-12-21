@@ -198,12 +198,24 @@ describe('Fußspuren', () => {
   });
 });
 
-import { TRAIL_TEXT } from '../src/components/FalseTrail';
+import { CULPRIT, TRAIL_TEXT } from '../src/components/FalseTrail';
 
 describe('Falsche Fährte', () => {
-  it('warnt, beschreibt die echte Spur und schickt zum Geheimcode', () => {
-    expect(TRAIL_TEXT).toMatch(/eine davon ist falsch/);
-    expect(TRAIL_TEXT).toMatch(/drei spitze Zehen/);
+  it('nennt den Dieb, verrät aber nicht, wie seine Spur aussieht', () => {
+    expect(TRAIL_TEXT).toMatch(/Tukan/);
     expect(TRAIL_TEXT).toMatch(/Geheimcode/);
+    expect(TRAIL_TEXT).not.toMatch(/Zehen|spitz|rund|Vogel/i);
+  });
+
+  it('der Dieb steckt genau einmal und immer im letzten Schatten', () => {
+    for (let seed = 1; seed < 40; seed++) {
+      for (const n of [1, 4]) {
+        const r = makeShadowRounds(ANIMAL_IDS, n, 4, seeded(seed), CULPRIT);
+        expect(r).toHaveLength(n);
+        expect(r.filter((x) => x.target === CULPRIT)).toHaveLength(1);
+        expect(r[n - 1].target).toBe(CULPRIT);
+        expect(r.every((x) => x.options.includes(x.target) && new Set(x.options).size === 4)).toBe(true);
+      }
+    }
   });
 });

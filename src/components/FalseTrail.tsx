@@ -1,11 +1,17 @@
-import { useEffect, useState } from 'preact/hooks';
-import { sfx } from '../lib/sounds';
+import { useEffect } from 'preact/hooks';
 import { canSpeak, speak } from '../lib/speech';
-import { IconLupe, IconSpeaker } from './Icons';
+import { Animal, type AnimalId } from './Animals';
+import { IconSpeaker } from './Icons';
 
-/** Papier-Fußspuren in der Wohnung: was die Eule nach dem Rätsel sagt. */
+/** Der Dieb: Zu ihm gehört die echte Papier-Spur (drei spitze Zehen, wie im Spurenbuch von Tag 21). */
+export const CULPRIT: AnimalId = 'tukan';
+
+/**
+ * Was die Eule nach dem Rätsel sagt. Verrät absichtlich nicht, wie die echte Spur aussieht –
+ * das muss er sich aus dem Dieb selbst erschließen.
+ */
 export const TRAIL_TEXT =
-  'Achtung, Detektiv! In der Wohnung sind zwei Fährten, und eine davon ist falsch! Der Täter will dich reinlegen. Die echte Spur hat drei spitze Zehen. Folge ihr bis zum Ende! Dort findest du deinen Fund und den Geheimcode. Tipp ihn hier ins Schloss!';
+  'Der Tukan ist also der Dieb! Er hat deinen Fund in der Wohnung versteckt. Aber pass auf: Dort gibt es zwei Fährten, und eine davon ist falsch! Überleg genau, welche Fußspuren zum Dieb gehören, und folge ihnen bis zum Ende. Dort findest du auch den Geheimcode. Tipp ihn hier ins Schloss!';
 
 /** Einfache Formen, die sich leicht aus Papier schneiden lassen. */
 export function PaperPrint({ real, size = 90 }: { real: boolean; size?: number }) {
@@ -20,10 +26,8 @@ export function PaperPrint({ real, size = 90 }: { real: boolean; size?: number }
   );
 }
 
-/** Statt des Fundorts: Hinweis auf die echte Fährte. Das Bild gibt es erst auf Tipp. */
+/** Statt des Fundorts: Der Dieb steht fest, die passende Spur muss er selbst erkennen. */
 export function TrailReveal() {
-  const [tip, setTip] = useState(false);
-
   useEffect(() => {
     window.setTimeout(() => speak(TRAIL_TEXT), 300);
   }, []);
@@ -32,36 +36,16 @@ export function TrailReveal() {
     <div class="trail-reveal">
       <p class="eule-bubble">{TRAIL_TEXT}</p>
       <div class="trail-row">
+        <span class="trail-thief">
+          <Animal id={CULPRIT} size={120} />
+        </span>
         {canSpeak() && (
           <button
             class="round-btn"
             onClick={() => speak(TRAIL_TEXT, { interrupt: true })}
-            aria-label="Hinweis nochmal vorlesen"
+            aria-label="Nochmal vorlesen"
           >
             <IconSpeaker size={36} />
-          </button>
-        )}
-        {tip ? (
-          <>
-            <span class="trail-print is-real">
-              <PaperPrint real />
-              <b>✓</b>
-            </span>
-            <span class="trail-print is-false">
-              <PaperPrint real={false} />
-              <b>✗</b>
-            </span>
-          </>
-        ) : (
-          <button
-            class="round-btn"
-            onClick={() => {
-              sfx.tap();
-              setTip(true);
-            }}
-            aria-label="Tipp: Spuren zeigen"
-          >
-            <IconLupe size={36} />
           </button>
         )}
       </div>

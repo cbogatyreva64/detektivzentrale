@@ -107,6 +107,7 @@ export function DayView({ tag }: { tag: number }) {
             <PuzzleHost
               raetsel={day.raetsel}
               typ={day.typ}
+              thief={trail}
               stations={
                 day.stationen && !trail && !settings.stationenAus[tag]
                   ? { tag, places: settings.stationen[tag] ?? defaultStations(tag) }

@@ -6,6 +6,7 @@ import { canSpeak, speak, stopSpeaking } from '../lib/speech';
 import { Animal } from './Animals';
 import { FundIcon, IconPlay, IconSpeaker } from './Icons';
 import { PLACES, PLACE_WO } from './Places';
+import { CULPRIT } from './FalseTrail';
 import { StationHunt } from './Stations';
 import { Fussspuren } from './Tracks';
 import { Memory, Schatten, Spuren, Unterschiede, Verdaechtige, type PuzzleProps } from './Puzzles';
@@ -26,6 +27,10 @@ export const INTRO: Record<RaetselTyp, string> = {
   finale:
     'Hallo Detektiv! Heute ist dein letzter Fall. Agentin Flink, Agent Brummel und ich brauchen deine Hilfe! Löse drei Aufgaben, dann bist du ein echter Meisterdetektiv!',
 };
+
+/** Schatten-Rätsel an einem Tag mit Papier-Fußspuren: Der letzte Schatten ist der Dieb. */
+export const INTRO_DIEB =
+  'Hallo Detektiv! Hier ist Kommissarin Eule von der Tier-Agentur. Jemand hat deinen Fund gestohlen! Vier Tiere waren in der Nacht unterwegs, aber wir haben nur ihre Schatten. Finde heraus, wer es ist. Der letzte Schatten ist der Dieb. Merk ihn dir gut!';
 
 /** Am letzten Tag: drei kurze Aufgaben hintereinander. */
 const FINALE_STEPS: {
@@ -119,15 +124,19 @@ export function PuzzleHost({
   typ,
   onSolved,
   stations,
+  thief = false,
 }: {
   raetsel: RaetselTyp;
   typ: FundTyp;
   onSolved: () => void;
   /** Stationen-Jagd in der Wohnung nach dem Rätsel */
   stations?: { tag: number; places: string[] };
+  /** Papier-Fußspuren: Das Rätsel verrät am Ende den Dieb */
+  thief?: boolean;
 }) {
-  const [phase, setPhase] = useState<'intro' | 'play' | 'stations' | 'won'>('intro');
-  const [hint, setHint] = useState(INTRO[raetsel]);
+  const intro = thief && raetsel === 'schatten' ? INTRO_DIEB : INTRO[raetsel];
+  const [phase, setPhase] = useState<'intro' | 'play' | 'dieb' | 'stations' | 'won'>('intro');
+  const [hint, setHint] = useState(intro);
 
   const won = useRef(false);
   // Beim Verlassen verstummen – aber nach dem Lösen den Jubel und den Fundort noch fertig sprechen lassen
@@ -146,8 +155,8 @@ export function PuzzleHost({
   function start() {
     sfx.tap();
     setPhase('play');
-    setHint(INTRO[raetsel]);
-    speak(INTRO[raetsel], { interrupt: true });
+    setHint(intro);
+    speak(intro, { interrupt: true });
   }
 
   function puzzleDone() {
@@ -155,6 +164,12 @@ export function PuzzleHost({
       sfx.success();
       setPhase('stations');
       say('Super, Rätsel gelöst!', { important: true });
+    } else if (thief && raetsel !== 'schatten') {
+      sfx.success();
+      setPhase('dieb');
+      say('Super, Rätsel gelöst! Aber jemand hat deinen Fund gestohlen! Hier ist der Schatten vom Dieb. Wer ist es?', {
+        important: true,
+      });
     } else done();
   }
 
@@ -170,7 +185,7 @@ export function PuzzleHost({
     return (
       <div class="puzzle-host intro">
         <Animal id="eule" outfit={{ hat: true }} size={150} class="eule-big" />
-        <p class="eule-bubble big">{INTRO[raetsel]}</p>
+        <p class="eule-bubble big">{intro}</p>
         <button class="big-btn go-btn" onClick={start} aria-label="Los geht's">
           <IconPlay size={56} />
         </button>
@@ -185,6 +200,8 @@ export function PuzzleHost({
       <div class="puzzle-body">
         {(phase === 'stations' || phase === 'won') && stations ? (
           <StationHunt tag={stations.tag} places={stations.places} say={say} onDone={done} />
+        ) : thief && (raetsel === 'schatten' || phase === 'dieb' || phase === 'won') ? (
+          <Schatten key="dieb" say={say} rounds={raetsel === 'schatten' ? 4 : 1} culprit={CULPRIT} onDone={done} />
         ) : raetsel === 'finale' ? (
           <Finale3 {...p} />
         ) : (

@@ -113,7 +113,8 @@ export function DayEditor({ day }: { day: Day }) {
                     <div class="de-trail">
                       <PaperPrint real size={64} />
                       <span>
-                        <strong>Echte Spur:</strong> drei spitze Zehen. Führt zum Fund mit Code {code}.
+                        <strong>Echte Spur (Tukan, der Dieb):</strong> drei spitze Zehen. Führt zum Fund mit Code {code}
+                        .
                       </span>
                       <PaperPrint real={false} size={64} />
                       <span>
@@ -121,8 +122,8 @@ export function DayEditor({ day }: { day: Day }) {
                       </span>
                     </div>
                     <p class="p-note">
-                      Beide Spuren beginnen beim iPad. Die App verrät den Fundort nicht, sondern nur, wie die echte Spur
-                      aussieht. Die Stationen-Jagd fällt an diesem Tag weg.
+                      Beide Spuren beginnen beim iPad. Das Rätsel verrät nur, dass der Tukan der Dieb ist. Welche Spur
+                      zu ihm gehört, muss er selbst herausfinden. Die Stationen-Jagd fällt an diesem Tag weg.
                     </p>
                   </>
                 )}

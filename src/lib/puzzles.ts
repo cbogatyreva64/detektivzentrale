@@ -45,8 +45,19 @@ export function makeShadowRounds(
   rounds: number,
   choices = 3,
   rng: Rng = Math.random,
+  /** dieses Tier steckt immer im letzten Schatten (der Dieb) */
+  last?: AnimalId,
 ): ShadowRound[] {
-  const targets = pick(pool, rounds, rng);
+  const targets = last
+    ? [
+        ...pick(
+          pool.filter((a) => a !== last),
+          rounds - 1,
+          rng,
+        ),
+        last,
+      ]
+    : pick(pool, rounds, rng);
   return targets.map((target) => {
     const others = pick(
       pool.filter((a) => a !== target),

@@ -54,8 +54,8 @@ function Dots({ n, at }: { n: number; at: number }) {
 
 /* ================= Schatten ================= */
 
-export function Schatten({ onDone, say, rounds = 4 }: PuzzleProps) {
-  const [list] = useState(() => makeShadowRounds(ANIMAL_IDS, rounds, 4));
+export function Schatten({ onDone, say, rounds = 4, culprit }: PuzzleProps & { culprit?: AnimalId }) {
+  const [list] = useState(() => makeShadowRounds(ANIMAL_IDS, rounds, 4, Math.random, culprit));
   const [i, setI] = useState(0);
   const [reveal, setReveal] = useState(false);
   const [wrong, setWrong] = useWrong();
@@ -75,7 +75,12 @@ export function Schatten({ onDone, say, rounds = 4 }: PuzzleProps) {
       setReveal(false);
       if (i + 1 < list.length) {
         setI(i + 1);
-        say('Und wer versteckt sich hier?', { important: true });
+        say(
+          culprit && i + 2 === list.length
+            ? 'Und jetzt der letzte Schatten: Das ist der Dieb! Wer ist es?'
+            : 'Und wer versteckt sich hier?',
+          { important: true },
+        );
       } else onDone();
     }, 1700);
   }
