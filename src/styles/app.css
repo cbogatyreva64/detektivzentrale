@@ -2452,3 +2452,46 @@ html:has(.kid) body {
     width: min(300px, 46vh);
   }
 }
+
+/* ============ Papier-Fußspuren mit falscher Fährte ============ */
+.paper-print {
+  fill: #3b2414;
+}
+.trail-reveal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: 460px;
+}
+.trail-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.trail-print {
+  position: relative;
+  padding: 8px;
+  border-radius: 18px;
+  background: #fff8ec;
+  border: 5px solid #2fa84f;
+}
+.trail-print.is-false {
+  border-color: #e23a3a;
+}
+.trail-print b {
+  position: absolute;
+  right: 6px;
+  top: 0;
+  font-size: 30px;
+  color: #2fa84f;
+}
+.trail-print.is-false b {
+  color: #e23a3a;
+}
+.de-trail {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 8px 14px;
+}

@@ -41,6 +41,8 @@ export interface Settings {
   stationen: Record<number, string[]>;
   /** Tage, an denen die Stationen-Jagd abgeschaltet ist */
   stationenAus: Record<number, boolean>;
+  /** Tage mit Papier-Fußspuren und falscher Fährte (statt Stationen und Fundort-Anzeige) */
+  faehrte: Record<number, boolean>;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -52,6 +54,7 @@ export const DEFAULT_SETTINGS: Settings = {
   fundorte: {},
   stationen: {},
   stationenAus: {},
+  faehrte: {},
 };
 
 interface Schema extends DBSchema {

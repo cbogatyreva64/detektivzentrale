@@ -210,6 +210,7 @@ export function FundReveal({
   fund,
   announce,
   withCode = false,
+  found = false,
   onReplay,
 }: {
   placeId: string | undefined;
@@ -218,10 +219,14 @@ export function FundReveal({
   announce: boolean;
   /** Code liegt beim Fund und muss danach noch eingetippt werden */
   withCode?: boolean;
+  /** Fund wurde schon über die Fährte gefunden – nicht mehr hinschicken */
+  found?: boolean;
   onReplay?: () => void;
 }) {
   const place = PLACES.find((pl) => pl.id === placeId);
-  const text = fundText(place ? (PLACE_WO[place.id] ?? `beim ${place.name}`) : null, withCode);
+  const text = found
+    ? 'Du bist der echten Spur gefolgt und hast deinen Fund gefunden. Super gemacht, Detektiv!'
+    : fundText(place ? (PLACE_WO[place.id] ?? `beim ${place.name}`) : null, withCode);
 
   useEffect(() => {
     if (announce) window.setTimeout(() => speak(text), 300);

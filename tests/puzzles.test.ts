@@ -197,3 +197,13 @@ describe('Fußspuren', () => {
     expect(DAYS.find((d) => d.tag === 21)?.raetsel).toBe('fussspuren');
   });
 });
+
+import { TRAIL_TEXT } from '../src/components/FalseTrail';
+
+describe('Falsche Fährte', () => {
+  it('warnt, beschreibt die echte Spur und schickt zum Geheimcode', () => {
+    expect(TRAIL_TEXT).toMatch(/eine davon ist falsch/);
+    expect(TRAIL_TEXT).toMatch(/drei spitze Zehen/);
+    expect(TRAIL_TEXT).toMatch(/Geheimcode/);
+  });
+});

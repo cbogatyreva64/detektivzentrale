@@ -11,6 +11,7 @@ import { CodeLock } from '../components/CodeLock';
 import { FundIcon, IconFolder, IconHome } from '../components/Icons';
 import { MessagePlayer } from '../components/MessagePlayer';
 import { FundReveal, PuzzleHost } from '../components/PuzzleHost';
+import { TrailReveal } from '../components/FalseTrail';
 import { defaultStations } from '../components/Stations';
 import { Stamp } from '../components/Stamp';
 import { Calendar } from './Calendar';
@@ -42,6 +43,7 @@ export function DayView({ tag }: { tag: number }) {
   if (!isUnlocked(day, today) && !progress[tag]) return <Calendar nudge={tag} />;
 
   const solved = !!progress[tag];
+  const trail = !!settings.faehrte[tag];
   const hasMessage = !!recordings[tag]?.includes('de');
 
   async function onSolved() {
@@ -106,7 +108,7 @@ export function DayView({ tag }: { tag: number }) {
               raetsel={day.raetsel}
               typ={day.typ}
               stations={
-                day.stationen && !settings.stationenAus[tag]
+                day.stationen && !trail && !settings.stationenAus[tag]
                   ? { tag, places: settings.stationen[tag] ?? defaultStations(tag) }
                   : undefined
               }
@@ -118,7 +120,11 @@ export function DayView({ tag }: { tag: number }) {
           )}
           {day.raetsel && !solved && !flying && codeTime && (
             <div class="code-after">
-              <FundReveal placeId={settings.fundorte[tag]} typ={day.typ} fund={day.fund} announce withCode />
+              {trail ? (
+                <TrailReveal />
+              ) : (
+                <FundReveal placeId={settings.fundorte[tag]} typ={day.typ} fund={day.fund} announce withCode />
+              )}
               <CodeLock
                 code={effectiveCode(day, overrides)}
                 solved={false}
@@ -153,6 +159,7 @@ export function DayView({ tag }: { tag: number }) {
               typ={day.typ}
               fund={day.fund}
               announce={justSolved}
+              found={trail}
               onReplay={() => {
                 sfx.tap();
                 setReplay(true);

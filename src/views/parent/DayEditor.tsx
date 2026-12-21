@@ -4,6 +4,7 @@ import { effectiveCode, isValidCode } from '../../lib/codeCheck';
 import type { Day } from '../../lib/days';
 import { changeCode, markDaySolved, unsolveDay, updateSetting, useAppState } from '../../store';
 import { PLACES } from '../../components/Places';
+import { PaperPrint } from '../../components/FalseTrail';
 import { defaultStations } from '../../components/Stations';
 import { stationDigits } from '../../lib/puzzles';
 import { RecorderCell } from './RecorderCell';
@@ -30,6 +31,7 @@ export function DayEditor({ day }: { day: Day }) {
   const { overrides, recordings, progress, settings } = useAppState();
   const fundort = settings.fundorte[day.tag] ?? '';
   const stations = settings.stationen[day.tag] ?? defaultStations(day.tag);
+  const trail = !!settings.faehrte[day.tag];
   const [open, setOpen] = useState(false);
   const code = effectiveCode(day, overrides);
   const custom = overrides[day.tag] !== undefined;
@@ -95,7 +97,37 @@ export function DayEditor({ day }: { day: Day }) {
                   </select>
                 </label>
               </div>
-              {day.stationen && (
+              <div class="de-stations">
+                <label class="p-check">
+                  <input
+                    type="checkbox"
+                    checked={trail}
+                    onChange={(e) =>
+                      void updateSetting('faehrte', { ...settings.faehrte, [day.tag]: e.currentTarget.checked })
+                    }
+                  />
+                  <strong>Papier-Fußspuren mit falscher Fährte</strong>
+                </label>
+                {trail && (
+                  <>
+                    <div class="de-trail">
+                      <PaperPrint real size={64} />
+                      <span>
+                        <strong>Echte Spur:</strong> drei spitze Zehen. Führt zum Fund mit Code {code}.
+                      </span>
+                      <PaperPrint real={false} size={64} />
+                      <span>
+                        <strong>Falsche Fährte:</strong> runde Spuren. Führt zu einem Zettel „Reingelegt!“.
+                      </span>
+                    </div>
+                    <p class="p-note">
+                      Beide Spuren beginnen beim iPad. Die App verrät den Fundort nicht, sondern nur, wie die echte Spur
+                      aussieht. Die Stationen-Jagd fällt an diesem Tag weg.
+                    </p>
+                  </>
+                )}
+              </div>
+              {day.stationen && !trail && (
                 <div class="de-stations">
                   <label class="p-check">
                     <input
@@ -141,10 +173,12 @@ export function DayEditor({ day }: { day: Day }) {
                   )}
                 </div>
               )}
-              <p class="p-note">
-                Rätsel in der App ({RAETSEL_LABEL[day.raetsel]}). Danach zeigt und sagt die App den Fundort. Dort legst
-                du den Fund und den Code-Sticker hin; mit dem Code schließt er den Tag ab.
-              </p>
+              {!trail && (
+                <p class="p-note">
+                  Rätsel in der App ({RAETSEL_LABEL[day.raetsel]}). Danach zeigt und sagt die App den Fundort. Dort
+                  legst du den Fund und den Code-Sticker hin; mit dem Code schließt er den Tag ab.
+                </p>
+              )}
             </>
           )}
           {
