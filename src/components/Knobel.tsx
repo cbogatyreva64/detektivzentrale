@@ -98,7 +98,7 @@ export function MerkFolge({ onDone, say, laengen = [3, 4, 5] }: PuzzleProps & { 
   const alive = useRef(true);
   useEffect(() => {
     say(
-      'Das Alarm-Schloss! Drück auf Start. Die Tiere leuchten nacheinander auf. Merk dir die Reihenfolge und tippe sie genauso nach!',
+      'Das Alarm-Schloss! Drück auf den blauen Knopf. Die Tiere leuchten nacheinander auf. Merk dir die Reihenfolge und tippe sie genauso nach!',
       { important: true },
     );
     return () => void (alive.current = false);
@@ -121,6 +121,8 @@ export function MerkFolge({ onDone, say, laengen = [3, 4, 5] }: PuzzleProps & { 
   }
 
   async function tapAnimal(v: number) {
+    // Tier angetippt, bevor es losging: einfach starten, statt nichts zu tun
+    if (phase === 'bereit') return void show();
     if (phase !== 'tippen') return;
     if (v !== list[i][at]) {
       sfx.wrong();
@@ -157,26 +159,35 @@ export function MerkFolge({ onDone, say, laengen = [3, 4, 5] }: PuzzleProps & { 
           <span key={k} class={k < i ? 'done' : k === i ? 'now' : ''} />
         ))}
       </div>
-      <div class={`folge-grid ${phase === 'tippen' ? '' : 'wartet'}`}>
-        {FOLGE_TIERE.map((a, v) => (
+      <div class="folge-buehne">
+        <div class="folge-steuer">
           <button
-            key={a}
-            class={`pz-choice ${lit === v ? 'lit' : ''}`}
-            onClick={() => void tapAnimal(v)}
-            aria-label={a}
+            class={`big-btn folge-start ${phase === 'bereit' ? 'puls' : ''}`}
+            disabled={phase !== 'bereit'}
+            onClick={() => void show()}
+            aria-label="Start"
           >
-            <Animal id={a} size="100%" />
+            {phase === 'bereit' ? <IconPlay size={48} /> : <span>{phase === 'tippen' ? '👆' : '👀'}</span>}
           </button>
-        ))}
+          <div class="folge-punkte">
+            {list[i].map((_, n) => (
+              <span key={n} class={phase === 'tippen' && n < at ? 'an' : ''} />
+            ))}
+          </div>
+        </div>
+        <div class={`folge-grid ${phase === 'zeigen' ? 'wartet' : ''}`}>
+          {FOLGE_TIERE.map((a, v) => (
+            <button
+              key={a}
+              class={`pz-choice ${lit === v ? 'lit' : ''}`}
+              onClick={() => void tapAnimal(v)}
+              aria-label={a}
+            >
+              <Animal id={a} size="100%" />
+            </button>
+          ))}
+        </div>
       </div>
-      <button
-        class="big-btn folge-start"
-        style={{ visibility: phase === 'bereit' ? 'visible' : 'hidden' }}
-        onClick={() => void show()}
-        aria-label="Start"
-      >
-        <IconPlay size={40} />
-      </button>
     </div>
   );
 }

@@ -1,8 +1,8 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { FundTyp } from '../lib/days';
-import { ANLAUT, LETTERS, VERSTECKE, ZETTEL, auswahl, tastatur, teile, zettel } from '../lib/geheim';
-import { cropBox, pick, shuffle } from '../lib/puzzles';
+import { VERSTECKE, ZETTEL, schluessel, tastatur, teile, zettel } from '../lib/geheim';
+import { cropBox } from '../lib/puzzles';
 import { sfx } from '../lib/sounds';
 import { speak, stopSpeaking } from '../lib/speech';
 import { updateSetting, useAppState } from '../store';
@@ -138,7 +138,7 @@ function ZettelSuche({
               }}
               aria-label={`Zeichen ${l}`}
             >
-              <Zeichen id={l} size="100%" />
+              <Zeichen id={l} size={48} />
             </button>
           ))}
         </div>
@@ -155,14 +155,9 @@ function ZettelSuche({
   );
 }
 
-/** Schlüssel: Zeichen = Bild. Der erste Laut vom Bild ist der Buchstabe. */
+/** Schlüssel: Zeichen = Buchstabe. Die Schlüssel-Karten sind zugleich die Tasten. */
 function Entziffern({ k, soll, say, onDone }: { k: number; soll: string; say: Say; onDone: () => void }) {
-  const [key] = useState(() => {
-    const need = [...new Set(soll)];
-    const rest = LETTERS.filter((l) => !need.includes(l));
-    return shuffle([...need, ...pick(rest, Math.max(2, 7 - need.length))]);
-  });
-  const [tasten] = useState(() => auswahl(soll, 10));
+  const [key] = useState(() => schluessel(soll, 10));
   const [ist, setIst] = useState<(string | null)[]>(() => [...soll].map(() => null));
   const [sel, setSel] = useState(0);
   const [pause, setPause] = useState(false);
@@ -171,8 +166,8 @@ function Entziffern({ k, soll, say, onDone }: { k: number; soll: string; say: Sa
   useEffect(() => {
     say(
       k === 0
-        ? 'Jetzt knacken wir die Geheimschrift! Unten ist der Schlüssel: Zu jedem Zeichen gehört ein Bild. Der erste Buchstabe vom Bild ist der gesuchte Buchstabe. Tippe auf ein Bild, dann sage ich dir das Wort.'
-        : 'Und wieder die Geheimschrift! Such das Zeichen im Schlüssel. Mit welchem Buchstaben fängt das Bild an?',
+        ? 'Jetzt knacken wir die Geheimschrift! Unten ist der Schlüssel: Unter jedem Zeichen steht sein Buchstabe. Such das leuchtende Zeichen im Schlüssel und tippe es an.'
+        : 'Und wieder die Geheimschrift! Such das leuchtende Zeichen im Schlüssel und tippe es an.',
       { important: true },
     );
   }, []);
@@ -202,7 +197,7 @@ function Entziffern({ k, soll, say, onDone }: { k: number; soll: string; say: Sa
     say(
       hilfe
         ? 'Da stimmt noch etwas nicht. Die richtigen Buchstaben lasse ich dir stehen.'
-        : 'Da stimmt noch etwas nicht. Hör dir die Bilder nochmal genau an!',
+        : 'Da stimmt noch etwas nicht. Vergleiche die Zeichen nochmal ganz genau!',
       { important: true },
     );
     window.setTimeout(() => {
@@ -223,23 +218,11 @@ function Entziffern({ k, soll, say, onDone }: { k: number; soll: string; say: Sa
           </button>
         ))}
       </div>
-      <div class="gh-schluessel">
+      <div class={`gh-schluessel ${pause ? 'is-paused' : ''}`}>
         {key.map((l) => (
-          <button
-            key={l}
-            class="gh-key"
-            onClick={() => speak(ANLAUT[l].wort, { interrupt: true })}
-            aria-label={ANLAUT[l].wort}
-          >
-            <Zeichen id={l} size={38} />
-            <span>{ANLAUT[l].bild}</span>
-          </button>
-        ))}
-      </div>
-      <div class={`gh-abc ${pause ? 'is-paused' : ''}`}>
-        {tasten.map((l) => (
-          <button key={l} class="gh-taste" onClick={() => put(l)}>
-            {l}
+          <button key={l} class="gh-key" onClick={() => put(l)} aria-label={`Buchstabe ${l}`}>
+            <Zeichen id={l} size={46} />
+            <b>{l}</b>
           </button>
         ))}
       </div>

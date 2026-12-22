@@ -221,13 +221,12 @@ describe('Falsche Fährte', () => {
 });
 
 import {
-  ANLAUT,
   LETTERS,
   VERSTECKE,
-  auswahl,
   konflikte,
   loesungen,
   makeSudoku,
+  schluessel,
   tastatur,
   teile,
   zettel,
@@ -236,8 +235,7 @@ import {
 describe('Geheimschrift-Fall', () => {
   const alle = [23, 24].flatMap((tag) => VERSTECKE[tag].map((text) => [tag, text] as const));
 
-  it('jeder Buchstabe hat ein Bild mit passendem Anlaut', () => {
-    for (const l of LETTERS) expect(ANLAUT[l].wort[0]).toBe(l);
+  it('für jeden Buchstaben der Verstecke gibt es ein Zeichen', () => {
     for (const [, text] of alle) for (const l of text.replace(/ /g, '')) expect(LETTERS).toContain(l);
   });
 
@@ -250,7 +248,7 @@ describe('Geheimschrift-Fall', () => {
     }
   });
 
-  it('Tastaturen enthalten alles Nötige; gleich klingende Buchstaben nie zusammen', () => {
+  it('Tastatur und Schlüssel enthalten alles Nötige', () => {
     for (const [tag, text] of alle) {
       const k = tastatur(tag, text);
       expect(k).toHaveLength(new Set(k).size);
@@ -258,11 +256,10 @@ describe('Geheimschrift-Fall', () => {
       for (const z of zettel(tag, text)) {
         for (const l of z) expect(k).toContain(l);
         for (let s = 1; s < 20; s++) {
-          const a = auswahl(z, 10, seeded(s));
+          const a = schluessel(z, 10, seeded(s));
+          expect(new Set(a).size).toBe(10);
           expect(a).toHaveLength(10);
           for (const l of z) expect(a).toContain(l);
-          if (!z.includes('C') || !z.includes('K')) expect(a.includes('C') && a.includes('K')).toBe(false);
-          expect(a.includes('F') && a.includes('V')).toBe(false);
         }
       }
     }

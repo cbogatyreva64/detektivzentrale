@@ -2488,14 +2488,23 @@ html:has(.kid) body {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   grid-template-rows: repeat(4, minmax(0, 1fr));
-  aspect-ratio: 1;
-  width: min(100%, 440px, 52vh);
+  width: min(84vw, 440px, 52vh);
+  height: min(84vw, 440px, 52vh);
   border: 5px solid #ffd23f;
   border-radius: 14px;
   overflow: hidden;
   background: #1b1b1b;
 }
+
+.sud-cell svg {
+  position: absolute;
+  top: 8%;
+  left: 8%;
+  width: 84%;
+  height: 84%;
+}
 .sud-cell {
+  position: relative;
   min-width: 0;
   min-height: 0;
   overflow: hidden;
@@ -2579,7 +2588,7 @@ html:has(.kid) body {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 8px;
-  width: min(100%, 38vh);
+  width: min(100%, 380px);
 }
 .gh-taste {
   display: grid;
@@ -2595,9 +2604,9 @@ html:has(.kid) body {
   font-weight: 900;
 }
 .gh-tasten .gh-taste {
-  aspect-ratio: 1;
   min-width: 0;
-  min-height: 0;
+  width: 100%;
+  height: 76px;
 }
 .gh-taste:active {
   transform: scale(0.94);
@@ -2646,23 +2655,34 @@ html:has(.kid) body {
   border-color: #2ee6d6;
 }
 .gh-schluessel {
-  padding: 10px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  padding: 14px;
   border-radius: 18px;
   background: rgba(255, 255, 255, 0.14);
 }
 .gh-key {
-  display: grid;
-  justify-items: center;
-  gap: 2px;
-  width: 78px;
-  padding: 8px 4px;
-  border: 0;
-  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 104px;
+  height: 118px;
+  padding: 6px;
+  border: 3px solid #1b1b1b;
+  border-radius: 16px;
   background: #ffe9a8;
-  font-size: 38px;
+  color: #1b1b1b;
 }
-.gh-abc {
-  max-width: 420px;
+.gh-key b {
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 1;
+}
+.gh-key:active {
+  transform: scale(0.94);
 }
 .gh-loesung {
   gap: 2px;
@@ -2737,4 +2757,53 @@ html:has(.kid) body {
     grid-template-columns: repeat(8, 1fr);
     max-width: 100%;
   }
+}
+.folge-buehne {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+}
+.folge-steuer {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.folge-start {
+  font-size: 48px;
+}
+.folge-start.puls {
+  animation: folge-puls 1.2s ease-in-out infinite;
+}
+@keyframes folge-puls {
+  50% { transform: scale(1.12); }
+}
+.folge-punkte {
+  display: flex;
+  gap: 8px;
+}
+.folge-punkte span {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+}
+.folge-punkte span.an {
+  background: #7cff6b;
+}
+@media (orientation: landscape) {
+  .folge-buehne {
+    flex-direction: row;
+    justify-content: center;
+    gap: 50px;
+  }
+  .folge-steuer {
+    flex-direction: column;
+    width: 160px;
+  }
+}
+/* Platz fürs Testmodus-Band, damit unten nichts verdeckt wird */
+.puzzle-host {
+  padding-bottom: 70px;
 }

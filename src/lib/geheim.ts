@@ -1,32 +1,9 @@
 import { pick, seeded, shuffle, type Rng } from './puzzles';
 
-/* Geheimschrift-Fall (Tage 23 und 24): Zettel in der Wohnung, Anlaut-Schlüssel in der App. */
+/* Geheimschrift-Fall (Tage 23 und 24): Zettel in der Wohnung, Schlüssel (Zeichen = Buchstabe) in der App. */
 
-/** Buchstabe → Bild, dessen Wort mit diesem Buchstaben anfängt */
-export const ANLAUT: Record<string, { bild: string; wort: string }> = {
-  A: { bild: '🍎', wort: 'Apfel' },
-  B: { bild: '🍌', wort: 'Banane' },
-  C: { bild: '🤡', wort: 'Clown' },
-  D: { bild: '🐬', wort: 'Delfin' },
-  E: { bild: '🐘', wort: 'Elefant' },
-  F: { bild: '🐸', wort: 'Frosch' },
-  H: { bild: '🐹', wort: 'Hamster' },
-  I: { bild: '🦔', wort: 'Igel' },
-  K: { bild: '🐊', wort: 'Krokodil' },
-  L: { bild: '🦁', wort: 'Löwe' },
-  M: { bild: '🐭', wort: 'Maus' },
-  N: { bild: '👃', wort: 'Nase' },
-  O: { bild: '👂', wort: 'Ohr' },
-  R: { bild: '🤖', wort: 'Roboter' },
-  S: { bild: '☀️', wort: 'Sonne' },
-  T: { bild: '🍅', wort: 'Tomate' },
-  U: { bild: '⏰', wort: 'Uhr' },
-  V: { bild: '🐦', wort: 'Vogel' },
-};
-export const LETTERS = Object.keys(ANLAUT);
-
-/** Klingen am Wortanfang gleich – nie zusammen zur Auswahl anbieten */
-const KLINGT_WIE: Record<string, string> = { C: 'K', K: 'C', V: 'F', F: 'V' };
+/** Buchstaben, für die es ein Geheimzeichen gibt */
+export const LETTERS = [...'ABCDEFHIKLMNORSTUV'];
 
 /** Mögliche Verstecke. Tag 23: ein Wort, Tag 24: ein ganzer Satz. */
 export const VERSTECKE: Record<number, string[]> = {
@@ -59,17 +36,11 @@ export function tastatur(tag: number, text: string, n = 12): string[] {
   return shuffle([...need, ...pick(rest, Math.max(0, n - need.length), rng)], rng);
 }
 
-/** Buchstaben zur Auswahl beim Entziffern: die richtigen plus Ablenker, ohne gleich klingende. */
-export function auswahl(teil: string, n: number, rng: Rng = Math.random): string[] {
+/** Schlüssel beim Entziffern: die gesuchten Buchstaben plus Ablenker, gemischt. */
+export function schluessel(teil: string, n: number, rng: Rng = Math.random): string[] {
   const need = [...new Set(teil)];
-  const tabu = need.map((l) => KLINGT_WIE[l]);
-  const out = [...need];
-  for (const l of shuffle(LETTERS, rng)) {
-    if (out.length >= n) break;
-    if (out.includes(l) || tabu.includes(l) || out.includes(KLINGT_WIE[l])) continue;
-    out.push(l);
-  }
-  return shuffle(out, rng);
+  const rest = LETTERS.filter((l) => !need.includes(l));
+  return shuffle([...need, ...pick(rest, Math.max(0, n - need.length), rng)], rng);
 }
 
 /* ---------- Tier-Sudoku 4×4 ---------- */
