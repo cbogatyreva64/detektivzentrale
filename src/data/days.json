@@ -212,7 +212,8 @@
     "code": 9,
     "tagebuch": false,
     "raetsel": "memory",
-    "stationen": true
+    "stationen": true,
+    "geheim": true
   },
   {
     "tag": 24,
@@ -223,6 +224,7 @@
     "code": 12,
     "tagebuch": false,
     "raetsel": "finale",
-    "stationen": true
+    "stationen": true,
+    "geheim": true
   }
 ]

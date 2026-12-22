@@ -2482,3 +2482,259 @@ html:has(.kid) body {
   align-items: center;
   gap: 8px 14px;
 }
+
+/* ============ Geheimschrift-Fall ============ */
+.sudoku {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  aspect-ratio: 1;
+  width: min(100%, 440px, 52vh);
+  border: 5px solid #ffd23f;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #1b1b1b;
+}
+.sud-cell {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  padding: 6px;
+  border: 1px solid #1b1b1b;
+  border-radius: 0;
+  background: #fff8ec;
+}
+.sud-cell:nth-child(4n + 2) {
+  border-right: 5px solid #ffb300;
+}
+.sud-cell:nth-child(n + 5):nth-child(-n + 8) {
+  border-bottom: 5px solid #ffb300;
+}
+.sud-cell.fix {
+  background: #e4d6bb;
+}
+.sud-cell.sel {
+  background: #bff3ec;
+  box-shadow: inset 0 0 0 5px #12b5a6;
+}
+.sud-cell.bad {
+  background: #ff9c9c;
+}
+.sud-pick {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  width: min(100%, 440px);
+}
+.sud-pick .pz-choice,
+.folge-grid .pz-choice {
+  width: 100%;
+}
+.folge-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  width: min(100%, 460px, 52vh);
+}
+.folge-grid.wartet .pz-choice:not(.lit) {
+  opacity: 0.55;
+}
+.folge-grid .pz-choice.lit {
+  opacity: 1;
+  background: #ffd23f;
+  box-shadow: 0 0 0 7px #ffd23f, 0 0 34px #ffd23f;
+}
+.is-paused {
+  opacity: 0.45;
+}
+.zeichen {
+  display: block;
+  color: #1b1b1b;
+}
+.gh-steps {
+  margin-bottom: 12px;
+}
+.gh-rechts {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 400px);
+}
+.gh-streifen {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  width: 100%;
+  min-height: 60px;
+  padding: 6px 10px;
+  box-sizing: border-box;
+  border-radius: 12px;
+  background: #fff8ec;
+}
+.gh-streifen .zeichen {
+  min-width: 0;
+}
+.gh-tasten {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  width: min(100%, 38vh);
+}
+.gh-taste {
+  display: grid;
+  place-items: center;
+  min-width: 60px;
+  min-height: 56px;
+  padding: 8px;
+  border: 3px solid #1b1b1b;
+  border-radius: 14px;
+  background: #fff8ec;
+  color: #1b1b1b;
+  font-size: 32px;
+  font-weight: 900;
+}
+.gh-tasten .gh-taste {
+  aspect-ratio: 1;
+  min-width: 0;
+  min-height: 0;
+}
+.gh-taste:active {
+  transform: scale(0.94);
+}
+.gh-taste.ok {
+  background: #3fbf6f;
+  color: #fff;
+}
+.gh-knoepfe {
+  display: flex;
+  gap: 12px;
+}
+.gh-knoepfe .gh-taste {
+  width: 110px;
+}
+.gh-felder,
+.gh-schluessel,
+.gh-abc,
+.gh-teile,
+.gh-loesung {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.gh-feld {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: 74px;
+  padding: 8px 4px;
+  border: 4px solid transparent;
+  border-radius: 14px;
+  background: #fff8ec;
+  color: #1b1b1b;
+}
+.gh-feld b {
+  width: 46px;
+  min-height: 46px;
+  border-radius: 8px;
+  background: #e4d6bb;
+  font-size: 34px;
+  line-height: 46px;
+}
+.gh-feld.sel {
+  border-color: #2ee6d6;
+}
+.gh-schluessel {
+  padding: 10px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.14);
+}
+.gh-key {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  width: 78px;
+  padding: 8px 4px;
+  border: 0;
+  border-radius: 14px;
+  background: #ffe9a8;
+  font-size: 38px;
+}
+.gh-abc {
+  max-width: 420px;
+}
+.gh-loesung {
+  gap: 2px;
+  padding: 14px 26px;
+  border-radius: 18px;
+  background: #fff8ec;
+  color: #1b1b1b;
+  font-size: 40px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+}
+.gh-loesung .luecke + .luecke {
+  margin-left: 18px;
+}
+.gh-teile {
+  gap: 18px;
+}
+.gh-teil {
+  padding: 16px 26px;
+  border: 4px solid #1b1b1b;
+  border-radius: 18px;
+  background: #ffd23f;
+  color: #1b1b1b;
+  font-size: 38px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+}
+.gh-teil.weg {
+  opacity: 0.25;
+}
+.gh-botschaft {
+  margin: 14px 0;
+  padding: 12px 28px;
+  max-width: 420px;
+  border-radius: 18px;
+  background: #ffd23f;
+  color: #1b1b1b;
+  font-size: 38px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+@media (orientation: landscape) {
+  .pz.gh-zwei,
+  .pz.pz-sudoku {
+    flex-direction: row;
+    justify-content: center;
+    gap: 60px;
+  }
+  .pz-sudoku .sud-pick {
+    grid-template-columns: repeat(2, 1fr);
+    width: 230px;
+  }
+}
+.de-zettel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  font-weight: 700;
+}
+.de-zeichen {
+  display: flex;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 2px dashed #b9a98a;
+  border-radius: 8px;
+  background: #fff;
+}
+@media (orientation: landscape) {
+  .mem-grid {
+    grid-template-columns: repeat(8, 1fr);
+    max-width: 100%;
+  }
+}

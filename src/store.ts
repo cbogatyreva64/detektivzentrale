@@ -193,6 +193,7 @@ export async function removeTestData() {
 
 export async function unsolveDay(tag: number) {
   await unsolve(db(), tag);
+  await setSetting(db(), 'geheimStand', { ...state.settings.geheimStand, [tag]: 0 });
   await reload();
 }
 

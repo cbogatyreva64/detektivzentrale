@@ -16,6 +16,8 @@ export interface Day {
   raetsel?: RaetselTyp;
   /** nach dem Rätsel: Stationen-Jagd mit ausgedruckten Agenten-Karten */
   stationen?: boolean;
+  /** großer Geheimschrift-Fall statt Rätsel + Stationen (im Elternbereich abschaltbar) */
+  geheim?: boolean;
 }
 
 export const DAYS: readonly Day[] = raw as Day[];

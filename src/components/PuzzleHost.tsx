@@ -104,7 +104,7 @@ function Finale3({ say, onDone, typ }: PuzzleProps) {
 }
 
 /** Eule mit Sprechblase und Wiederholen-Knopf. */
-function Eule({ text, onRepeat }: { text: string; onRepeat: () => void }) {
+export function Eule({ text, onRepeat }: { text: string; onRepeat: () => void }) {
   return (
     <div class="eule-bar">
       <Animal id="eule" outfit={{ hat: true }} size={84} class="eule-pic" />
@@ -242,7 +242,7 @@ export function FundReveal({
 }) {
   const place = PLACES.find((pl) => pl.id === placeId);
   const text = found
-    ? 'Du bist der echten Spur gefolgt und hast deinen Fund gefunden. Super gemacht, Detektiv!'
+    ? 'Du hast den Fall gelöst und deinen Fund gefunden. Super gemacht, Detektiv!'
     : fundText(place ? (PLACE_WO[place.id] ?? `beim ${place.name}`) : null, withCode);
 
   useEffect(() => {

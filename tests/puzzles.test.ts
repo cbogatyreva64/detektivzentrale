@@ -219,3 +219,62 @@ describe('Falsche Fährte', () => {
     }
   });
 });
+
+import {
+  ANLAUT,
+  LETTERS,
+  VERSTECKE,
+  auswahl,
+  konflikte,
+  loesungen,
+  makeSudoku,
+  tastatur,
+  teile,
+  zettel,
+} from '../src/lib/geheim';
+
+describe('Geheimschrift-Fall', () => {
+  const alle = [23, 24].flatMap((tag) => VERSTECKE[tag].map((text) => [tag, text] as const));
+
+  it('jeder Buchstabe hat ein Bild mit passendem Anlaut', () => {
+    for (const l of LETTERS) expect(ANLAUT[l].wort[0]).toBe(l);
+    for (const [, text] of alle) for (const l of text.replace(/ /g, '')) expect(LETTERS).toContain(l);
+  });
+
+  it('Zettel ergeben zusammen die Lösung, liegen aber nie schon richtig', () => {
+    for (const [tag, text] of alle) {
+      const z = zettel(tag, text);
+      expect([...z].sort()).toEqual([...teile(text)].sort());
+      expect(z.join('')).not.toBe(teile(text).join(''));
+      expect(z.every((x) => x.length > 0 && x.length <= 8)).toBe(true);
+    }
+  });
+
+  it('Tastaturen enthalten alles Nötige; gleich klingende Buchstaben nie zusammen', () => {
+    for (const [tag, text] of alle) {
+      const k = tastatur(tag, text);
+      expect(k).toHaveLength(new Set(k).size);
+      expect(k).not.toContain('?');
+      for (const z of zettel(tag, text)) {
+        for (const l of z) expect(k).toContain(l);
+        for (let s = 1; s < 20; s++) {
+          const a = auswahl(z, 10, seeded(s));
+          expect(a).toHaveLength(10);
+          for (const l of z) expect(a).toContain(l);
+          if (!z.includes('C') || !z.includes('K')) expect(a.includes('C') && a.includes('K')).toBe(false);
+          expect(a.includes('F') && a.includes('V')).toBe(false);
+        }
+      }
+    }
+  });
+
+  it('Sudoku hat genau eine Lösung', () => {
+    for (const blanks of [7, 9])
+      for (let s = 1; s < 25; s++) {
+        const g = makeSudoku(blanks, seeded(s));
+        expect(g.filter((x) => x === null)).toHaveLength(blanks);
+        expect(konflikte(g).size).toBe(0);
+        expect(loesungen([...g])).toBe(1);
+      }
+  });
+});

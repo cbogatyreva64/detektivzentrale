@@ -43,6 +43,11 @@ export interface Settings {
   stationenAus: Record<number, boolean>;
   /** Tage mit Papier-Fußspuren und falscher Fährte (statt Stationen und Fundort-Anzeige) */
   faehrte: Record<number, boolean>;
+  /** Geheimschrift-Fall: Versteck, das entziffert wird */
+  geheimwort: Record<number, string>;
+  geheimAus: Record<number, boolean>;
+  /** Geheimschrift-Fall: erreichter Schritt */
+  geheimStand: Record<number, number>;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -55,6 +60,9 @@ export const DEFAULT_SETTINGS: Settings = {
   stationen: {},
   stationenAus: {},
   faehrte: {},
+  geheimwort: {},
+  geheimAus: {},
+  geheimStand: {},
 };
 
 interface Schema extends DBSchema {
@@ -127,6 +135,7 @@ export async function deleteAllPhotos(db: DB): Promise<void> {
 export async function resetProgress(db: DB): Promise<void> {
   await db.clear('progress');
   await setSetting(db, 'finaleSeen', false);
+  await setSetting(db, 'geheimStand', {});
 }
 
 /* ---------- Code-Overrides ---------- */

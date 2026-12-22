@@ -11,6 +11,7 @@ import { CodeLock } from '../components/CodeLock';
 import { FundIcon, IconFolder, IconHome } from '../components/Icons';
 import { MessagePlayer } from '../components/MessagePlayer';
 import { FundReveal, PuzzleHost } from '../components/PuzzleHost';
+import { GeheimHost } from '../components/Geheim';
 import { TrailReveal } from '../components/FalseTrail';
 import { defaultStations } from '../components/Stations';
 import { Stamp } from '../components/Stamp';
@@ -43,7 +44,8 @@ export function DayView({ tag }: { tag: number }) {
   if (!isUnlocked(day, today) && !progress[tag]) return <Calendar nudge={tag} />;
 
   const solved = !!progress[tag];
-  const trail = !!settings.faehrte[tag];
+  const geheim = !!day.geheim && !settings.geheimAus[tag];
+  const trail = !geheim && !!settings.faehrte[tag];
   const hasMessage = !!recordings[tag]?.includes('de');
 
   async function onSolved() {
@@ -103,7 +105,12 @@ export function DayView({ tag }: { tag: number }) {
 
         <section class="lock-area">
           {!day.raetsel && <CodeLock code={effectiveCode(day, overrides)} solved={solved} onSolved={onSolved} />}
-          {day.raetsel && !solved && !flying && !codeTime && (
+          {geheim && !solved && !flying && (
+            <GeheimHost tag={tag} typ={day.typ} places={settings.stationen[tag] ?? defaultStations(tag)}>
+              <CodeLock code={effectiveCode(day, overrides)} solved={false} onSolved={onSolved} />
+            </GeheimHost>
+          )}
+          {day.raetsel && !geheim && !solved && !flying && !codeTime && (
             <PuzzleHost
               raetsel={day.raetsel}
               typ={day.typ}
@@ -119,7 +126,7 @@ export function DayView({ tag }: { tag: number }) {
               }}
             />
           )}
-          {day.raetsel && !solved && !flying && codeTime && (
+          {day.raetsel && !geheim && !solved && !flying && codeTime && (
             <div class="code-after">
               {trail ? (
                 <TrailReveal />
@@ -160,7 +167,7 @@ export function DayView({ tag }: { tag: number }) {
               typ={day.typ}
               fund={day.fund}
               announce={justSolved}
-              found={trail}
+              found={trail || geheim}
               onReplay={() => {
                 sfx.tap();
                 setReplay(true);

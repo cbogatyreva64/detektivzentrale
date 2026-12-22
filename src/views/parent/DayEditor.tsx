@@ -4,6 +4,7 @@ import { effectiveCode, isValidCode } from '../../lib/codeCheck';
 import type { Day } from '../../lib/days';
 import { changeCode, markDaySolved, unsolveDay, updateSetting, useAppState } from '../../store';
 import { PLACES } from '../../components/Places';
+import { GeheimEditor } from './GeheimEditor';
 import { PaperPrint } from '../../components/FalseTrail';
 import { defaultStations } from '../../components/Stations';
 import { stationDigits } from '../../lib/puzzles';
@@ -31,6 +32,7 @@ export function DayEditor({ day }: { day: Day }) {
   const { overrides, recordings, progress, settings } = useAppState();
   const fundort = settings.fundorte[day.tag] ?? '';
   const stations = settings.stationen[day.tag] ?? defaultStations(day.tag);
+  const geheim = !!day.geheim && !settings.geheimAus[day.tag];
   const trail = !!settings.faehrte[day.tag];
   const [open, setOpen] = useState(false);
   const code = effectiveCode(day, overrides);
@@ -48,7 +50,7 @@ export function DayEditor({ day }: { day: Day }) {
           <span class="de-title">{day.titel}</span>
           <span class="de-sub">
             {shortDate(day.datum)} · {TYP_LABEL[day.typ]} · {day.fund}
-            {day.raetsel && ` · 🧩 ${RAETSEL_LABEL[day.raetsel]}`}
+            {day.raetsel && ` · 🧩 ${geheim ? 'Geheimschrift' : RAETSEL_LABEL[day.raetsel]}`}
           </span>
         </span>
         <span class="de-flags">
@@ -73,7 +75,8 @@ export function DayEditor({ day }: { day: Day }) {
 
       {open && (
         <div class="de-body">
-          {day.raetsel && (
+          {day.geheim && <GeheimEditor day={day} code={code} />}
+          {day.raetsel && !geheim && (
             <>
               <div class="de-code">
                 <label>
